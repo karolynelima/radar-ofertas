@@ -1,13 +1,15 @@
 # Tarefa diária do Claude — Radar de Ofertas
 
-Você está na pasta do repositório do Radar de Ofertas. O robô do GitHub Actions já busca,
-todo dia às 06:00, os preços (Zoom/links de loja), as promoções do Pelando e os cupons de
-loja do Pelando e do Promobit. Sua parte é o que o robô **não** consegue fazer.
+Você está na pasta do repositório do Radar de Ofertas. O robô do GitHub Actions roda todo dia
+às 06:00, mas de lá o **Pelando bloqueia o acesso** (só Zoom e Promobit funcionam). Por isso,
+aqui no PC você roda o robô completo primeiro e depois faz o que o robô não consegue fazer.
 
 ## Passos
 
 1. `git pull --rebase` para pegar a versão mais nova.
-2. Leia `data/itens.json`, `data/precos.json` e `data/cupons-robo.json`.
+2. Rode `node scripts/atualizar.mjs` (preços do Zoom, promoções e cupons do Pelando, cupons do Promobit).
+   Ele grava `data/precos.json` e `data/cupons-robo.json`. Se algo falhar, ele mantém os dados anteriores.
+   Leia então `data/itens.json`, `data/precos.json` e `data/cupons-robo.json`.
 3. Para **cada item**:
    - **Sem link do Zoom e sem preço**: procure na web o produto no Zoom
      (`site:zoom.com.br <termoBusca>`). Se houver uma página de produto que corresponda
@@ -24,7 +26,7 @@ loja do Pelando e do Promobit. Sua parte é o que o robô **não** consegue faze
      este produto (categoria, valor mínimo, primeira compra, app) e registre os que valem em
      `cupons.json → itens[id].cupons`, explicando a regra em `descricao`.
 4. Grave `data/cupons.json` com `atualizadoEm` = agora (ISO 8601).
-5. `git add data/cupons.json data/itens.json && git commit -m "Claude: ofertas de DD/MM" && git push`.
+5. `git add data/ && git commit -m "Claude: ofertas de DD/MM" && git push`.
    Se o push falhar por conflito, faça `git pull --rebase` e tente de novo.
 
 ## Formato de `data/cupons.json`
@@ -53,6 +55,6 @@ loja do Pelando e do Promobit. Sua parte é o que o robô **não** consegue faze
 
 - Nunca invente preço, cupom ou link: só registre o que você viu numa página hoje.
 - Preços em reais, número com ponto decimal (`199.9`).
-- Não mexa em `data/precos.json` nem em `data/cupons-robo.json` (são do robô).
+- Não edite à mão `data/precos.json` nem `data/cupons-robo.json`: eles só mudam pelo robô (passo 2).
 - Não remova itens nem mude nome, prioridade, preço-alvo ou observação dos itens.
 - Não crie contas, não faça login e não compre nada.

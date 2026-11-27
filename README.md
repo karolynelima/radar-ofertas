@@ -8,8 +8,11 @@ Lista de desejos que acompanha preços, promoções e cupons todo dia. Funciona 
 | Quem | Quando | O que faz | Arquivo |
 |---|---|---|---|
 | Você | quando quiser | adiciona/edita itens pelo site (botão ＋) | `data/itens.json` |
-| Robô (GitHub Actions) | todo dia 06:00 e quando a lista muda | preço por loja e histórico (Zoom/Buscapé ou link da loja), promoções do Pelando, cupons do Pelando e do Promobit | `data/precos.json`, `data/cupons-robo.json` |
-| Claude (tarefa agendada no PC) | todo dia | acha o link do Zoom, confere cupons por produto, busca em outros sites, sugere modelos | `data/cupons.json` |
+| Robô (GitHub Actions) | todo dia 06:00 e quando a lista muda | preço por loja e histórico (Zoom/Buscapé), cupons do Promobit. O Pelando bloqueia o GitHub: o robô mantém os dados anteriores dele | `data/precos.json`, `data/cupons-robo.json` |
+| Claude (tarefa agendada no PC) | todo dia | roda o robô completo (inclui Pelando), acha o link do Zoom, confere cupons por produto, busca em outros sites, sugere modelos | todos em `data/` |
+
+Para ver o que cada lugar consegue acessar: Actions → "Diagnóstico das fontes" → Run workflow
+(ou `node scripts/diagnostico.mjs` no PC).
 
 Instruções da tarefa do Claude: [claude/tarefa-diaria.md](claude/tarefa-diaria.md).
 
