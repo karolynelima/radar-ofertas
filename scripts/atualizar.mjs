@@ -218,7 +218,7 @@ const SLUG_PROMOBIT = {
 
 async function cuponsPelando(loja, slug) {
   const r = await baixar(`https://www.pelando.com.br/cupons-de-descontos/${slug}`);
-  if (!r.ok) return [];
+  if (!r.ok) return null;
   const out = [];
   for (const art of r.html.split('<article').slice(1)) {
     const codigo = (art.match(/data-copy-code="([^"]+)"/) || [])[1];
@@ -236,11 +236,12 @@ async function cuponsPelando(loja, slug) {
 
 async function cuponsPromobit(loja, slug) {
   const r = await baixar(`https://www.promobit.com.br/cupons/loja/${slug}/`);
-  if (!r.ok || !r.url.includes(`/cupons/loja/${slug}`)) return [];
+  if (!r.ok) return null;
+  if (!r.url.includes(`/cupons/loja/${slug}`)) return [];
   const m = r.html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
-  if (!m) return [];
+  if (!m) return null;
   let lista = [];
-  try { lista = JSON.parse(m[1]).props?.pageProps?.serverCoupons?.coupons || []; } catch { return []; }
+  try { lista = JSON.parse(m[1]).props?.pageProps?.serverCoupons?.coupons || []; } catch { return null; }
   const agora = Date.now();
   return lista
     .filter((c) => c.couponStatusName === 'APPROVED' && (!c.couponUntil || new Date(c.couponUntil.replace(/(\d\d)(\d\d)$/, '$1:$2')).getTime() > agora))
@@ -310,7 +311,11 @@ async function main() {
     for (const link of item.links || []) {
       if (ehComparador(link.url)) {
         const z = await lerComparador(link.url);
-        if (z.erro) { erros.push(`${lojaDaUrl(link.url)}: ${z.erro}`); log(`  ✗ ${lojaDaUrl(link.url)}: ${z.erro}`); continue; }
+        if (z.erro) {
+          erros.push(`${lojaDaUrl(link.url)}: ${z.erro}`); log(`  ✗ ${lojaDaUrl(link.url)}: ${z.erro} (mantendo dados anteriores)`);
+          for (const p of ant.precos || []) if (p.fonte === lojaDaUrl(link.url) && p.status === 'ok') precos.push({ ...p, antigo: true });
+          continue;
+        }
         log(`  ✓ ${lojaDaUrl(link.url)}: ${z.ofertas.length} loja(s), menor ${z.menor}, histórico ${z.historico.length} dia(s)`);
         for (const o of z.ofertas) precos.push({ loja: o.loja, url: o.url, preco: o.preco, status: 'ok', fonte: lojaDaUrl(link.url) });
         // histórico do comparador preenche os dias que ainda não temos
@@ -319,7 +324,11 @@ async function main() {
       } else {
         const loja = link.loja || lojaDaUrl(link.url);
         const l = await lerLoja(link.url);
-        if (l.erro) { precos.push({ loja, url: link.url, status: 'erro', erro: l.erro, fonte: 'loja' }); log(`  ✗ ${loja}: ${l.erro}`); }
+        if (l.erro) {
+          const velho = (ant.precos || []).find((p) => p.url === link.url && p.status === 'ok');
+          precos.push(velho ? { ...velho, antigo: true, erro: l.erro } : { loja, url: link.url, status: 'erro', erro: l.erro, fonte: 'loja' });
+          log(`  ✗ ${loja}: ${l.erro}${velho ? ' (mantendo preço anterior)' : ''}`);
+        }
         else { precos.push({ loja, url: link.url, preco: l.preco, status: 'ok', fonte: 'loja' }); log(`  ✓ ${loja}: ${l.preco}`); }
       }
     }
@@ -329,7 +338,11 @@ async function main() {
     if (termo) {
       const excluir = String(item.excluir || '').split(/[,;]/).flatMap(tokens);
       const pel = await postsPelando(termo, excluir);
-      if (pel.erro) { erros.push(`Pelando: ${pel.erro}`); log(`  ✗ Pelando: ${pel.erro}`); }
+      if (pel.erro) {
+        erros.push(`Pelando: ${pel.erro}`); log(`  ✗ Pelando: ${pel.erro} (mantendo promoções anteriores)`);
+        const limite = new Date(Date.now() - DIAS_POST * 864e5).toISOString().slice(0, 10);
+        pel.posts = (ant.promocoes || []).filter((p) => (p.data || '') >= limite);
+      }
       const menorLoja = Math.min(...precos.filter((p) => p.status === 'ok').map((p) => p.preco));
       promocoes = pel.posts
         // só o que vale a pena: mais barato que as lojas e não absurdamente barato (acessório, peça, capa…)
@@ -339,7 +352,7 @@ async function main() {
       log(`  ${promocoes.length ? '✓' : '·'} Pelando: ${pel.posts.length} post(s) parecidos, ${promocoes.length} mais barato(s) que as lojas`);
     }
 
-    const oks = precos.filter((p) => p.status === 'ok').map((p) => p.preco);
+    const oks = precos.filter((p) => p.status === 'ok' && !p.antigo).map((p) => p.preco);
     const menorHoje = oks.length ? Math.min(...oks) : null;
     historico = historico.filter((h) => h.data !== hoje());
     if (menorHoje) historico.push({ data: hoje(), menor: menorHoje });
@@ -366,13 +379,19 @@ async function main() {
 
   if (ARGS['sem-cupons']) return;
   log('\n🎟️  Cupons por loja');
+  const cuponsAnt = await lerJson('cupons-robo.json', { lojas: {} });
   const cupons = { atualizadoEm: new Date().toISOString(), lojas: {} };
   for (const [chave, nome] of lojasVistas) {
     const listas = [];
     if (SLUG_PELANDO[chave]) listas.push(await cuponsPelando(nome, SLUG_PELANDO[chave]));
     if (SLUG_PROMOBIT[chave]) listas.push(await cuponsPromobit(nome, SLUG_PROMOBIT[chave]));
     if (!listas.length) { log(`  · ${nome}: sem página de cupons conhecida`); continue; }
-    const lista = juntarCupons(listas);
+    if (listas.every((l) => l === null)) {
+      if (cuponsAnt.lojas?.[nome]) cupons.lojas[nome] = cuponsAnt.lojas[nome];
+      log(`  ✗ ${nome}: fontes bloquearam/erro (mantendo ${cupons.lojas[nome]?.length || 0} cupom(ns) anteriores)`);
+      continue;
+    }
+    const lista = juntarCupons(listas.filter(Boolean));
     cupons.lojas[nome] = lista;
     log(`  ✓ ${nome}: ${lista.length} cupom(ns) (${lista.filter((c) => c.codigo).length} com código)`);
   }

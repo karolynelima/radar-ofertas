@@ -1,115 +1,139 @@
 {
-  "atualizadoEm": "2026-11-27T22:33:14.879Z",
+  "atualizadoEm": "2026-11-27T22:34:38.109Z",
   "itens": {
     "caixa-organizadora-grande": {
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-11-27T22:33:14.879Z"
+      "verificadoEm": "2026-11-27T22:34:38.109Z"
     },
     "organizador-de-tempero": {
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-11-27T22:33:14.879Z"
+      "verificadoEm": "2026-11-27T22:34:38.109Z"
     },
     "chapa-bruxismo": {
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-11-27T22:33:14.879Z"
+      "verificadoEm": "2026-11-27T22:34:38.109Z"
     },
     "cortina": {
       "precos": [],
       "historico": [],
       "referencia": null,
-      "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
+      "promocoes": [
+        {
+          "titulo": "Cortina Leds 3x3m Pisca Pisca 8 Funções Usb",
+          "preco": 29.97,
+          "loja": "Mercado Livre",
+          "url": "https://www.pelando.com.br/d/cortina-leds-3x3m-pisca-pisca-8-funcoes-usb-4338",
+          "data": "2026-11-21",
+          "freteGratis": false,
+          "fonte": "Pelando"
+        },
+        {
+          "titulo": "Cascata Cortina 300 Leds 3x3m Amarelo Quente/Branco",
+          "preco": 35,
+          "loja": "Shopee",
+          "url": "https://www.pelando.com.br/d/cascata-cortina-300-leds-3x3m-amarelo-quentebranco-893f",
+          "data": "2026-11-20",
+          "freteGratis": false,
+          "fonte": "Pelando"
+        },
+        {
+          "titulo": "Pisca Cortina 300 Leds 3x3m Usb Ip44 8 Modos",
+          "preco": 37.99,
+          "loja": "Mercado Livre",
+          "url": "https://www.pelando.com.br/d/pisca-cortina-300-leds-3x3m-usb-ip44-8-modos-c718",
+          "data": "2026-11-21",
+          "freteGratis": false,
+          "fonte": "Pelando"
+        }
       ],
-      "verificadoEm": "2026-11-27T22:33:14.879Z"
+      "verificadoEm": "2026-11-27T22:34:38.109Z"
     },
     "higienizador-de-sapatos": {
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-11-27T22:33:14.879Z"
+      "verificadoEm": "2026-11-27T22:34:38.109Z"
     },
     "capa-sapatos": {
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-11-27T22:33:14.879Z"
+      "verificadoEm": "2026-11-27T22:34:38.109Z"
     },
     "adaptador-da-cafeteira": {
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-11-27T22:33:14.879Z"
+      "verificadoEm": "2026-11-27T22:34:38.109Z"
     },
     "docker-de-relogio": {
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-11-27T22:33:14.879Z"
+      "verificadoEm": "2026-11-27T22:34:38.109Z"
     },
     "umidificador": {
       "precos": [],
       "historico": [],
       "referencia": null,
-      "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
+      "promocoes": [
+        {
+          "titulo": "[Grupo de 3] Umidificador Aroma Ultrassônico Mini USB 220ml",
+          "preco": 6.79,
+          "loja": "AliExpress",
+          "url": "https://www.pelando.com.br/d/umidificador-aroma-ultrassonico-mini-usb-220ml-1167",
+          "data": "2026-11-21",
+          "freteGratis": false,
+          "fonte": "Pelando"
+        }
       ],
-      "verificadoEm": "2026-11-27T22:33:14.879Z"
+      "verificadoEm": "2026-11-27T22:34:38.109Z"
     },
     "short-muay-thai": {
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-11-27T22:33:14.879Z"
+      "verificadoEm": "2026-11-27T22:34:38.109Z"
     },
     "alcool-isopropilico": {
       "precos": [],
       "historico": [],
       "referencia": null,
-      "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
+      "promocoes": [
+        {
+          "titulo": "Alcool Isopropílico 99,8% Placas e Telas",
+          "preco": 29.57,
+          "loja": "Shopee",
+          "url": "https://www.pelando.com.br/d/alcool-isopropilico-998porcento-placas-e-telas-eed8",
+          "data": "2026-11-25",
+          "freteGratis": false,
+          "fonte": "Pelando"
+        },
+        {
+          "titulo": "Alcool Isopropílico 99,8% 1L Eletrônicos",
+          "preco": 35.99,
+          "loja": "Shopee",
+          "url": "https://www.pelando.com.br/d/alcool-isopropilico-998porcento-1l-eletronicos-3f79",
+          "data": "2026-11-24",
+          "freteGratis": false,
+          "fonte": "Pelando"
+        }
       ],
-      "verificadoEm": "2026-11-27T22:33:14.879Z"
+      "verificadoEm": "2026-11-27T22:34:38.109Z"
     }
   }
 }

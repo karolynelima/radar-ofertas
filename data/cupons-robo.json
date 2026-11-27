@@ -1,4 +1,341 @@
 {
-  "atualizadoEm": "2026-11-27T22:33:30.121Z",
-  "lojas": {}
+  "atualizadoEm": "2026-11-27T22:34:53.635Z",
+  "lojas": {
+    "Mercado Livre": [
+      {
+        "loja": "Mercado Livre",
+        "codigo": "OBRAPromobit",
+        "descricao": "Cupom Mercado Livre: 20% OFF em selecionados acima de R$ 148",
+        "detalhe": "20% OFF · em produtos Mercado Livre",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "ELETRO2511",
+        "descricao": "Use o cupom Mercado Livre e ganhe 15% OFF em Eletrônicos",
+        "detalhe": "15% OFF · em produtos Mercado Livre",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "MELIPROMOBIT",
+        "descricao": "Use cupom Mercado Livre e tenha desconto de 12% OFF",
+        "detalhe": "12% OFF · em produtos Mercado Livre",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "MEUDESCONTOBLACK",
+        "descricao": "Cupom Mercado Livre - R$300 OFF acima de R$1999",
+        "detalhe": "Testem q as vezes pega em mta coisa",
+        "validade": null,
+        "fonte": "https://www.pelando.com.br/cupons-de-descontos/mercado-livre",
+        "origens": [
+          "Pelando"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "PMFT0001JACATC",
+        "descricao": "Cupom Mercado Livre R$ 1.200 OFF em R$ 4.000 em Com Cartão MP",
+        "detalhe": "Cupom Mercado Livre R$ 1.200 OFF em R$ 4.000 em Com Cartão",
+        "validade": null,
+        "fonte": "https://www.pelando.com.br/cupons-de-descontos/mercado-livre",
+        "origens": [
+          "Pelando"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "80OFFSMFJKLM",
+        "descricao": "(Só smirnoff) 80% OFF acima de R$4,99, limite R$100 Mercado livre",
+        "detalhe": "80% OFF acima de R$4,99, limite R$100 mercaod livre",
+        "validade": null,
+        "fonte": "https://www.pelando.com.br/cupons-de-descontos/mercado-livre",
+        "origens": [
+          "Pelando"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "FUNKO12",
+        "descricao": "Cupom Mercado Livre - 12% OFF acima de R$49 limitado à R$30 em Funko",
+        "detalhe": "Em itens Selecionados",
+        "validade": null,
+        "fonte": "https://www.pelando.com.br/cupons-de-descontos/mercado-livre",
+        "origens": [
+          "Pelando"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "PRESENTAOML",
+        "descricao": "Cupom Mercado Livre - R$80 OFF acima de R$699",
+        "detalhe": "Em itens Selecionados",
+        "validade": null,
+        "fonte": "https://www.pelando.com.br/cupons-de-descontos/mercado-livre",
+        "origens": [
+          "Pelando"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "AVENGERS15",
+        "descricao": "Cupom Mercado Livre - 15% OFF acima de R$49 limitado à R$30 Avengers",
+        "detalhe": "Em itens Avengers",
+        "validade": null,
+        "fonte": "https://www.pelando.com.br/cupons-de-descontos/mercado-livre",
+        "origens": [
+          "Pelando"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "MELIGARANTE22",
+        "descricao": "Cupom 22% OFF Limitado a R$500,00, Itens Selecionados",
+        "detalhe": "Válido em itens selecionados.",
+        "validade": null,
+        "fonte": "https://www.pelando.com.br/cupons-de-descontos/mercado-livre",
+        "origens": [
+          "Pelando"
+        ]
+      }
+    ],
+    "Shopee": [
+      {
+        "loja": "Shopee",
+        "codigo": "MTQxNDc5NTg5OQ==",
+        "descricao": "Economize R$20 em seus pedidos aplicando cupom Shopee",
+        "detalhe": "R$ 20 OFF · em produtos Shopee",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Shopee",
+        "codigo": "SHOPEE300AF",
+        "descricao": "Use cupom Shopee e tenha desconto de R$300",
+        "detalhe": "R$ 300 OFF · em produtos Shopee",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Shopee",
+        "codigo": "SUP3R9N1N3",
+        "descricao": "Aproveite para economizar R$15 com cupom Shopee",
+        "detalhe": "R$ 15 OFF · em produtos Shopee",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Shopee",
+        "codigo": "AG05DD",
+        "descricao": "Cupom Shopee concede desconto de R$5",
+        "detalhe": "R$ 5 OFF · em produtos Shopee",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Shopee",
+        "codigo": "SHOPEE100AF",
+        "descricao": "Cupom Shopee concede desconto de R$100",
+        "detalhe": "R$ 100 OFF · em produtos Shopee",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Shopee",
+        "codigo": "DESCONTO30AF",
+        "descricao": "Aplique cupom Shopee e ganhe R$ 30 OFF",
+        "detalhe": "R$ 30 OFF · em produtos Shopee",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Shopee",
+        "codigo": "C0M3C0U200",
+        "descricao": "O momento chegou: Aplique cupom Shopee e ganhe R$ 200 OFF",
+        "detalhe": "R$ 200 OFF · em produtos Shopee",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Shopee",
+        "codigo": "Direto no link",
+        "descricao": "Use cupom Shopee e tenha desconto de 25%",
+        "detalhe": "25% OFF · em produtos Shopee",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Shopee",
+        "codigo": "Resgate no carrinho",
+        "descricao": "Aproveite para economizar 5% com cupom Shopee",
+        "detalhe": "5% OFF · em produtos Shopee",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Shopee",
+        "codigo": "V0UCH3R002AF",
+        "descricao": "Economize R$ 40 em seus pedidos aplicando cupom Shopee",
+        "detalhe": "R$ 40 OFF · em produtos Shopee",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
+        "origens": [
+          "Promobit"
+        ]
+      }
+    ],
+    "AliExpress": [
+      {
+        "loja": "AliExpress",
+        "codigo": "CWBR13",
+        "descricao": "DESCONTO IMPERDÍVEL: R$ 70 OFF na AliExpress (a partir de R$ 600)",
+        "detalhe": "R$ 70 OFF · em produtos Aliexpress",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "AliExpress",
+        "codigo": "CWBR24",
+        "descricao": "COMPRE MAIS: R$ 130 OFF na AliExpress com cupom (acima de R$ 1.100)",
+        "detalhe": "R$ 130 OFF · em produtos Aliexpress",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "AliExpress",
+        "codigo": "CWBR38",
+        "descricao": "GRANDES ECONOMIAS: R$ 210 OFF na AliExpress (acima de R$ 1.800)",
+        "detalhe": "R$ 210 OFF · em produtos Aliexpress",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "AliExpress",
+        "codigo": "CURTA17",
+        "descricao": "APROVEITE MAIS: R$ 17 de desconto na AliExpress com cupom (a partir de R$ 110)",
+        "detalhe": "Frete grátis · em produtos Aliexpress",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "AliExpress",
+        "codigo": "CURTA250",
+        "descricao": "SUPER DESCONTO: R$ 46 OFF na Aliexpress (acima de R$ 360) com cupom",
+        "detalhe": "R$ 46 OFF · em produtos Aliexpress",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "AliExpress",
+        "codigo": "MEGABR09",
+        "descricao": "GRANDE ECONOMIA: R$495 OFF na AliExpress a partir de R$ 3.000",
+        "detalhe": "R$ 495 OFF · em produtos Aliexpress",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "AliExpress",
+        "codigo": "MEGABR01",
+        "descricao": "R$ 15 OFF na Aliexpress (a partir de R$ 90) com cupom",
+        "detalhe": "R$ 15 OFF · em produtos Aliexpress",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "AliExpress",
+        "codigo": "BRGM1",
+        "descricao": "DESCONTO IMPERDÍVEL: R$ 15 OFF na AliExpress (acima de R$ 90)",
+        "detalhe": "R$ 15 OFF · em produtos Aliexpress",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "AliExpress",
+        "codigo": "MEGABR02",
+        "descricao": "R$ 35 OFF na AliExpress (acima de R$ 230) com cupom",
+        "detalhe": "R$ 35 OFF · em produtos Aliexpress",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "AliExpress",
+        "codigo": "BRGM2",
+        "descricao": "COMPRE MAIS: R$ 35 OFF na Aliexpress (acima de R$ 230)",
+        "detalhe": "R$ 35 OFF · em produtos Aliexpress",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "origens": [
+          "Promobit"
+        ]
+      }
+    ]
+  }
 }
