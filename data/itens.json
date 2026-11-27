@@ -1,0 +1,15 @@
+{
+  "itens": [
+    { "id": "caixa-organizadora-grande", "nome": "Caixa organizadora grande", "termoBusca": "caixa organizadora grande", "categoria": "Casa", "precoAlvo": null, "prioridade": "alta", "observacao": "", "links": [], "criadoEm": "2026-11-27" },
+    { "id": "organizador-de-tempero", "nome": "Organizador de tempero", "termoBusca": "organizador de tempero", "categoria": "Casa", "precoAlvo": null, "prioridade": "alta", "observacao": "", "links": [], "criadoEm": "2026-11-27" },
+    { "id": "chapa-bruxismo", "nome": "Chapa bruxismo", "termoBusca": "placa bruxismo", "categoria": "Saúde", "precoAlvo": null, "prioridade": "media", "observacao": "", "links": [], "criadoEm": "2026-11-27" },
+    { "id": "cortina", "nome": "Cortina", "termoBusca": "cortina", "categoria": "Casa", "precoAlvo": null, "prioridade": "media", "observacao": "", "links": [], "criadoEm": "2026-11-27" },
+    { "id": "higienizador-de-sapatos", "nome": "Higienizador de sapatos", "termoBusca": "higienizador tenis", "categoria": "Moda", "precoAlvo": null, "prioridade": "media", "observacao": "", "links": [], "criadoEm": "2026-11-27" },
+    { "id": "capa-sapatos", "nome": "Capa sapatos", "termoBusca": "capa sapato", "categoria": "Moda", "precoAlvo": null, "prioridade": "media", "observacao": "", "links": [], "criadoEm": "2026-11-27" },
+    { "id": "adaptador-da-cafeteira", "nome": "Adaptador da cafeteira", "termoBusca": "adaptador capsula cafeteira", "categoria": "Casa", "precoAlvo": null, "prioridade": "media", "observacao": "", "links": [], "criadoEm": "2026-11-27" },
+    { "id": "docker-de-relogio", "nome": "Docker de relógio", "termoBusca": "suporte carregador relogio", "categoria": "Eletrônicos", "precoAlvo": null, "prioridade": "media", "observacao": "", "links": [], "criadoEm": "2026-11-27" },
+    { "id": "umidificador", "nome": "Umidificador", "termoBusca": "umidificador", "categoria": "Casa", "precoAlvo": null, "prioridade": "media", "observacao": "", "links": [], "criadoEm": "2026-11-27" },
+    { "id": "short-muay-thai", "nome": "Short Muay Thai", "termoBusca": "short muay thai", "categoria": "Esporte", "precoAlvo": null, "prioridade": "media", "observacao": "", "links": [], "criadoEm": "2026-11-27" },
+    { "id": "alcool-isopropilico", "nome": "Álcool Isopropílico", "termoBusca": "alcool isopropilico", "categoria": "Casa", "precoAlvo": null, "prioridade": "media", "observacao": "", "links": [], "criadoEm": "2026-11-27" }
+  ]
+}

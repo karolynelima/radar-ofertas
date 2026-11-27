@@ -1,0 +1,12 @@
+{
+  "itens": [
+    { "id": "air-fryer", "nome": "Air Fryer Mondial 4L", "termoBusca": "Mondial AFN-40-BI", "categoria": "Casa", "precoAlvo": 320, "prioridade": "alta", "observacao": "110V, cor preta",
+      "links": [ { "loja": "Amazon", "url": "https://www.amazon.com.br/dp/EXEMPLO1" }, { "loja": "Magalu", "url": "https://www.magazineluiza.com.br/exemplo" }, { "loja": "Mercado Livre", "url": "https://produto.mercadolivre.com.br/MLB-EXEMPLO" } ] },
+    { "id": "fone", "nome": "Fone JBL Tune 520BT", "termoBusca": "JBL Tune 520BT", "categoria": "Eletrônicos", "precoAlvo": 200, "prioridade": "media", "observacao": "",
+      "links": [ { "loja": "Amazon", "url": "https://www.amazon.com.br/dp/EXEMPLO2" }, { "loja": "Shopee", "url": "https://shopee.com.br/exemplo" } ] },
+    { "id": "tenis", "nome": "Tênis Olympikus Corre 4", "termoBusca": "Olympikus Corre 4", "categoria": "Moda", "precoAlvo": 350, "prioridade": "baixa", "observacao": "Tamanho 37",
+      "links": [ { "loja": "Netshoes", "url": "https://www.netshoes.com.br/exemplo" }, { "loja": "Centauro", "url": "https://www.centauro.com.br/exemplo" } ] },
+    { "id": "perfume", "nome": "Perfume Lily Eau de Parfum 75ml", "termoBusca": "Boticário Lily 75ml", "categoria": "Beleza", "precoAlvo": 250, "prioridade": "media", "observacao": "Presente de aniversário",
+      "links": [ { "loja": "O Boticário", "url": "https://www.boticario.com.br/exemplo" }, { "loja": "Sephora", "url": "https://www.sephora.com.br/exemplo" } ] }
+  ]
+}

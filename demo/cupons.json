@@ -1,0 +1,18 @@
+{
+  "atualizadoEm": "2026-11-27T08:30:00-03:00",
+  "itens": {
+    "air-fryer": {
+      "cupons": [ { "loja": "Magalu", "codigo": "CASA15", "descricao": "R$ 15 off em eletroportáteis acima de R$ 250", "validade": "2026-11-30", "fonte": "https://www.cuponomia.com.br/" } ],
+      "promocoes": [] },
+    "fone": {
+      "cupons": [],
+      "promocoes": [ { "loja": "Shopee", "titulo": "JBL Tune 520BT na loja oficial", "preco": 214.9, "url": "https://shopee.com.br/exemplo", "observacao": "com cupom da loja" } ] },
+    "perfume": {
+      "cupons": [ { "loja": "O Boticário", "codigo": "PRESENTE20", "descricao": "20% off na segunda unidade", "validade": "2026-12-05", "fonte": "https://www.pelando.com.br/" } ],
+      "promocoes": [] }
+  },
+  "cuponsGerais": [
+    { "loja": "Amazon", "codigo": "BLACK10", "descricao": "10% off em produtos vendidos pela Amazon (limite R$ 50)", "validade": "2026-11-30", "fonte": "https://www.pelando.com.br/" },
+    { "loja": "Netshoes", "codigo": "", "descricao": "Frete grátis acima de R$ 199 com o app", "url": "https://www.netshoes.com.br/", "fonte": "https://www.netshoes.com.br/" }
+  ]
+}

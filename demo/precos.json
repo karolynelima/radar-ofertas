@@ -1,0 +1,24 @@
+{
+  "atualizadoEm": "2026-11-27T09:05:00-03:00",
+  "itens": {
+    "air-fryer": {
+      "precos": [
+        { "loja": "Amazon", "url": "https://www.amazon.com.br/dp/EXEMPLO1", "preco": 329.9, "status": "ok" },
+        { "loja": "Magalu", "url": "https://www.magazineluiza.com.br/exemplo", "preco": 299.0, "status": "ok" },
+        { "loja": "Mercado Livre", "url": "https://produto.mercadolivre.com.br/MLB-EXEMPLO", "preco": 309.9, "status": "ok" } ],
+      "historico": [ {"data":"2026-11-20","menor":389.9},{"data":"2026-11-21","menor":379.9},{"data":"2026-11-22","menor":379.9},{"data":"2026-11-23","menor":359.0},{"data":"2026-11-24","menor":349.9},{"data":"2026-11-25","menor":339.0},{"data":"2026-11-26","menor":329.9},{"data":"2026-11-27","menor":299.0} ] },
+    "fone": {
+      "precos": [
+        { "loja": "Amazon", "url": "https://www.amazon.com.br/dp/EXEMPLO2", "preco": 239.9, "status": "ok" },
+        { "loja": "Shopee", "url": "https://shopee.com.br/exemplo", "status": "erro" } ],
+      "historico": [ {"data":"2026-11-23","menor":229.9},{"data":"2026-11-24","menor":229.9},{"data":"2026-11-25","menor":219.9},{"data":"2026-11-26","menor":229.9},{"data":"2026-11-27","menor":239.9} ] },
+    "tenis": {
+      "precos": [
+        { "loja": "Netshoes", "url": "https://www.netshoes.com.br/exemplo", "preco": 449.99, "status": "ok" },
+        { "loja": "Centauro", "url": "https://www.centauro.com.br/exemplo", "preco": 429.99, "status": "ok" } ],
+      "historico": [ {"data":"2026-11-25","menor":449.99},{"data":"2026-11-26","menor":449.99},{"data":"2026-11-27","menor":429.99} ] },
+    "perfume": {
+      "precos": [ { "loja": "O Boticário", "url": "https://www.boticario.com.br/exemplo", "preco": 279.9, "status": "ok" } ],
+      "historico": [] }
+  }
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6d28d9">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Radar de Ofertas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-linha">
+      <h1>🎯 Radar de Ofertas</h1>
+      <button id="btn-recarregar" class="btn-icone" title="Recarregar dados" aria-label="Recarregar dados">⟳</button>
+    </div>
+    <p id="status-atualizacao" class="sub">Carregando…</p>
+    <nav class="abas" role="tablist">
+      <button class="aba ativa" data-aba="itens" role="tab">Meus itens</button>
+      <button class="aba" data-aba="cupons" role="tab">Cupons do dia</button>
+      <button class="aba" data-aba="config" role="tab">Configurar</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="aviso" class="aviso" hidden></div>
+
+    <!-- ITENS -->
+    <section id="painel-itens" class="painel">
+      <div class="resumo" id="resumo"></div>
+      <div class="filtros">
+        <input id="f-busca" type="search" placeholder="Buscar item…" aria-label="Buscar item">
+        <select id="f-categoria" aria-label="Categoria"><option value="">Todas as categorias</option></select>
+        <select id="f-ordem" aria-label="Ordenar">
+          <option value="oportunidade">Melhores oportunidades</option>
+          <option value="prioridade">Prioridade</option>
+          <option value="menor-preco">Menor preço</option>
+          <option value="nome">Nome</option>
+        </select>
+        <label class="chk"><input id="f-alvo" type="checkbox"> Só abaixo do preço-alvo</label>
+        <div class="visao" role="group" aria-label="Modo de visualização">
+          <button type="button" class="btn-visao" data-visao="grade" title="Cards" aria-label="Ver em cards">▦</button>
+          <button type="button" class="btn-visao" data-visao="lista" title="Lista" aria-label="Ver em lista">☰</button>
+        </div>
+      </div>
+      <div id="lista" class="lista"></div>
+    </section>
+
+    <!-- CUPONS -->
+    <section id="painel-cupons" class="painel" hidden>
+      <p class="sub">Cupons gerais encontrados para as lojas da sua lista. Cupons de cada item aparecem no próprio card.</p>
+      <div id="lista-cupons" class="lista"></div>
+    </section>
+
+    <!-- CONFIG -->
+    <section id="painel-config" class="painel" hidden>
+      <div class="card">
+        <h2>Salvar no GitHub</h2>
+        <p class="sub">Para adicionar e editar itens pelo celular, o site grava a lista direto no seu repositório.
+          Crie um <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">token fine-grained</a>
+          só para este repositório, com permissão <b>Contents: Read and write</b>. O token fica salvo apenas neste navegador.</p>
+        <form id="form-config" class="form">
+          <label>Usuário/organização <input name="owner" required placeholder="seu-usuario"></label>
+          <label>Repositório <input name="repo" required placeholder="radar-ofertas"></label>
+          <label>Branch <input name="branch" value="main" required></label>
+          <label>Token <input name="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+          <div class="acoes">
+            <button type="submit" class="btn primario">Salvar configuração</button>
+            <button type="button" id="btn-limpar-config" class="btn">Esquecer token</button>
+          </div>
+        </form>
+        <p id="config-status" class="sub"></p>
+      </div>
+      <div class="card">
+        <h2>Backup</h2>
+        <div class="acoes">
+          <button id="btn-exportar" class="btn">Baixar lista (JSON)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button id="btn-novo" class="fab" aria-label="Adicionar item">＋</button>
+
+  <dialog id="dlg-item">
+    <form id="form-item" class="form" method="dialog">
+      <h2 id="dlg-titulo">Novo item</h2>
+      <label>Nome do item <input name="nome" required placeholder="Ex.: Air fryer Mondial 4L"></label>
+      <label>Termo para busca de ofertas <input name="termoBusca" placeholder="Modelo exato ajuda: 'Mondial AFN-40-BI'"></label>
+      <div class="linha2">
+        <label>Categoria <input name="categoria" list="lista-categorias" placeholder="Casa, Moda…"></label>
+        <label>Preço-alvo (R$) <input name="precoAlvo" type="number" step="0.01" min="0" inputmode="decimal"></label>
+      </div>
+      <datalist id="lista-categorias"></datalist>
+      <label>Prioridade
+        <select name="prioridade">
+          <option value="alta">Alta — quero logo</option>
+          <option value="media" selected>Média</option>
+          <option value="baixa">Baixa — só se ficar barato</option>
+        </select>
+      </label>
+      <label>Links do produto (um por linha)
+        <textarea name="links" rows="4" placeholder="https://www.zoom.com.br/…  (melhor opção: compara várias lojas)&#10;https://www.amazon.com.br/…"></textarea>
+        <span class="desc">Dica: um link do produto no Zoom traz o preço de várias lojas e o histórico de 40 dias.</span>
+      </label>
+      <label>Ignorar ofertas com estas palavras <input name="excluir" placeholder="Ex.: led, pisca, infantil"></label>
+      <label>Observação <input name="observacao" placeholder="Cor, tamanho, voltagem…"></label>
+      <div class="acoes">
+        <button type="button" id="btn-excluir" class="btn perigo" hidden>Excluir</button>
+        <span class="espaco"></span>
+        <button type="button" id="btn-cancelar" class="btn">Cancelar</button>
+        <button type="submit" class="btn primario">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+'use strict';
+
+// ---------- utilidades ----------
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const brl = (n) => (n == null || isNaN(n)) ? '—' : Number(n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const hojeISO = () => new Date().toISOString().slice(0, 10);
+const urlSegura = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : '#'; } catch { return '#'; } };
+const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
+const normLoja = (s) => {
+  const n = String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  return ({ magazineluiza: 'magalu', mercadolibre: 'mercadolivre', oboticario: 'boticario', amazoncombr: 'amazon', amazonbr: 'amazon' })[n] || n;
+};
+const ehComparador = (u) => { try { return /(^|\.)(zoom|buscape)\.com\.br$/.test(new URL(u).hostname); } catch { return false; } };
+const dataCurta = (d) => d ? new Date(d.length === 10 ? d + 'T12:00' : d).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '';
+
+// ?demo na URL mostra dados de exemplo (sem tocar na sua lista)
+const DEMO = new URLSearchParams(location.search).has('demo');
+const PASTA = DEMO ? 'demo/' : 'data/';
+
+const LOJAS = [
+  ['zoom.com.br', 'Zoom'], ['buscape.com.br', 'Buscapé'],
+  ['amazon.', 'Amazon'], ['mercadolivre.', 'Mercado Livre'], ['mercadolibre.', 'Mercado Livre'],
+  ['shopee.', 'Shopee'], ['aliexpress.', 'AliExpress'], ['shein.', 'Shein'],
+  ['magazineluiza.', 'Magalu'], ['magalu.', 'Magalu'], ['americanas.', 'Americanas'],
+  ['casasbahia.', 'Casas Bahia'], ['pontofrio.', 'Ponto'], ['extra.com', 'Extra'],
+  ['kabum.', 'KaBuM!'], ['netshoes.', 'Netshoes'], ['centauro.', 'Centauro'], ['sephora.', 'Sephora'],
+  ['belezanaweb.', 'Beleza na Web'], ['boticario.', 'O Boticário'], ['zara.', 'Zara'], ['renner.', 'Renner'],
+  ['cea.com', 'C&A'], ['riachuelo.', 'Riachuelo'], ['dafiti.', 'Dafiti'], ['fastshop.', 'Fast Shop'],
+  ['carrefour.', 'Carrefour'], ['leroymerlin.', 'Leroy Merlin'], ['submarino.', 'Submarino'],
+  ['nike.', 'Nike'], ['adidas.', 'Adidas'], ['tokstok.', 'Tok&Stok'], ['mobly.', 'Mobly'], ['drogasil.', 'Drogasil'],
+];
+function lojaDaUrl(url) {
+  let host = '';
+  try { host = new URL(url).hostname.replace(/^www\./, ''); } catch { return 'Loja'; }
+  const achou = LOJAS.find(([d]) => host.includes(d));
+  if (achou) return achou[1];
+  const base = host.split('.')[0];
+  return base.charAt(0).toUpperCase() + base.slice(1);
+}
+
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('visivel');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('visivel'), 2600);
+}
+
+// ---------- estado ----------
+const estado = { itens: [], sha: null, precos: { itens: {} }, cupons: { itens: {}, cuponsGerais: [] } };
+const CFG_KEY = 'radar.config';
+const LOCAL_KEY = 'radar.itensLocais';
+const cfg = () => { try { return JSON.parse(localStorage.getItem(CFG_KEY)) || {}; } catch { return {}; } };
+const temGithub = () => { const c = cfg(); return !DEMO && !!(c.owner && c.repo && c.token); };
+
+// ---------- GitHub API ----------
+const b64enc = (str) => { const bytes = new TextEncoder().encode(str); let bin = ''; bytes.forEach((b) => (bin += String.fromCharCode(b))); return btoa(bin); };
+const b64dec = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, '')), (c) => c.charCodeAt(0)));
+
+async function gh(path, opts = {}) {
+  const c = cfg();
+  const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/${path}`, {
+    ...opts,
+    headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${c.token}`, 'X-GitHub-Api-Version': '2022-11-28', ...(opts.headers || {}) },
+  });
+  if (!r.ok) throw new Error(`GitHub respondeu ${r.status}: ${(await r.text()).slice(0, 160)}`);
+  return r.json();
+}
+async function lerItensGithub() {
+  const c = cfg();
+  const j = await gh(`contents/data/itens.json?ref=${encodeURIComponent(c.branch || 'main')}`);
+  estado.sha = j.sha;
+  return JSON.parse(b64dec(j.content)).itens || [];
+}
+async function gravarItensGithub(msg) {
+  const c = cfg();
+  const conteudo = JSON.stringify({ itens: estado.itens }, null, 2) + '\n';
+  const j = await gh('contents/data/itens.json', {
+    method: 'PUT',
+    body: JSON.stringify({ message: msg, content: b64enc(conteudo), sha: estado.sha, branch: c.branch || 'main' }),
+  });
+  estado.sha = j.content.sha;
+}
+
+// ---------- carregamento ----------
+async function jsonEstatico(caminho, padrao) {
+  try {
+    const r = await fetch(`${caminho}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    return await r.json();
+  } catch { return padrao; }
+}
+
+function aviso(html) {
+  const a = $('#aviso');
+  a.innerHTML = html;
+  a.hidden = !html;
+}
+
+async function carregar() {
+  $('#status-atualizacao').textContent = 'Carregando…';
+  const [precos, cupons, robo] = await Promise.all([
+    jsonEstatico(PASTA + 'precos.json', { itens: {} }),
+    jsonEstatico(PASTA + 'cupons.json', { itens: {}, cuponsGerais: [] }),
+    jsonEstatico(PASTA + 'cupons-robo.json', { lojas: {} }),
+  ]);
+  estado.precos = precos;
+  // cupons gerais = os do Claude + os que o robô pegou no Pelando/Promobit (sem repetir código)
+  const vistos = new Set();
+  const gerais = [...(cupons.cuponsGerais || []), ...Object.values(robo.lojas || {}).flat()].filter((c) => {
+    const k = c.codigo ? `${normLoja(c.loja)}:${c.codigo.toUpperCase()}` : `${normLoja(c.loja)}:${c.descricao}`;
+    if (vistos.has(k)) return false;
+    vistos.add(k);
+    return true;
+  });
+  estado.cupons = { ...cupons, cuponsGerais: gerais };
+  if (robo.atualizadoEm && (!cupons.atualizadoEm || robo.atualizadoEm > cupons.atualizadoEm)) cupons.atualizadoEm = robo.atualizadoEm;
+
+  aviso(DEMO ? 'Modo demonstração: dados de exemplo.' : '');
+  if (temGithub()) {
+    try { estado.itens = await lerItensGithub(); }
+    catch (e) {
+      aviso(`Não consegui ler a lista no GitHub (${esc(e.message)}). Mostrando a versão publicada.`);
+      estado.itens = (await jsonEstatico(PASTA + 'itens.json', { itens: [] })).itens || [];
+    }
+  } else {
+    const locais = !DEMO && localStorage.getItem(LOCAL_KEY);
+    if (locais) {
+      estado.itens = JSON.parse(locais);
+      aviso('Suas alterações estão salvas só neste aparelho. Configure o GitHub (aba <b>Configurar</b>) para sincronizar PC e celular e entrar na busca diária de ofertas.');
+    } else {
+      estado.itens = (await jsonEstatico(PASTA + 'itens.json', { itens: [] })).itens || [];
+    }
+  }
+
+  const fmt = (d) => new Date(d).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  $('#status-atualizacao').textContent = [
+    precos.atualizadoEm ? `Preços: ${fmt(precos.atualizadoEm)}` : 'Preços: ainda não verificados',
+    cupons.atualizadoEm ? `Cupons: ${fmt(cupons.atualizadoEm)}` : 'Cupons: ainda não buscados',
+  ].join(' · ');
+
+  preencherCategorias();
+  render();
+  renderCupons();
+}
+
+// ---------- cálculo por item ----------
+function analisar(item) {
+  const p = estado.precos.itens?.[item.id] || {};
+  const c = estado.cupons.itens?.[item.id] || {};
+  const ofertas = [];
+  (p.precos || []).forEach((x) => x.status === 'ok' && x.preco && ofertas.push({ loja: x.loja, preco: x.preco, url: x.url }));
+  // promoções: as do robô (posts do Pelando) + as que o Claude achou
+  const promocoes = [...(p.promocoes || []), ...(c.promocoes || [])].filter((x) => x.preco).sort((a, b) => a.preco - b.preco);
+  promocoes.forEach((x) => ofertas.push({ loja: x.loja, preco: x.preco, url: x.url, promo: true }));
+  ofertas.sort((a, b) => a.preco - b.preco);
+  const melhor = ofertas[0] || null;
+
+  const hist = (p.historico || []).filter((h) => h.menor);
+  const variacao = hist.length >= 2 ? hist[hist.length - 1].menor - hist[hist.length - 2].menor : null;
+
+  // cupons valem para as lojas do item: links, lojas que o Zoom mostrou e lojas das promoções
+  const lojasItem = new Set([
+    ...(item.links || []).filter((l) => !ehComparador(l.url)).map((l) => l.loja || lojaDaUrl(l.url)),
+    ...(p.precos || []).map((x) => x.loja),
+    ...promocoes.map((x) => x.loja),
+  ].filter(Boolean).map(normLoja));
+  const cuponsGerais = (estado.cupons.cuponsGerais || []).filter((g) => lojasItem.has(normLoja(g.loja)));
+  const cupons = [...(c.cupons || []), ...cuponsGerais];
+
+  const noAlvo = !!(melhor && item.precoAlvo && melhor.preco <= item.precoAlvo);
+  const distAlvo = melhor && item.precoAlvo ? (melhor.preco - item.precoAlvo) / item.precoAlvo : null;
+  return { p, c, melhor, hist, variacao, cupons, promocoes, noAlvo, distAlvo, ref: p.referencia || null };
+}
+
+function sparkline(hist) {
+  const pts = hist.slice(-30).map((h) => h.menor);
+  if (pts.length < 2) return '';
+  const min = Math.min(...pts), max = Math.max(...pts), w = 110, h = 34, pad = 3;
+  const d = pts.map((v, i) => {
+    const x = pad + (i * (w - 2 * pad)) / (pts.length - 1);
+    const y = max === min ? h / 2 : pad + ((max - v) * (h - 2 * pad)) / (max - min);
+    return `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="Histórico: mínimo ${brl(min)}, máximo ${brl(max)}"><path d="${d}"/></svg>`;
+}
+
+function htmlCupom(cp) {
+  const val = cp.validade ? ` · até ${esc(new Date(cp.validade + 'T12:00').toLocaleDateString('pt-BR'))}` : '';
+  const codigo = cp.codigo ? `<code>${esc(cp.codigo)}</code>` : '<b>Sem código</b>';
+  const botao = cp.codigo ? `<button class="btn pequeno" data-copiar="${esc(cp.codigo)}">Copiar</button>`
+    : (cp.url ? `<a class="btn pequeno" href="${esc(urlSegura(cp.url))}" target="_blank" rel="noopener">Abrir</a>` : '');
+  const det = cp.detalhe ? `<div class="desc">${esc(cp.detalhe)}</div>` : '';
+  return `<div class="cupom"><div>${codigo} <span class="desc">${esc(cp.loja || '')}</span><div class="desc">${esc(cp.descricao || '')}${val}</div>${det}</div>${botao}</div>`;
+}
+
+// ---------- render ----------
+const PRIO = { alta: 0, media: 1, baixa: 2 };
+
+function render() {
+  const busca = $('#f-busca').value.trim().toLowerCase();
+  const cat = $('#f-categoria').value;
+  const ordem = $('#f-ordem').value;
+  const soAlvo = $('#f-alvo').checked;
+
+  let lista = estado.itens.map((item) => ({ item, a: analisar(item) }));
+  const total = lista.length;
+  $('#resumo').innerHTML = `
+    <div class="kpi"><b>${total}</b><span>itens na lista</span></div>
+    <div class="kpi"><b>${lista.filter((x) => x.a.noAlvo).length}</b><span>no preço-alvo</span></div>
+    <div class="kpi"><b>${lista.reduce((s, x) => s + x.a.cupons.length, 0)}</b><span>cupons aplicáveis</span></div>`;
+
+  lista = lista.filter(({ item, a }) =>
+    (!busca || `${item.nome} ${item.termoBusca || ''} ${item.categoria || ''}`.toLowerCase().includes(busca)) &&
+    (!cat || item.categoria === cat) &&
+    (!soAlvo || a.noAlvo));
+
+  const inf = Number.POSITIVE_INFINITY;
+  lista.sort({
+    oportunidade: (x, y) => (y.a.noAlvo - x.a.noAlvo) || ((x.a.distAlvo ?? inf) - (y.a.distAlvo ?? inf)) || (y.a.cupons.length - x.a.cupons.length),
+    prioridade: (x, y) => (PRIO[x.item.prioridade] ?? 1) - (PRIO[y.item.prioridade] ?? 1),
+    'menor-preco': (x, y) => (x.a.melhor?.preco ?? inf) - (y.a.melhor?.preco ?? inf),
+    nome: (x, y) => x.item.nome.localeCompare(y.item.nome, 'pt-BR'),
+  }[ordem]);
+
+  if (!lista.length) {
+    $('#lista').innerHTML = `<div class="vazio">${total ? 'Nenhum item com esses filtros.' : 'Sua lista está vazia. Toque em ＋ para adicionar o primeiro item.'}</div>`;
+    return;
+  }
+
+  const visao = visaoAtual();
+  $('#lista').classList.toggle('modo-lista', visao === 'lista');
+  $('#lista').innerHTML = lista.map(({ item, a }) => visao === 'lista' ? htmlLinha(item, a) : `<article class="card ${a.noAlvo ? 'no-alvo' : ''}">${htmlCard(item, a)}</article>`).join('');
+}
+
+// ---------- modo de visualização ----------
+const VISAO_KEY = 'radar.visao';
+const visaoAtual = () => localStorage.getItem(VISAO_KEY) || 'grade';
+function marcarVisao() {
+  $$('.btn-visao').forEach((b) => { const on = b.dataset.visao === visaoAtual(); b.classList.toggle('ativo', on); b.setAttribute('aria-pressed', on); });
+}
+
+function htmlLinha(item, a) {
+  const varTxt = a.variacao ? `<span class="var ${a.variacao < 0 ? 'desceu' : 'subiu'}">${a.variacao < 0 ? '▼' : '▲'} ${brl(Math.abs(a.variacao))}</span>` : '';
+  const selos = [
+    a.noAlvo && '<span class="tag verde">✓ alvo</span>',
+    item.prioridade === 'alta' && '<span class="tag vermelho">alta</span>',
+    a.cupons.length && `<span class="tag">🎟️ ${a.cupons.length}</span>`,
+  ].filter(Boolean).join('');
+  return `<details class="linha ${a.noAlvo ? 'no-alvo' : ''}">
+    <summary>
+      <span class="l-nome"><b>${esc(item.nome)}</b><small>${esc(item.categoria || 'Sem categoria')}${a.melhor ? ` · ${esc(a.melhor.loja)}` : ''}</small></span>
+      <span class="l-selos">${selos}</span>
+      <span class="l-preco"><b>${a.melhor ? brl(a.melhor.preco) : '—'}</b><small>${item.precoAlvo ? `alvo ${brl(item.precoAlvo)}` : ''} ${varTxt}</small></span>
+      <span class="l-seta" aria-hidden="true">›</span>
+    </summary>
+    <div class="linha-corpo">${htmlCard(item, a)}</div>
+  </details>`;
+}
+
+function htmlCard(item, a) {
+  {
+    const tags = [
+      item.categoria && `<span class="tag">${esc(item.categoria)}</span>`,
+      item.prioridade === 'alta' && '<span class="tag vermelho">Prioridade alta</span>',
+      a.noAlvo && '<span class="tag verde">✓ No preço-alvo!</span>',
+      a.cupons.length && `<span class="tag">🎟️ ${a.cupons.length} cupom(ns)</span>`,
+    ].filter(Boolean).join('');
+
+    let varHtml = '';
+    if (a.variacao) {
+      const desceu = a.variacao < 0;
+      varHtml = `<div class="var ${desceu ? 'desceu' : 'subiu'}">${desceu ? '▼' : '▲'} ${brl(Math.abs(a.variacao))} desde a última verificação</div>`;
+    }
+
+    // preço por loja: o que o robô leu (Zoom traz várias lojas) + links diretos ainda sem leitura
+    const regs = [...(a.p.precos || [])].sort((x, y) => (x.status !== 'ok') - (y.status !== 'ok') || (x.preco || 0) - (y.preco || 0));
+    const linhasLojas = [
+      ...regs.map((r) => `<li><a href="${esc(urlSegura(r.url))}" target="_blank" rel="noopener">${esc(r.loja)} ↗</a>${r.status === 'ok'
+        ? `<b>${brl(r.preco)}</b>` : `<span class="erro" title="${esc(r.erro || '')}">não consegui ler</span>`}</li>`),
+      ...(item.links || []).filter((l) => !ehComparador(l.url) && !regs.some((r) => r.url === l.url))
+        .map((l) => `<li><a href="${esc(urlSegura(l.url))}" target="_blank" rel="noopener">${esc(l.loja || lojaDaUrl(l.url))} ↗</a><span class="erro">aguardando</span></li>`),
+    ].join('');
+    const comparador = (item.links || []).find((l) => ehComparador(l.url));
+
+    // situação do preço (média dos últimos 40 dias, como o Zoom faz)
+    const SIT = { baixo: ['verde', '↓ Preço baixo'], normal: ['', 'Preço normal'], alto: ['vermelho', '↑ Preço alto'] };
+    const refHtml = a.ref ? `<div class="ref"><span class="tag ${SIT[a.ref.situacao][0]}">${SIT[a.ref.situacao][1]}</span>
+      <span class="desc">média 40 dias ${brl(a.ref.media40)} · mínimo ${brl(a.ref.minimo40)}</span></div>` : '';
+
+    const promos = a.promocoes.slice(0, 3).map((pr) =>
+      `<div class="promo">🔥 <a href="${esc(urlSegura(pr.url))}" target="_blank" rel="noopener">${esc(pr.titulo || pr.loja)}</a> — <b>${brl(pr.preco)}</b>
+        <span class="desc">${esc(pr.loja || '')}${pr.data ? ' · postado ' + esc(dataCurta(pr.data)) : ''}${pr.freteGratis ? ' · frete grátis' : ''}${pr.observacao ? ' · ' + esc(pr.observacao) : ''}</span></div>`).join('');
+
+    const semNada = !a.melhor && !regs.length && !a.promocoes.length
+      ? `<div class="sub">Nenhuma promoção ativa hoje. ${comparador ? '' : 'Adicione o link do produto no Zoom ou numa loja para acompanhar o preço todo dia.'}</div>` : '';
+    const sugestoes = (a.c.sugestoes || []).slice(0, 3);
+    const sugHtml = sugestoes.length ? `<div class="sugestoes"><b>💡 Sugestões de modelo</b><ul class="lojas">${sugestoes.map((s) =>
+      `<li><a href="${esc(urlSegura(s.url))}" target="_blank" rel="noopener">${esc(s.nome)} ↗</a><b>${brl(s.preco)}</b></li>`).join('')}</ul></div>` : '';
+    const maisCupons = a.cupons.length > 3 ? `<div class="sub">+ ${a.cupons.length - 3} cupom(ns) dessas lojas na aba <b>Cupons do dia</b></div>` : '';
+
+    return `
+      <div class="card-topo"><h3>${esc(item.nome)}</h3><button class="btn-editar" data-editar="${esc(item.id)}" aria-label="Editar ${esc(item.nome)}">✏️</button></div>
+      ${tags ? `<div class="tags">${tags}</div>` : ''}
+      <div class="preco-linha">
+        <div class="preco">${a.melhor ? brl(a.melhor.preco) : '—'}
+          <small>${a.melhor ? `${a.melhor.promo ? 'em promoção' : 'melhor preço'} · ${esc(a.melhor.loja)}` : 'sem preço ainda'}${item.precoAlvo ? ` · alvo ${brl(item.precoAlvo)}` : ''}</small>
+          ${varHtml}
+        </div>
+        ${sparkline(a.hist)}
+      </div>
+      ${refHtml}
+      ${linhasLojas ? `<ul class="lojas">${linhasLojas}</ul>` : ''}
+      ${comparador ? `<a class="sub" href="${esc(urlSegura(comparador.url))}" target="_blank" rel="noopener">Comparar todas as lojas no ${esc(lojaDaUrl(comparador.url))} ↗</a>` : ''}
+      ${promos}
+      ${sugestoes.length ? '' : semNada}
+      ${sugHtml}
+      ${a.cupons.slice(0, 3).map(htmlCupom).join('')}
+      ${maisCupons}
+      ${item.observacao ? `<div class="sub">📝 ${esc(item.observacao)}</div>` : ''}`;
+  }
+}
+
+function renderCupons() {
+  const porItem = [];
+  for (const item of estado.itens) {
+    for (const cp of estado.cupons.itens?.[item.id]?.cupons || []) porItem.push({ ...cp, descricao: `${item.nome}: ${cp.descricao || ''}` });
+  }
+  const todos = [...porItem, ...(estado.cupons.cuponsGerais || [])];
+  const porLoja = new Map();
+  for (const cp of todos) {
+    const k = normLoja(cp.loja) || 'outras';
+    if (!porLoja.has(k)) porLoja.set(k, { nome: cp.loja || 'Outras lojas', lista: [] });
+    porLoja.get(k).lista.push(cp);
+  }
+  const fontes = (cp) => {
+    const nomes = cp.origens?.length ? cp.origens : (cp.fonte ? [lojaDaUrl(cp.fonte)] : []);
+    return nomes.length ? `<div class="sub">Fonte: ${cp.fonte ? `<a href="${esc(urlSegura(cp.fonte))}" target="_blank" rel="noopener">${esc(nomes.join(' + '))}</a>` : esc(nomes.join(' + '))}</div>` : '';
+  };
+  $('#lista-cupons').innerHTML = todos.length
+    ? [...porLoja.values()].sort((x, y) => y.lista.length - x.lista.length).map((g) =>
+      `<div class="card grupo-cupons"><h2>${esc(g.nome)} <span class="desc">${g.lista.length}</span></h2>${g.lista.map((cp) => htmlCupom(cp) + fontes(cp)).join('')}</div>`).join('')
+    : '<div class="vazio">Nenhum cupom encontrado ainda. A busca diária preenche esta lista.</div>';
+}
+
+function preencherCategorias() {
+  const cats = [...new Set(estado.itens.map((i) => i.categoria).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const sel = $('#f-categoria');
+  const atual = sel.value;
+  sel.innerHTML = '<option value="">Todas as categorias</option>' + cats.map((c) => `<option>${esc(c)}</option>`).join('');
+  sel.value = cats.includes(atual) ? atual : '';
+  $('#lista-categorias').innerHTML = cats.map((c) => `<option value="${esc(c)}">`).join('');
+}
+
+// ---------- edição ----------
+let editandoId = null;
+
+function abrirForm(id) {
+  editandoId = id || null;
+  const f = $('#form-item');
+  f.reset();
+  const item = estado.itens.find((i) => i.id === id);
+  $('#dlg-titulo').textContent = item ? 'Editar item' : 'Novo item';
+  $('#btn-excluir').hidden = !item;
+  if (item) {
+    f.nome.value = item.nome || '';
+    f.termoBusca.value = item.termoBusca || '';
+    f.categoria.value = item.categoria || '';
+    f.precoAlvo.value = item.precoAlvo ?? '';
+    f.prioridade.value = item.prioridade || 'media';
+    f.links.value = (item.links || []).map((l) => l.url).join('\n');
+    f.observacao.value = item.observacao || '';
+    f.excluir.value = item.excluir || '';
+  }
+  $('#dlg-item').showModal();
+}
+
+async function persistir(msg) {
+  if (DEMO) { toast('Modo demonstração: nada foi salvo'); return; }
+  if (temGithub()) {
+    try { await gravarItensGithub(msg); toast('Salvo no GitHub ✓ — entra na próxima busca de ofertas'); }
+    catch (e) { toast('Não consegui salvar no GitHub'); aviso(`Erro ao salvar no GitHub: ${esc(e.message)}. Recarregue a página e tente de novo.`); }
+    return;
+  }
+  localStorage.setItem(LOCAL_KEY, JSON.stringify(estado.itens));
+  toast('Salvo neste aparelho');
+}
+
+async function salvarItem(ev) {
+  ev.preventDefault();
+  const f = ev.target;
+  const nome = f.nome.value.trim();
+  if (!nome) return;
+  const links = f.links.value.split(/\s+/).filter((s) => /^https?:\/\//i.test(s)).map((url) => ({ loja: lojaDaUrl(url), url }));
+  const dados = {
+    nome,
+    termoBusca: f.termoBusca.value.trim() || nome,
+    categoria: f.categoria.value.trim(),
+    precoAlvo: f.precoAlvo.value ? Number(f.precoAlvo.value) : null,
+    prioridade: f.prioridade.value,
+    observacao: f.observacao.value.trim(),
+    excluir: f.excluir.value.trim(),
+    links,
+  };
+  const editando = editandoId;
+  if (editando) {
+    const i = estado.itens.findIndex((x) => x.id === editando);
+    estado.itens[i] = { ...estado.itens[i], ...dados };
+  } else {
+    let id = slug(nome) || 'item';
+    while (estado.itens.some((x) => x.id === id)) id += '-' + Math.random().toString(36).slice(2, 5);
+    estado.itens.push({ id, ...dados, criadoEm: hojeISO() });
+  }
+  $('#dlg-item').close();
+  preencherCategorias();
+  render();
+  await persistir(`${editando ? 'Edita' : 'Adiciona'} item: ${nome}`);
+}
+
+async function excluirItem() {
+  const item = estado.itens.find((i) => i.id === editandoId);
+  if (!item || !confirm(`Excluir "${item.nome}" da lista?`)) return;
+  estado.itens = estado.itens.filter((i) => i.id !== editandoId);
+  $('#dlg-item').close();
+  preencherCategorias();
+  render();
+  await persistir(`Remove item: ${item.nome}`);
+}
+
+// ---------- eventos ----------
+function trocarAba(nome) {
+  $$('.aba').forEach((b) => b.classList.toggle('ativa', b.dataset.aba === nome));
+  $$('.painel').forEach((p) => (p.hidden = p.id !== `painel-${nome}`));
+  $('#btn-novo').hidden = nome !== 'itens';
+}
+
+function iniciar() {
+  $$('.aba').forEach((b) => b.addEventListener('click', () => trocarAba(b.dataset.aba)));
+  ['#f-busca', '#f-categoria', '#f-ordem', '#f-alvo'].forEach((s) => $(s).addEventListener('input', render));
+  $('#btn-novo').addEventListener('click', () => abrirForm());
+  $('#btn-cancelar').addEventListener('click', () => $('#dlg-item').close());
+  $('#btn-excluir').addEventListener('click', excluirItem);
+  $('#form-item').addEventListener('submit', salvarItem);
+  $('#btn-recarregar').addEventListener('click', carregar);
+  $$('.btn-visao').forEach((b) => b.addEventListener('click', () => { localStorage.setItem(VISAO_KEY, b.dataset.visao); marcarVisao(); render(); }));
+  marcarVisao();
+
+  document.addEventListener('click', async (ev) => {
+    const ed = ev.target.closest('[data-editar]');
+    if (ed) return abrirForm(ed.dataset.editar);
+    const cp = ev.target.closest('[data-copiar]');
+    if (cp) {
+      try { await navigator.clipboard.writeText(cp.dataset.copiar); toast(`Cupom ${cp.dataset.copiar} copiado`); }
+      catch { prompt('Copie o cupom:', cp.dataset.copiar); }
+    }
+  });
+
+  // configuração do GitHub
+  const fc = $('#form-config');
+  const c = cfg();
+  fc.owner.value = c.owner || '';
+  fc.repo.value = c.repo || '';
+  fc.branch.value = c.branch || 'main';
+  $('#config-status').textContent = c.token ? 'Token salvo neste navegador.' : 'Nenhum token salvo.';
+  fc.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const novo = { owner: fc.owner.value.trim(), repo: fc.repo.value.trim(), branch: fc.branch.value.trim() || 'main', token: fc.token.value.trim() || cfg().token };
+    localStorage.setItem(CFG_KEY, JSON.stringify(novo));
+    fc.token.value = '';
+    try {
+      const remotos = await lerItensGithub();
+      const locais = JSON.parse(localStorage.getItem(LOCAL_KEY) || 'null');
+      if (locais?.length) {
+        const ids = new Set(remotos.map((i) => i.id));
+        const novos = locais.filter((i) => !ids.has(i.id));
+        if (novos.length && confirm(`Enviar ${novos.length} item(ns) salvos só neste aparelho para o GitHub?`)) {
+          estado.itens = [...remotos, ...novos];
+          await gravarItensGithub(`Importa ${novos.length} item(ns) do aparelho`);
+        }
+        localStorage.removeItem(LOCAL_KEY);
+      }
+      $('#config-status').textContent = 'Conectado ao GitHub ✓';
+      toast('Conectado ao GitHub ✓');
+      await carregar();
+      trocarAba('itens');
+    } catch (e) {
+      $('#config-status').textContent = `Falhou: ${e.message}`;
+    }
+  });
+  $('#btn-limpar-config').addEventListener('click', () => {
+    const atual = cfg();
+    delete atual.token;
+    localStorage.setItem(CFG_KEY, JSON.stringify(atual));
+    $('#config-status').textContent = 'Token removido deste navegador.';
+  });
+  $('#btn-exportar').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ itens: estado.itens }, null, 2)], { type: 'application/json' });
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `itens-${hojeISO()}.json` });
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  carregar();
+}
+
+iniciar();
