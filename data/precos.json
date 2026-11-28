@@ -1,26 +1,35 @@
 {
-  "atualizadoEm": "2026-11-27T22:34:38.109Z",
+  "atualizadoEm": "2026-11-28T17:16:14.465Z",
   "itens": {
     "caixa-organizadora-grande": {
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "verificadoEm": "2026-11-27T22:34:38.109Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-11-28T17:16:14.465Z"
     },
     "organizador-de-tempero": {
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "verificadoEm": "2026-11-27T22:34:38.109Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-11-28T17:16:14.465Z"
     },
     "chapa-bruxismo": {
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "verificadoEm": "2026-11-27T22:34:38.109Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-11-28T17:16:14.465Z"
     },
     "cortina": {
       "precos": [],
@@ -55,35 +64,50 @@
           "fonte": "Pelando"
         }
       ],
-      "verificadoEm": "2026-11-27T22:34:38.109Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-11-28T17:16:14.465Z"
     },
     "higienizador-de-sapatos": {
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "verificadoEm": "2026-11-27T22:34:38.109Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-11-28T17:16:14.465Z"
     },
     "capa-sapatos": {
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "verificadoEm": "2026-11-27T22:34:38.109Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-11-28T17:16:14.465Z"
     },
     "adaptador-da-cafeteira": {
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "verificadoEm": "2026-11-27T22:34:38.109Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-11-28T17:16:14.465Z"
     },
     "docker-de-relogio": {
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "verificadoEm": "2026-11-27T22:34:38.109Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-11-28T17:16:14.465Z"
     },
     "umidificador": {
       "precos": [],
@@ -100,14 +124,20 @@
           "fonte": "Pelando"
         }
       ],
-      "verificadoEm": "2026-11-27T22:34:38.109Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-11-28T17:16:14.465Z"
     },
     "short-muay-thai": {
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "verificadoEm": "2026-11-27T22:34:38.109Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-11-28T17:16:14.465Z"
     },
     "alcool-isopropilico": {
       "precos": [],
@@ -133,7 +163,10 @@
           "fonte": "Pelando"
         }
       ],
-      "verificadoEm": "2026-11-27T22:34:38.109Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-11-28T17:16:14.465Z"
     }
   }
 }
