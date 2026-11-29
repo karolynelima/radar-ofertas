@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-11-28T17:16:14.465Z",
+  "atualizadoEm": "2026-11-29T17:20:56.363Z",
   "itens": {
     "caixa-organizadora-grande": {
       "precos": [],
@@ -9,7 +9,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-11-28T17:16:14.465Z"
+      "verificadoEm": "2026-11-29T17:20:56.363Z"
     },
     "organizador-de-tempero": {
       "precos": [],
@@ -19,7 +19,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-11-28T17:16:14.465Z"
+      "verificadoEm": "2026-11-29T17:20:56.363Z"
     },
     "chapa-bruxismo": {
       "precos": [],
@@ -29,7 +29,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-11-28T17:16:14.465Z"
+      "verificadoEm": "2026-11-29T17:20:56.363Z"
     },
     "cortina": {
       "precos": [],
@@ -67,7 +67,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-11-28T17:16:14.465Z"
+      "verificadoEm": "2026-11-29T17:20:56.363Z"
     },
     "higienizador-de-sapatos": {
       "precos": [],
@@ -77,7 +77,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-11-28T17:16:14.465Z"
+      "verificadoEm": "2026-11-29T17:20:56.363Z"
     },
     "capa-sapatos": {
       "precos": [],
@@ -87,7 +87,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-11-28T17:16:14.465Z"
+      "verificadoEm": "2026-11-29T17:20:56.363Z"
     },
     "adaptador-da-cafeteira": {
       "precos": [],
@@ -97,7 +97,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-11-28T17:16:14.465Z"
+      "verificadoEm": "2026-11-29T17:20:56.363Z"
     },
     "docker-de-relogio": {
       "precos": [],
@@ -107,7 +107,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-11-28T17:16:14.465Z"
+      "verificadoEm": "2026-11-29T17:20:56.363Z"
     },
     "umidificador": {
       "precos": [],
@@ -127,7 +127,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-11-28T17:16:14.465Z"
+      "verificadoEm": "2026-11-29T17:20:56.363Z"
     },
     "short-muay-thai": {
       "precos": [],
@@ -137,7 +137,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-11-28T17:16:14.465Z"
+      "verificadoEm": "2026-11-29T17:20:56.363Z"
     },
     "alcool-isopropilico": {
       "precos": [],
@@ -166,7 +166,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-11-28T17:16:14.465Z"
+      "verificadoEm": "2026-11-29T17:20:56.363Z"
     }
   }
 }

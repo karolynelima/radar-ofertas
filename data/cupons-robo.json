@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-11-28T17:16:29.694Z",
+  "atualizadoEm": "2026-11-29T17:21:11.442Z",
   "lojas": {
     "Mercado Livre": [
       {
@@ -60,7 +60,7 @@
       {
         "loja": "Mercado Livre",
         "codigo": "DESCONTO",
-        "descricao": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Selecionados",
+        "descricao": "25% OFF em produtos selecionados com cupom Mercado Livre",
         "detalhe": "25% OFF · em produtos Mercado Livre",
         "validade": "2027-05-31",
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
