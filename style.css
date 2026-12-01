@@ -250,3 +250,13 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 .alerta-item.destaque { box-shadow: 0 0 0 3px var(--roxo); transition: box-shadow .3s; }
 .convite { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--roxo-claro); }
 .convite .acoes { margin-left: auto; }
+
+/* trazer produtos das contas */
+.passos { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: .9rem; }
+.previa-importar { display: flex; flex-direction: column; gap: 6px; max-height: 40vh; overflow: auto; }
+.linha-importar { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--borda); border-radius: 10px; padding: 8px; }
+.linha-importar > div { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.linha-importar input[type=checkbox] { width: 20px; height: 20px; margin-top: 10px; accent-color: var(--roxo); }
+.linha-importar.repetido { opacity: .6; }
+#form-importar > .acoes:last-child { position: sticky; bottom: -18px; margin: 0 -18px -18px; padding: 12px 18px; background: var(--card); border-top: 1px solid var(--borda); }
+.convite .msg { flex: 1 1 220px; }

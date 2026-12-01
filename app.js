@@ -34,9 +34,13 @@ const LOJAS = [
   ['carrefour.', 'Carrefour'], ['leroymerlin.', 'Leroy Merlin'], ['submarino.', 'Submarino'],
   ['nike.', 'Nike'], ['adidas.', 'Adidas'], ['tokstok.', 'Tok&Stok'], ['mobly.', 'Mobly'], ['drogasil.', 'Drogasil'],
 ];
+// links curtos que os apps usam ao compartilhar
+const CURTOS = { 'amzn.to': 'Amazon', 'a.co': 'Amazon', 'amzn.com': 'Amazon', 'meli.la': 'Mercado Livre', 'mercadolivre.com': 'Mercado Livre',
+  'shope.ee': 'Shopee', 's.shopee.com.br': 'Shopee', 'divulgador.magalu.com': 'Magalu', 'a.aliexpress.com': 'AliExpress', 's.click.aliexpress.com': 'AliExpress' };
 function lojaDaUrl(url) {
   let host = '';
   try { host = new URL(url).hostname.replace(/^www\./, ''); } catch { return 'Loja'; }
+  if (CURTOS[host]) return CURTOS[host];
   const achou = LOJAS.find(([d]) => host.includes(d));
   if (achou) return achou[1];
   const base = host.split('.')[0];
@@ -423,7 +427,7 @@ const AMBIGUAS = { placa: 'eletrônica, de vídeo…', capa: 'de chuva, de celul
 function avaliarTermo(termo) {
   const ws = semAcento(termo).split(/[^a-z0-9]+/).filter((w) => w && !PALAVRAS_VAZIAS.has(w));
   const temMedida = /\d/.test(termo);
-  const ambigua = ws.map((w) => [w, AMBIGUAS[w]]).find(([, v]) => v);
+  const ambigua = ws.length <= 2 ? ws.map((w) => [w, AMBIGUAS[w]]).find(([, v]) => v) : null; // com 3+ palavras o contexto já desfaz a dúvida
   if (!ws.length) return null;
   const dicas = [];
   if (ws.length === 1) dicas.push('Uma palavra só traz qualquer coisa. Junte <b>tipo + detalhe</b>: material, estilo, marca ou medida.');
@@ -721,7 +725,7 @@ function marcarAlerta(id, servico, ligado) {
 // convite para ligar os alertas logo depois de adicionar um item
 function convidarAlertas(item) {
   const c = $('#convite');
-  c.innerHTML = `🔔 <b>${esc(item.nome)}</b> foi adicionado. Ligue os alertas para ser avisada mesmo com o PC desligado.
+  c.innerHTML = `<span class="msg">🔔 <b>${esc(item.nome)}</b> foi adicionado. Ligue os alertas para ser avisada mesmo com o PC desligado.</span>
     <span class="acoes"><button class="btn pequeno primario" data-ir-alertas="${esc(item.id)}">Ligar alertas agora</button>
     <button class="btn pequeno" data-fechar-convite>Depois</button></span>`;
   c.hidden = false;
@@ -733,6 +737,114 @@ function irParaAlertas(id) {
   const el = document.getElementById(`alerta-${id}`);
   if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.classList.add('destaque'); setTimeout(() => el.classList.remove('destaque'), 2500); }
 }
+
+// ---------- trazer produtos das contas: menu Compartilhar e importar links ----------
+const extrairLinks = (texto) => [...new Set((String(texto || '').match(/https?:\/\/[^\s<>"']+/g) || []).map((u) => u.replace(/[).,;!?]+$/, '')))];
+
+// nome do produto a partir do endereço (a maioria das lojas põe o nome no link)
+function nomeDoLink(url) {
+  let u;
+  try { u = new URL(url); } catch { return ''; }
+  const partes = u.pathname.split('/').map((p) => { try { return decodeURIComponent(p); } catch { return p; } }).filter(Boolean);
+  let slug = '';
+  const iDp = partes.findIndex((p) => p === 'dp' || p === 'gp');
+  if (/amazon\./.test(u.hostname) && iDp > 0) slug = partes[iDp - 1];
+  else if (/mercadoli(vre|bre)/.test(u.hostname)) slug = (partes.find((p) => /^MLB-?\d+-/.test(p)) || partes[0] || '').replace(/^MLB-?\d+-/, '').replace(/-_JM$/, '');
+  else if (/shopee\./.test(u.hostname)) slug = (partes.find((p) => /-i\.\d+\.\d+$/.test(p)) || '').replace(/-i\.\d+\.\d+$/, '');
+  else if (/magazineluiza|magalu/.test(u.hostname)) slug = partes[0] || '';
+  else slug = partes.filter((p) => p.includes('-')).sort((a, b) => b.length - a.length)[0] || '';
+  const nome = slug.replace(/[-_+]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return nome.length >= 4 && !/^[A-Z0-9]{8,}$/.test(nome) ? (nome.charAt(0).toUpperCase() + nome.slice(1)).slice(0, 90) : '';
+}
+
+// nome a partir do título/texto que o app manda ao compartilhar ("Confira X por R$ 29,90! https://…")
+function nomeCompartilhado(titulo, texto) {
+  for (const bruto of [titulo, texto]) {
+    let t = String(bruto || '').replace(/https?:\/\/\S+/g, ' ').split('\n').map((l) => l.trim()).filter(Boolean)[0] || '';
+    t = t.replace(/^(confira|olha|veja|achei|compre|d[áa] uma olhada|olha s[óo]|encontrei)[^:]*:\s*/i, '')
+      .replace(/^(confira|olha|veja)\s+/i, '')
+      .replace(/\s+(por|a partir de|de)\s+R\$\s?[\d.,]+.*$/i, '').replace(/R\$\s?[\d.,]+.*$/i, '')
+      .replace(/\s+(no|na)\s+(mercado livre|amazon|shopee|magalu|aliexpress|shein)\b.*$/i, '')
+      .replace(/[\s!.,:;-]+$/, '').replace(/\s+/g, ' ').trim();
+    if (t.length >= 4 && !/^(mercado livre|amazon|shopee|magalu|aliexpress)$/i.test(t)) return t.slice(0, 90);
+  }
+  return '';
+}
+
+// o celular abriu o Radar pelo menu Compartilhar: abre o formulário já preenchido
+function receberCompartilhado() {
+  const q = new URLSearchParams(location.search);
+  if (!q.has('link') && !q.has('texto') && !q.has('titulo')) return;
+  const links = extrairLinks(`${q.get('link') || ''} ${q.get('texto') || ''}`);
+  const nome = nomeCompartilhado(q.get('titulo'), q.get('texto')) || nomeDoLink(links[0]);
+  history.replaceState(null, '', location.pathname);
+  trocarAba('itens');
+  abrirForm();
+  const f = $('#form-item');
+  f.nome.value = nome;
+  f.links.value = links.join('\n');
+  atualizarDicaTermo();
+  toast(links.length ? 'Produto recebido: confira o nome e salve' : 'Não veio link; preencha o nome e salve');
+}
+
+// importar vários links de uma vez (favoritos, lista de desejos, conversa…)
+let previaImportar = [];
+function atualizarPreviaImportar() {
+  const f = $('#form-importar');
+  const jaTem = new Set(estado.itens.flatMap((i) => (i.links || []).map((l) => l.url)));
+  previaImportar = extrairLinks(f.texto.value).map((url) => ({ url, nome: nomeDoLink(url), loja: lojaDaUrl(url), repetido: jaTem.has(url) }));
+  $('#previa-importar').innerHTML = previaImportar.length ? previaImportar.map((p, i) => `
+    <div class="linha-importar ${p.repetido ? 'repetido' : ''}">
+      <input type="checkbox" data-imp-chk="${i}" ${p.repetido ? '' : 'checked'} aria-label="Importar este link">
+      <div><input data-imp-nome="${i}" value="${esc(p.nome)}" placeholder="Nome do produto (o link não traz)">
+        <span class="desc">${esc(p.loja)}${p.repetido ? ' · já está na sua lista' : ''}</span></div>
+    </div>`).join('') : '<span class="desc">Nenhum link encontrado ainda.</span>';
+  contarImportar();
+}
+function contarImportar() {
+  const n = $$('[data-imp-chk]').filter((c) => c.checked).length;
+  const b = $('#btn-confirmar-importar');
+  b.disabled = !n;
+  b.textContent = n ? `Adicionar ${n} item(ns)` : 'Adicionar';
+}
+async function confirmarImportar(ev) {
+  ev.preventDefault();
+  const escolhidos = previaImportar.map((p, i) => ({ ...p, nome: ($(`[data-imp-nome="${i}"]`).value || '').trim(), ok: $(`[data-imp-chk="${i}"]`).checked }))
+    .filter((p) => p.ok).map((p) => ({ ...p, nome: p.nome || `Produto ${p.loja}` }));
+  if (!escolhidos.length) return;
+  const usados = new Set(estado.itens.map((i) => i.id));
+  const novos = escolhidos.map((p) => {
+    let id = slug(p.nome) || 'item';
+    while (usados.has(id)) id += '-' + Math.random().toString(36).slice(2, 5);
+    usados.add(id);
+    return { id, nome: p.nome, termoBusca: p.nome, categoria: '', precoAlvo: null, prioridade: 'media', observacao: '', excluir: '',
+      links: [{ loja: p.loja, url: p.url }], criadoEm: hojeISO() };
+  });
+  const aplicar = (lista) => [...lista, ...novos.filter((n) => !lista.some((x) => x.id === n.id))];
+  estado.itens = aplicar(estado.itens);
+  $('#dlg-importar').close();
+  preencherCategorias();
+  render();
+  await persistir(`Importa ${novos.length} item(ns)`, aplicar);
+  if (novos.length === 1) convidarAlertas(novos[0]);
+  else {
+    const c = $('#convite');
+    c.innerHTML = `<span class="msg">📥 <b>${novos.length} itens</b> importados. Dica: confira os nomes (toque em ✏️) e ligue os alertas.</span>
+      <span class="acoes"><button class="btn pequeno primario" data-ir-alertas="${esc(novos[0].id)}">Ligar alertas</button>
+      <button class="btn pequeno" data-fechar-convite>Depois</button></span>`;
+    c.hidden = false;
+  }
+}
+function abrirImportar() {
+  const f = $('#form-importar');
+  f.reset();
+  atualizarPreviaImportar();
+  $('#dlg-importar').showModal();
+}
+
+// botão "Instalar o Radar" (o Chrome avisa quando o site pode ser instalado)
+let pedidoInstalar = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedidoInstalar = e; const b = $('#btn-instalar'); if (b) b.hidden = false; });
 
 // ---------- buscar ofertas agora (dispara o robô no GitHub Actions) ----------
 const WORKFLOW = 'atualizar-ofertas.yml';
@@ -897,7 +1009,24 @@ function iniciar() {
     URL.revokeObjectURL(a.href);
   });
 
-  carregar();
+  // importar / compartilhar / instalar
+  document.addEventListener('click', (ev) => {
+    if (ev.target.closest('[data-abrir-importar]')) abrirImportar();
+    if (ev.target.closest('[data-fechar-importar]')) $('#dlg-importar').close();
+  });
+  $('#form-importar').texto.addEventListener('input', atualizarPreviaImportar);
+  $('#previa-importar').addEventListener('change', contarImportar);
+  $('#form-importar').addEventListener('submit', confirmarImportar);
+  $('#btn-instalar').addEventListener('click', async () => {
+    if (!pedidoInstalar) return;
+    pedidoInstalar.prompt();
+    await pedidoInstalar.userChoice;
+    pedidoInstalar = null;
+    $('#btn-instalar').hidden = true;
+  });
+  if ('serviceWorker' in navigator && !DEMO) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+  carregar().then(receberCompartilhado);
 }
 
 iniciar();

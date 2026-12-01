@@ -8,7 +8,7 @@
   <title>Radar de Ofertas</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -46,6 +46,7 @@
           <option value="nome">Nome</option>
         </select>
         <label class="chk"><input id="f-alvo" type="checkbox"> Só abaixo do preço-alvo</label>
+        <button type="button" class="btn pequeno" data-abrir-importar title="Importar vários links de produtos">📥 Importar</button>
         <div class="visao" role="group" aria-label="Modo de visualização">
           <button type="button" class="btn-visao" data-visao="grade" title="Cards" aria-label="Ver em cards">▦</button>
           <button type="button" class="btn-visao" data-visao="lista" title="Lista" aria-label="Ver em lista">☰</button>
@@ -90,6 +91,21 @@
         </form>
         <p id="config-status" class="sub"></p>
       </div>
+      <div class="card" id="card-contas">
+        <h2>📲 Trazer produtos das suas contas</h2>
+        <p class="sub">As lojas não deixam outros sites lerem seus favoritos e listas, então o caminho é mandar os produtos para cá:</p>
+        <ol class="passos">
+          <li><b>Pelo botão Compartilhar (Android):</b> instale o Radar no celular (no Chrome: ⋮ → <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>).
+            Depois, no app do Mercado Livre, Amazon, Shopee ou de qualquer loja, abra o produto, toque em <b>Compartilhar</b> e escolha <b>Radar</b>.
+            O item chega preenchido; é só conferir e salvar.</li>
+          <li><b>Vários de uma vez:</b> copie os links dos seus favoritos ou da lista de desejos e cole em <b>Importar vários links</b>.
+            Funciona também com uma conversa inteira do WhatsApp em que você mandou links para si mesma.</li>
+        </ol>
+        <div class="acoes">
+          <button type="button" class="btn primario" data-abrir-importar>📥 Importar vários links</button>
+          <button type="button" class="btn" id="btn-instalar" hidden>📲 Instalar o Radar</button>
+        </div>
+      </div>
       <div class="card">
         <h2>Backup</h2>
         <div class="acoes">
@@ -132,6 +148,20 @@
         <span class="espaco"></span>
         <button type="button" id="btn-cancelar" class="btn">Cancelar</button>
         <button type="submit" class="btn primario">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-importar">
+    <form id="form-importar" class="form" method="dialog">
+      <h2>📥 Importar produtos</h2>
+      <p class="sub">Cole links de produtos: um por linha, ou um texto inteiro (lista, conversa). Cada link vira um item; dá para ajustar o nome antes.</p>
+      <textarea name="texto" rows="5" placeholder="https://produto.mercadolivre.com.br/MLB-…&#10;https://www.amazon.com.br/…/dp/…&#10;https://shopee.com.br/…"></textarea>
+      <div id="previa-importar" class="previa-importar"></div>
+      <div class="acoes">
+        <span class="espaco"></span>
+        <button type="button" class="btn" data-fechar-importar>Cancelar</button>
+        <button type="submit" class="btn primario" id="btn-confirmar-importar" disabled>Adicionar</button>
       </div>
     </form>
   </dialog>
