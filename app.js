@@ -368,13 +368,21 @@ function renderCupons() {
     : '<div class="vazio">Nenhum cupom encontrado ainda. A busca diária preenche esta lista.</div>';
 }
 
+const CATEGORIAS_PADRAO = ['Casa', 'Cozinha', 'Eletrônicos', 'Moda', 'Beleza', 'Saúde', 'Esporte', 'Pets', 'Outros'];
+
 function preencherCategorias() {
   const cats = [...new Set(estado.itens.map((i) => i.categoria).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
   const sel = $('#f-categoria');
   const atual = sel.value;
   sel.innerHTML = '<option value="">Todas as categorias</option>' + cats.map((c) => `<option>${esc(c)}</option>`).join('');
   sel.value = cats.includes(atual) ? atual : '';
-  $('#lista-categorias').innerHTML = cats.map((c) => `<option value="${esc(c)}">`).join('');
+  // lista do formulário: categorias da sua lista + sugestões padrão + criar nova
+  const doForm = [...new Set([...cats, ...CATEGORIAS_PADRAO])].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const fs = $('#form-item').categoriaSel;
+  const escolhida = fs.value;
+  fs.innerHTML = '<option value="">Sem categoria</option>' + doForm.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')
+    + '<option value="__nova">➕ Nova categoria…</option>';
+  if ([...fs.options].some((o) => o.value === escolhida)) fs.value = escolhida;
 }
 
 // ---------- edição ----------
@@ -384,13 +392,18 @@ function abrirForm(id) {
   editandoId = id || null;
   const f = $('#form-item');
   f.reset();
+  f.categoria.hidden = true;
+  f.categoria.required = false;
   const item = estado.itens.find((i) => i.id === id);
   $('#dlg-titulo').textContent = item ? 'Editar item' : 'Novo item';
   $('#btn-excluir').hidden = !item;
   if (item) {
     f.nome.value = item.nome || '';
     f.termoBusca.value = item.termoBusca || '';
-    f.categoria.value = item.categoria || '';
+    if (item.categoria && ![...f.categoriaSel.options].some((o) => o.value === item.categoria)) {
+      f.categoriaSel.add(new Option(item.categoria, item.categoria), f.categoriaSel.options.length - 1);
+    }
+    f.categoriaSel.value = item.categoria || '';
     f.precoAlvo.value = item.precoAlvo ?? '';
     f.prioridade.value = item.prioridade || 'media';
     f.links.value = (item.links || []).map((l) => l.url).join('\n');
@@ -438,7 +451,7 @@ async function salvarItem(ev) {
   const dados = {
     nome,
     termoBusca: f.termoBusca.value.trim() || nome,
-    categoria: f.categoria.value.trim(),
+    categoria: f.categoriaSel.value === '__nova' ? f.categoria.value.trim() : f.categoriaSel.value,
     precoAlvo: f.precoAlvo.value ? Number(f.precoAlvo.value) : null,
     prioridade: f.prioridade.value,
     observacao: f.observacao.value.trim(),
@@ -561,6 +574,13 @@ function iniciar() {
   $('#btn-cancelar').addEventListener('click', () => $('#dlg-item').close());
   $('#btn-excluir').addEventListener('click', excluirItem);
   $('#form-item').addEventListener('submit', salvarItem);
+  $('#form-item').categoriaSel.addEventListener('change', (ev) => {
+    const nova = ev.target.value === '__nova';
+    const campo = $('#form-item').categoria;
+    campo.hidden = !nova;
+    campo.required = nova;
+    if (nova) { campo.value = ''; campo.focus(); }
+  });
   $('#btn-recarregar').addEventListener('click', carregar);
   $('#btn-buscar').addEventListener('click', buscarAgora);
   $$('.btn-visao').forEach((b) => b.addEventListener('click', () => { localStorage.setItem(VISAO_KEY, b.dataset.visao); marcarVisao(); render(); }));
