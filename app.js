@@ -349,7 +349,14 @@ function htmlCard(item, a) {
         <span class="desc">${esc(o.loja || '')}${o.lojas > 1 ? ` · ${o.lojas} lojas` : ''}</span></div></div>`).join('')}
       <a class="sub" href="${esc(urlSegura(busca))}" target="_blank" rel="noopener">Ver todos no Zoom ↗</a> <span class="desc">· gostou de um? Cole o link dele no item para acompanhar só ele.</span></div>` : '';
 
-    const semNada = !a.melhor && !regs.length && !a.promocoes.length
+    // item que o robô ainda não processou: explica o porquê em vez de dizer "nada encontrado"
+    const naoBuscado = !estado.precos.itens?.[item.id];
+    const semNada = naoBuscado
+      ? (temGithub() || DEMO
+        ? `<div class="dica-vazio">⏳ <b>Ainda não buscado.</b> O robô procura ofertas deste item na próxima rodada (todo dia às 6h) ou quando você toca em <b>Buscar agora</b>.</div>`
+        : `<div class="dica-vazio aviso-local">⚠️ <b>Salvo só neste aparelho</b>, então o robô ainda não vê este item.
+            Configure o token na aba <b>Configurar</b> para enviar a lista e o robô buscar as ofertas.</div>`)
+      : !a.melhor && !regs.length && !a.promocoes.length
       ? `<div class="dica-vazio">Nada encontrado para <b>“${esc(item.termoBusca || item.nome)}”</b> hoje.
           ${comparador ? '' : `Tente descrever como as lojas chamam o produto (toque em ✏️) ou <a href="${esc(urlSegura(busca))}" target="_blank" rel="noopener">veja a busca no Zoom ↗</a>.`}</div>` : '';
     const sugestoes = (a.c.sugestoes || []).slice(0, 3);
@@ -460,6 +467,7 @@ function abrirForm(id) {
   resetarExcluir();
   const f = $('#form-item');
   f.reset();
+  f.nome.placeholder = 'Ex.: Air fryer Mondial 4L';
   f.categoria.hidden = true;
   f.categoria.required = false;
   const item = estado.itens.find((i) => i.id === id);
@@ -789,7 +797,12 @@ function receberCompartilhado() {
   f.nome.value = nome;
   f.links.value = links.join('\n');
   atualizarDicaTermo();
-  toast(links.length ? 'Produto recebido: confira o nome e salve' : 'Não veio link; preencha o nome e salve');
+  if (!nome) {
+    // apps como o do Mercado Livre mandam só o link curto, sem o nome
+    f.nome.placeholder = `${links.length ? lojaDaUrl(links[0]) : 'O app'} não mandou o nome: digite aqui`;
+    f.nome.focus();
+  }
+  toast(!links.length ? 'Não veio link; preencha o nome e salve' : nome ? 'Produto recebido: confira o nome e salve' : 'Link recebido: falta só o nome do produto');
 }
 
 // importar vários links de uma vez (favoritos, lista de desejos, conversa…)
