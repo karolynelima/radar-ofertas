@@ -176,6 +176,9 @@ function parecido(termo, titulo) {
     || (/\d/.test(t) && tituloJunto.includes(t));
   // códigos de modelo (têm número) são obrigatórios: evita trazer outro modelo
   if (tt.filter((t) => /\d/.test(t)).some((t) => !tem(t))) return false;
+  // a primeira palavra é o tipo de produto ("short", "cortina", "caixa"…): tem que estar no título
+  // (evita "short muay thai rosa" trazer "bandagem muay thai rosa")
+  if (!/\d/.test(tt[0]) && !tem(tt[0])) return false;
   return tt.filter(tem).length / tt.length >= 0.7;
 }
 
