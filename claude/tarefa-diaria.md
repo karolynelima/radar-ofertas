@@ -12,12 +12,12 @@ aqui no PC você roda o robô completo primeiro e depois faz o que o robô não 
    Leia então `data/itens.json`, `data/precos.json` e `data/cupons-robo.json`.
 3. Para **cada item**:
    - **Sem preço nem opções**: o robô já busca o termo no Zoom (`opcoes` em `precos.json`).
-     Se mesmo assim o item ficou vazio, use a busca na web para achar o produto em lojas que
-     permitem assistentes de IA e deixe até 3 sugestões em `cupons.json → itens[id].sugestoes`
+     Se mesmo assim o item ficou vazio, use a busca na web para achar o produto em lojas
+     e deixe até 3 sugestões em `cupons.json → itens[id].sugestoes`
      (nome, preço, url **direto da loja**, imagem). Se o item for genérico (ex.: "Cortina"),
      **não** escolha um modelo por ela: as sugestões são para a dona da lista decidir.
    - **Opções com link "via Zoom"** (sem `urlLoja`): se a busca na web mostrar a página do mesmo
-     produto numa loja que permite, registre o link direto como sugestão.
+     produto numa loja, registre o link direto como sugestão.
    - **Preço que o robô não conseguiu ler** (`status: "erro"`): confira o preço na
      página e registre em `cupons.json → itens[id].promocoes` se estiver bom.
    - **Promoções**: procure ofertas atuais em Cuponomia, Méliuz, Gatry e nas próprias lojas
@@ -59,4 +59,3 @@ aqui no PC você roda o robô completo primeiro e depois faz o que o robô não 
 - Não edite à mão `data/precos.json` nem `data/cupons-robo.json`: eles só mudam pelo robô (passo 2).
 - Não remova itens nem mude nome, prioridade, preço-alvo ou observação dos itens.
 - Não crie contas, não faça login e não compre nada.
-- Não abra você mesmo sites cujo robots.txt proíbe assistentes de IA (Zoom, Buscapé, Amazon, Mercado Livre, AliExpress): use os dados que o robô já trouxe em `data/precos.json`. Para achar um link direto de loja, use a busca na web e só lojas que permitem.
