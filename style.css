@@ -195,3 +195,9 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
   .l-selos { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
   .l-nome b { white-space: normal; }
 }
+
+/* botões do formulário sempre visíveis no celular */
+#form-item > .acoes:last-child {
+  position: sticky; bottom: -18px; margin: 0 -18px -18px; padding: 12px 18px;
+  background: var(--card); border-top: 1px solid var(--borda);
+}

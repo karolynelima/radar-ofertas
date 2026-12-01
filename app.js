@@ -164,13 +164,19 @@ async function carregar() {
 }
 
 // ---------- cálculo por item ----------
+const palavras = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 2);
+
 function analisar(item) {
   const p = estado.precos.itens?.[item.id] || {};
   const c = estado.cupons.itens?.[item.id] || {};
   const ofertas = [];
   (p.precos || []).forEach((x) => x.status === 'ok' && x.preco && ofertas.push({ loja: x.loja, preco: x.preco, url: x.url }));
   // promoções: as do robô (posts do Pelando) + as que o Claude achou
-  const promocoes = [...(p.promocoes || []), ...(c.promocoes || [])].filter((x) => x.preco).sort((a, b) => a.preco - b.preco);
+  const ignorar = palavras(item.excluir || '');
+  const promocoes = [...(p.promocoes || []), ...(c.promocoes || [])]
+    .filter((x) => x.preco)
+    .filter((x) => !ignorar.length || !palavras(x.titulo).some((w) => ignorar.some((g) => w === g || (w.startsWith(g) && w.length - g.length <= 2))))
+    .sort((a, b) => a.preco - b.preco);
   promocoes.forEach((x) => ofertas.push({ loja: x.loja, preco: x.preco, url: x.url, promo: true }));
   ofertas.sort((a, b) => a.preco - b.preco);
   const melhor = ofertas[0] || null;
@@ -394,15 +400,33 @@ function abrirForm(id) {
   $('#dlg-item').showModal();
 }
 
-async function persistir(msg) {
+// aplicar(lista) devolve a lista nova; assim a mesma mudança pode ser refeita sobre a versão mais recente do GitHub
+async function persistir(msg, aplicar) {
   if (DEMO) { toast('Modo demonstração: nada foi salvo'); return; }
   if (temGithub()) {
-    try { await gravarItensGithub(msg); toast('Salvo no GitHub ✓ — entra na próxima busca de ofertas'); }
-    catch (e) { toast('Não consegui salvar no GitHub'); aviso(`Erro ao salvar no GitHub: ${esc(e.message)}. Recarregue a página e tente de novo.`); }
-    return;
+    const local = estado.itens;
+    for (let tentativa = 1; tentativa <= 3; tentativa++) {
+      try {
+        estado.itens = aplicar(await lerItensGithub()); // pega a versão mais nova (o Claude ou outro aparelho podem ter mudado)
+        await gravarItensGithub(msg);
+        preencherCategorias();
+        render();
+        aviso('');
+        toast('Salvo ✓ Buscando ofertas para a lista nova…');
+        buscarAgora({ soAcompanhar: true });
+        return;
+      } catch (e) {
+        if (tentativa < 3 && /(409|422)/.test(e.message)) continue; // alguém salvou junto: tenta de novo
+        estado.itens = local;
+        toast('Não consegui salvar no GitHub');
+        aviso(`Não consegui salvar no GitHub: ${esc(e.message)}. A alteração ainda aparece aqui; tente salvar de novo.`);
+        return;
+      }
+    }
   }
   localStorage.setItem(LOCAL_KEY, JSON.stringify(estado.itens));
-  toast('Salvo neste aparelho');
+  toast('Salvo só neste aparelho');
+  aviso('Esta alteração ficou salva <b>só neste aparelho</b> e ainda não entra na busca de ofertas. Configure o GitHub na aba <b>Configurar</b> para enviar.');
 }
 
 async function salvarItem(ev) {
@@ -422,28 +446,38 @@ async function salvarItem(ev) {
     links,
   };
   const editando = editandoId;
-  if (editando) {
-    const i = estado.itens.findIndex((x) => x.id === editando);
-    estado.itens[i] = { ...estado.itens[i], ...dados };
-  } else {
-    let id = slug(nome) || 'item';
-    while (estado.itens.some((x) => x.id === id)) id += '-' + Math.random().toString(36).slice(2, 5);
-    estado.itens.push({ id, ...dados, criadoEm: hojeISO() });
+  let novoId = null;
+  if (!editando) {
+    novoId = slug(nome) || 'item';
+    while (estado.itens.some((x) => x.id === novoId)) novoId += '-' + Math.random().toString(36).slice(2, 5);
   }
+  const aplicar = (lista) => {
+    const l = lista.map((x) => ({ ...x }));
+    if (editando) {
+      const i = l.findIndex((x) => x.id === editando);
+      if (i >= 0) l[i] = { ...l[i], ...dados }; else l.push({ id: editando, ...dados, criadoEm: hojeISO() });
+    } else if (!l.some((x) => x.id === novoId)) {
+      l.push({ id: novoId, ...dados, criadoEm: hojeISO() });
+    }
+    return l;
+  };
+  estado.itens = aplicar(estado.itens);
   $('#dlg-item').close();
   preencherCategorias();
   render();
-  await persistir(`${editando ? 'Edita' : 'Adiciona'} item: ${nome}`);
+  await persistir(`${editando ? 'Edita' : 'Adiciona'} item: ${nome}`, aplicar);
 }
 
 async function excluirItem() {
   const item = estado.itens.find((i) => i.id === editandoId);
   if (!item || !confirm(`Excluir "${item.nome}" da lista?`)) return;
-  estado.itens = estado.itens.filter((i) => i.id !== editandoId);
+  const id = item.id;
+  const aplicar = (lista) => lista.filter((i) => i.id !== id);
+  estado.itens = aplicar(estado.itens);
   $('#dlg-item').close();
   preencherCategorias();
   render();
-  await persistir(`Remove item: ${item.nome}`);
+  await persistir(`Remove item: ${item.nome}`, aplicar);
 }
 
 // ---------- buscar ofertas agora (dispara o robô no GitHub Actions) ----------
@@ -457,7 +491,7 @@ function estadoBusca(texto, ativo) {
   if (texto) $('#status-atualizacao').textContent = texto;
 }
 
-async function buscarAgora() {
+async function buscarAgora({ soAcompanhar = false } = {}) {
   if (DEMO) return toast('Modo demonstração: nada é buscado');
   if (!temGithub()) {
     toast('Configure o GitHub primeiro');
@@ -465,6 +499,7 @@ async function buscarAgora() {
   }
   if (buscando) return;
   buscando = true;
+  if (soAcompanhar) estadoBusca('Atualizando ofertas da lista…', true);
   const inicio = Date.now();
   const relogio = () => { const s = Math.round((Date.now() - inicio) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   try {
@@ -473,6 +508,14 @@ async function buscarAgora() {
     // se já houver uma busca rodando, acompanha ela em vez de abrir outra
     const lista = await gh(`actions/workflows/${WORKFLOW}/runs?per_page=5`);
     let run = lista.workflow_runs.find((r) => r.status !== 'completed');
+    if (!run && soAcompanhar) {
+      // a gravação da lista dispara o robô sozinha; espera ele aparecer
+      for (let i = 0; i < 10 && !run; i++) {
+        await new Promise((r) => setTimeout(r, 3000));
+        run = (await gh(`actions/workflows/${WORKFLOW}/runs?per_page=3`)).workflow_runs.find((r) => r.status !== 'completed');
+      }
+      if (!run) return;
+    }
     if (!run) {
       const marco = new Date(Date.now() - 10000).toISOString();
       await gh(`actions/workflows/${WORKFLOW}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: c.branch || 'main' }) });
@@ -549,11 +592,14 @@ function iniciar() {
       const remotos = await lerItensGithub();
       const locais = JSON.parse(localStorage.getItem(LOCAL_KEY) || 'null');
       if (locais?.length) {
-        const ids = new Set(remotos.map((i) => i.id));
-        const novos = locais.filter((i) => !ids.has(i.id));
-        if (novos.length && confirm(`Enviar ${novos.length} item(ns) salvos só neste aparelho para o GitHub?`)) {
-          estado.itens = [...remotos, ...novos];
-          await gravarItensGithub(`Importa ${novos.length} item(ns) do aparelho`);
+        const porId = new Map(remotos.map((i) => [i.id, i]));
+        const novos = locais.filter((i) => !porId.has(i.id));
+        const alterados = locais.filter((i) => porId.has(i.id) && JSON.stringify(porId.get(i.id)) !== JSON.stringify(i));
+        const qtd = novos.length + alterados.length;
+        if (qtd && confirm(`Enviar para o GitHub as alterações feitas neste aparelho? (${novos.length} novo(s), ${alterados.length} editado(s))`)) {
+          for (const i of alterados) porId.set(i.id, i);
+          estado.itens = [...porId.values(), ...novos];
+          await gravarItensGithub(`Envia ${qtd} alteração(ões) feitas no aparelho`);
         }
         localStorage.removeItem(LOCAL_KEY);
       }

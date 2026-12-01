@@ -5,6 +5,7 @@ on:
     - cron: '0 9 * * *'   # todo dia às 06:00 (horário de Brasília)
   workflow_dispatch:       # botão "Run workflow" para rodar na hora
   push:
+    branches: [main]
     paths: ['data/itens.json']   # roda também quando você adiciona/edita um item
 
 permissions:
