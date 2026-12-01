@@ -15,7 +15,8 @@ const ARGS = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] 
 const PASTA_DADOS = ARGS.dados ? path.resolve(ARGS.dados) : path.join(RAIZ, 'data');
 const ARQ = (n) => path.join(PASTA_DADOS, n);
 
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+// O robô se identifica pelo nome (não finge ser navegador) e segue as regras gerais (User-agent: *) do robots.txt.
+const UA = 'RadarDeOfertas/1.0 (robo pessoal de precos; +https://github.com/karolynelima/radar-ofertas)';
 const PAUSA_MS = 1500;          // educação com os sites: 1 requisição a cada 1,5 s
 const DIAS_POST = 10;           // posts do Pelando mais velhos que isso são ignorados
 const MAX_CUPONS_LOJA = 10;
@@ -107,13 +108,16 @@ async function lerComparador(url) {
   if (!prod?.offers) return { erro: 'página sem dados de produto' };
 
   const lista = [].concat(prod.offers.offers || []);
+  // a página do Zoom traz o código do produto na Amazon (link das avaliações): dá o link direto da Amazon
+  const asin = (r.html.match(/amazon\.com\.br\/product-reviews\/([A-Z0-9]{10})/) || [])[1];
   const porLoja = new Map();
   for (const o of lista) {
     const loja = (typeof o.offeredBy === 'string' ? o.offeredBy : o.offeredBy?.name || o.seller?.name || '').trim();
     const preco = numeroBR(o.price);
     if (!loja || !preco) continue;
     const atual = porLoja.get(normLoja(loja));
-    if (!atual || preco < atual.preco) porLoja.set(normLoja(loja), { loja, preco, url: o.url || url });
+    const urlLoja = normLoja(loja) === 'amazon' && asin ? `https://www.amazon.com.br/dp/${asin}` : null;
+    if (!atual || preco < atual.preco) porLoja.set(normLoja(loja), { loja, preco, url: o.url || url, urlLoja });
   }
   // histórico (vem dentro do HTML: {"date":"2026-10-19","price":259,...}); pega o menor preço de cada dia
   const dias = new Map();
@@ -225,7 +229,43 @@ async function buscaZoom(termo, excluir = []) {
   const vistos = new Set();
   const unicos = lista.filter((o) => { const k = sem(o.nome); if (vistos.has(k)) return false; vistos.add(k); return true; });
   const opcoes = unicos.slice(0, 10).sort((a, b) => a.preco - b.preco).slice(0, MAX_OPCOES);
+  for (const o of opcoes) await linkDireto(o);
   return { opcoes, total: lista.length, url };
+}
+
+// ---------------- link direto da loja ----------------
+// Zoom só leva à loja pelo redirecionamento /lead (proibido para robôs). Então:
+//  - página de produto do Zoom -> Amazon: código do produto (ASIN) na página
+//  - KaBuM: procura o produto na busca da própria KaBuM (permitida no robots.txt dela)
+//  - senão fica o link do Zoom (o site mostra "via Zoom")
+const parecidos = (a, b) => {
+  const ta = new Set(tokens(a)), tb = tokens(b);
+  const comum = tb.filter((t) => ta.has(t)).length;
+  return comum / Math.max(1, Math.min(ta.size, tb.length)) >= 0.6;
+};
+
+async function linkKabum(nome) {
+  const termo = tokens(nome).slice(0, 6).join('-');
+  const r = await baixar(`https://www.kabum.com.br/busca/${termo}`);
+  if (!r.ok) return null;
+  for (const p of jsonLd(r.html).filter((x) => tipo(x, 'Product'))) {
+    const url = p.url || [].concat(p.offers || [])[0]?.url;
+    if (url && /kabum\.com\.br\/produto\//.test(url) && parecidos(nome, p.name || '')) return url;
+  }
+  return null;
+}
+
+async function linkDireto(o) {
+  if (/zoom\.com\.br\/(?!lead)/.test(o.url)) {
+    const z = await lerComparador(o.url);
+    if (!z.erro) {
+      const daLoja = z.ofertas.find((x) => normLoja(x.loja) === normLoja(o.loja)) || z.ofertas.sort((a, b) => a.preco - b.preco)[0];
+      if (daLoja?.urlLoja) { o.urlLoja = daLoja.urlLoja; o.loja = daLoja.loja; o.preco = daLoja.preco; }
+      if (!o.imagem && z.imagem) o.imagem = z.imagem;
+    }
+  }
+  if (!o.urlLoja && normLoja(o.loja) === 'kabum') o.urlLoja = await linkKabum(o.nome);
+  return o;
 }
 
 async function postsPelando(termo, excluir = []) {
@@ -244,7 +284,9 @@ async function postsPelando(termo, excluir = []) {
       titulo: d.title,
       preco: d.price,
       loja: d.store?.name || '',
-      url: `https://www.pelando.com.br/d/${d.slug}`,
+      // link original da loja, que o próprio post do Pelando informa; o post fica como referência
+      url: /^https?:\/\//.test(d.sourceUrl || '') ? d.sourceUrl : `https://www.pelando.com.br/d/${d.slug}`,
+      post: `https://www.pelando.com.br/d/${d.slug}`,
       data: d.createdAt?.slice(0, 10),
       freteGratis: !!d.freeShipping,
       imagem: (d.imageSrcset || []).find((i) => i.width >= 200)?.url || d.imageUrl || null,
@@ -364,7 +406,10 @@ async function main() {
         }
         log(`  ✓ ${lojaDaUrl(link.url)}: ${z.ofertas.length} loja(s), menor ${z.menor}, histórico ${z.historico.length} dia(s)`);
         imagem = imagem || z.imagem;
-        for (const o of z.ofertas) precos.push({ loja: o.loja, url: o.url, preco: o.preco, status: 'ok', fonte: lojaDaUrl(link.url) });
+        for (const o of z.ofertas) {
+          if (!o.urlLoja && normLoja(o.loja) === 'kabum') o.urlLoja = await linkKabum(z.nome || item.nome);
+          precos.push({ loja: o.loja, url: o.url, ...(o.urlLoja ? { urlLoja: o.urlLoja } : {}), preco: o.preco, status: 'ok', fonte: lojaDaUrl(link.url) });
+        }
         // histórico do comparador preenche os dias que ainda não temos
         const temos = new Set(historico.map((h) => h.data));
         for (const h of z.historico) if (!temos.has(h.data) && h.data < hoje()) historico.push({ ...h, fonte: lojaDaUrl(link.url) });

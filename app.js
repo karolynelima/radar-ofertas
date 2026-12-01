@@ -272,6 +272,9 @@ function marcarVisao() {
   $$('.btn-visao').forEach((b) => { const on = b.dataset.visao === visaoAtual(); b.classList.toggle('ativo', on); b.setAttribute('aria-pressed', on); });
 }
 
+// link que ainda passa pelo Zoom (sem link direto da loja): mostra um aviso pequeno
+const viaZoom = (u) => /zoom.com.br/.test(u || '') ? ' <span class="via" title="Ainda sem link direto da loja: abre pelo Zoom, que redireciona para a loja">via Zoom</span>' : '';
+
 // foto: se não houver, ou se não carregar, fica um ícone neutro
 const foto = (url, cls, alt) => `<span class="thumb ${cls}">${url
   ? `<img src="${esc(urlSegura(url))}" alt="${esc(alt || '')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`;
@@ -314,7 +317,7 @@ function htmlCard(item, a) {
     // preço por loja: o que o robô leu (Zoom traz várias lojas) + links diretos ainda sem leitura
     const regs = [...(a.p.precos || [])].sort((x, y) => (x.status !== 'ok') - (y.status !== 'ok') || (x.preco || 0) - (y.preco || 0));
     const linhasLojas = [
-      ...regs.map((r) => `<li><a href="${esc(urlSegura(r.url))}" target="_blank" rel="noopener">${esc(r.loja)} ↗</a>${r.status === 'ok'
+      ...regs.map((r) => `<li><span><a href="${esc(urlSegura(r.urlLoja || r.url))}" target="_blank" rel="noopener">${esc(r.loja)} ↗</a>${viaZoom(r.urlLoja || r.url)}</span>${r.status === 'ok'
         ? `<b>${brl(r.preco)}</b>` : `<span class="erro" title="${esc(r.erro || '')}">não consegui ler</span>`}</li>`),
       ...(item.links || []).filter((l) => !ehComparador(l.url) && !regs.some((r) => r.url === l.url))
         .map((l) => `<li><a href="${esc(urlSegura(l.url))}" target="_blank" rel="noopener">${esc(l.loja || lojaDaUrl(l.url))} ↗</a><span class="erro">aguardando</span></li>`),
@@ -327,13 +330,13 @@ function htmlCard(item, a) {
       <span class="desc">média 40 dias ${brl(a.ref.media40)} · mínimo ${brl(a.ref.minimo40)}</span></div>` : '';
 
     const promos = a.promocoes.slice(0, 3).map((pr) =>
-      `<div class="promo">${foto(pr.imagem, 'p-foto', pr.titulo)}<div>🔥 <a href="${esc(urlSegura(pr.url))}" target="_blank" rel="noopener">${esc(pr.titulo || pr.loja)}</a> — <b>${brl(pr.preco)}</b>
-        <span class="desc">${esc(pr.loja || '')}${pr.data ? ' · postado ' + esc(dataCurta(pr.data)) : ''}${pr.freteGratis ? ' · frete grátis' : ''}${pr.observacao ? ' · ' + esc(pr.observacao) : ''}</span></div></div>`).join('');
+      `<div class="promo">${foto(pr.imagem, 'p-foto', pr.titulo)}<div>🔥 <a href="${esc(urlSegura(pr.url))}" target="_blank" rel="noopener">${esc(pr.titulo || pr.loja)}</a> — <b>${brl(pr.preco)}</b>${viaZoom(pr.url)}
+        <span class="desc">${esc(pr.loja || '')}${pr.data ? ' · postado ' + esc(dataCurta(pr.data)) : ''}${pr.freteGratis ? ' · frete grátis' : ''}${pr.observacao ? ' · ' + esc(pr.observacao) : ''}${pr.post && pr.post !== pr.url ? ` · <a href="${esc(urlSegura(pr.post))}" target="_blank" rel="noopener">ver no Pelando</a>` : ''}</span></div></div>`).join('');
 
     // opções encontradas buscando o termo no Zoom
     const busca = a.p.buscaUrl || urlBuscaZoom(item.termoBusca || item.nome);
     const opcoesHtml = a.opcoes.length ? `<div class="opcoes"><b>🔎 Opções encontradas no Zoom</b>${a.opcoes.map((o) =>
-      `<div class="promo opcao">${foto(o.imagem, 'p-foto', o.nome)}<div><a href="${esc(urlSegura(o.url))}" target="_blank" rel="noopener">${esc(o.nome)}</a> — <b>${brl(o.preco)}</b>
+      `<div class="promo opcao">${foto(o.imagem, 'p-foto', o.nome)}<div><a href="${esc(urlSegura(o.urlLoja || o.url))}" target="_blank" rel="noopener">${esc(o.nome)}</a> — <b>${brl(o.preco)}</b>${viaZoom(o.urlLoja || o.url)}
         <span class="desc">${esc(o.loja || '')}${o.lojas > 1 ? ` · ${o.lojas} lojas` : ''}</span></div></div>`).join('')}
       <a class="sub" href="${esc(urlSegura(busca))}" target="_blank" rel="noopener">Ver todos no Zoom ↗</a> <span class="desc">· gostou de um? Cole o link dele no item para acompanhar só ele.</span></div>` : '';
 

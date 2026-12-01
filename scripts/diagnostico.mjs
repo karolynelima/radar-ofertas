@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Testa se cada fonte responde a partir da máquina atual (útil para ver o que o GitHub Actions consegue acessar).
 // Uso: node scripts/diagnostico.mjs
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+const UA = 'RadarDeOfertas/1.0 (robo pessoal de precos; +https://github.com/karolynelima/radar-ofertas)';
 const FONTES = [
   ['Zoom (produto)', 'https://www.zoom.com.br/fritadeira/fritadeira-eletrica-sem-oleo-mondial-afn-40-fb-capacidade-4l', /"@type":"Product"/],
   ['Pelando (busca)', 'https://www.pelando.com.br/busca/air%20fryer', /SearchFeedContent/],
