@@ -239,7 +239,7 @@ const PRIO = { alta: 0, media: 1, baixa: 2 };
 
 function render() {
   renderAlertas();
-  const busca = $('#f-busca').value.trim().toLowerCase();
+  const busca = semAcento($('#f-busca').value.trim());
   const cat = $('#f-categoria').value;
   const ordem = $('#f-ordem').value;
   const soAlvo = $('#f-alvo').checked;
@@ -252,7 +252,7 @@ function render() {
     <div class="kpi"><b>${lista.reduce((s, x) => s + x.a.cupons.length, 0)}</b><span>cupons aplicáveis</span></div>`;
 
   lista = lista.filter(({ item, a }) =>
-    (!busca || `${item.nome} ${item.termoBusca || ''} ${item.categoria || ''}`.toLowerCase().includes(busca)) &&
+    (!busca || semAcento(`${item.nome} ${item.termoBusca || ''} ${item.categoria || ''}`).includes(busca)) &&
     (!cat || item.categoria === cat) &&
     (!soAlvo || a.noAlvo));
 
@@ -567,7 +567,7 @@ async function excluirItem() {
   const btn = $('#btn-excluir');
   if (btn.dataset.confirmar !== '1') {
     btn.dataset.confirmar = '1';
-    btn.textContent = 'Tocar de novo para excluir';
+    btn.textContent = 'Confirmar?';
     clearTimeout(excluirItem._t);
     excluirItem._t = setTimeout(resetarExcluir, 4000);
     return;
@@ -637,8 +637,13 @@ const SERVICOS = [
 const alertasDo = (id) => estado.alertas?.[id] || {};
 const qtdAlertas = (id) => SERVICOS.filter((s) => alertasDo(id)[s.id]).length;
 
-function renderAlertas() {
-  const itens = [...estado.itens].sort((a, b) => qtdAlertas(a.id) - qtdAlertas(b.id) || (PRIO[a.prioridade] ?? 1) - (PRIO[b.prioridade] ?? 1));
+let ordemAlertas = null; // ids na ordem mostrada; recalculada só ao abrir a aba
+function renderAlertas({ reordenar = false } = {}) {
+  if (reordenar || !ordemAlertas) {
+    ordemAlertas = [...estado.itens].sort((a, b) => qtdAlertas(a.id) - qtdAlertas(b.id) || (PRIO[a.prioridade] ?? 1) - (PRIO[b.prioridade] ?? 1)).map((i) => i.id);
+  }
+  const pos = (id) => { const p = ordemAlertas.indexOf(id); return p < 0 ? Infinity : p; }; // itens novos vão para o fim
+  const itens = [...estado.itens].sort((a, b) => pos(a.id) - pos(b.id));
   const comAlgum = estado.itens.filter((i) => qtdAlertas(i.id) > 0).length;
   const total = estado.itens.length;
   $('#progresso-alertas').innerHTML = total ? `<div class="progresso"><span style="width:${Math.round((comAlgum / total) * 100)}%"></span></div>
@@ -915,6 +920,7 @@ async function buscarAgora({ soAcompanhar = false } = {}) {
 
 // ---------- eventos ----------
 function trocarAba(nome) {
+  if (nome === 'alertas') renderAlertas({ reordenar: true });
   $$('.aba').forEach((b) => b.classList.toggle('ativa', b.dataset.aba === nome));
   $$('.painel').forEach((p) => (p.hidden = p.id !== `painel-${nome}`));
   $('#btn-novo').hidden = nome !== 'itens';

@@ -28,6 +28,7 @@
   }
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -260,3 +261,6 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 .linha-importar.repetido { opacity: .6; }
 #form-importar > .acoes:last-child { position: sticky; bottom: -18px; margin: 0 -18px -18px; padding: 12px 18px; background: var(--card); border-top: 1px solid var(--borda); }
 .convite .msg { flex: 1 1 220px; }
+#btn-excluir { width: 7em; padding-inline: 10px; white-space: nowrap; }
+#form-item > .acoes:last-child { gap: 6px; flex-wrap: nowrap; }
+#form-item > .acoes:last-child .btn { padding-inline: 12px; }
