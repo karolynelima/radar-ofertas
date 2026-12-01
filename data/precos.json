@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-01T22:33:12.278Z",
+  "atualizadoEm": "2026-12-01T23:34:28.302Z",
   "itens": {
     "caixa-organizadora-grande": {
       "imagem": "https://image.zst.com.br/576A12A258950A3DD368A1FAC047309F_235_235.jpg",
@@ -35,7 +35,10 @@
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/caixa+organizadora+grande",
-      "verificadoEm": "2026-12-01T22:33:12.278Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T23:34:28.302Z"
     },
     "organizador-de-tempero": {
       "imagem": "https://image.zst.com.br/7331FAD70ABA6CC4321EED3A58516EFD_375_375.jpg",
@@ -70,7 +73,10 @@
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/organizador+de+tempero",
-      "verificadoEm": "2026-12-01T22:33:12.278Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T23:34:28.302Z"
     },
     "chapa-bruxismo": {
       "imagem": null,
@@ -80,7 +86,10 @@
       "promocoes": [],
       "opcoes": [],
       "buscaUrl": "https://www.zoom.com.br/busca/placa+bruxismo",
-      "verificadoEm": "2026-12-01T22:33:12.278Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T23:34:28.302Z"
     },
     "cortina": {
       "imagem": "https://image.zst.com.br/D818F9B756643B0B065CA4BCB3003B6A_235_235.jpg",
@@ -115,7 +124,10 @@
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/cortina",
-      "verificadoEm": "2026-12-01T22:33:12.278Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T23:34:28.302Z"
     },
     "higienizador-de-sapatos": {
       "imagem": null,
@@ -125,7 +137,10 @@
       "promocoes": [],
       "opcoes": [],
       "buscaUrl": "https://www.zoom.com.br/busca/higienizador+tenis",
-      "verificadoEm": "2026-12-01T22:33:12.278Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T23:34:28.302Z"
     },
     "capa-sapatos": {
       "imagem": null,
@@ -135,7 +150,10 @@
       "promocoes": [],
       "opcoes": [],
       "buscaUrl": "https://www.zoom.com.br/busca/capa+sapato",
-      "verificadoEm": "2026-12-01T22:33:12.278Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T23:34:28.302Z"
     },
     "adaptador-da-cafeteira": {
       "imagem": null,
@@ -145,7 +163,10 @@
       "promocoes": [],
       "opcoes": [],
       "buscaUrl": "https://www.zoom.com.br/busca/adaptador+capsula+cafeteira",
-      "verificadoEm": "2026-12-01T22:33:12.278Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T23:34:28.302Z"
     },
     "docker-de-relogio": {
       "imagem": null,
@@ -155,7 +176,10 @@
       "promocoes": [],
       "opcoes": [],
       "buscaUrl": "https://www.zoom.com.br/busca/suporte+carregador+relogio",
-      "verificadoEm": "2026-12-01T22:33:12.278Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T23:34:28.302Z"
     },
     "umidificador": {
       "imagem": "https://media.pelando.com.br/Rc64rGz6rLy3-8KsSotkWHEtxEY=/0x200/filters:format(webp)/d/crawler-image-36326e77-5ec3-4c8f-b60a-2c0210ddebf1-1796075562110-1796075563564.jpg",
@@ -202,7 +226,10 @@
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/umidificador",
-      "verificadoEm": "2026-12-01T22:33:12.278Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T23:34:28.302Z"
     },
     "short-muay-thai": {
       "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
@@ -237,7 +264,10 @@
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/short+muay+thai",
-      "verificadoEm": "2026-12-01T22:33:12.278Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T23:34:28.302Z"
     },
     "alcool-isopropilico": {
       "imagem": "https://media.pelando.com.br/1prxfO1taoAL3qFv8dShB7QSH-w=/0x200/filters:format(webp)/d/scp-j9z2o-1795602270881.jpg",
@@ -279,7 +309,56 @@
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/alcool+isopropilico",
-      "verificadoEm": "2026-12-01T22:33:12.278Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T23:34:28.302Z"
+    },
+    "short-muay-thai-rosa": {
+      "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
+      "precos": [
+        {
+          "loja": "Mercado Livre",
+          "url": "https://meli.la/1S5r5SY",
+          "status": "erro",
+          "erro": "não achei o preço na página",
+          "fonte": "loja"
+        }
+      ],
+      "historico": [],
+      "referencia": null,
+      "promocoes": [],
+      "opcoes": [
+        {
+          "nome": "Bermuda Short de Compressão - Feminino - 1802 - Muay Thai - PP",
+          "preco": 50.87,
+          "loja": "Amazon",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=215701333&channel=86&index=1&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
+        },
+        {
+          "nome": "Par Bandagem Maximum Muay Thai 3 Metros Boxe Kickboxing, Rosa, único",
+          "preco": 53.99,
+          "loja": "Magazine Luiza",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/D3B9018BE6355E19533CFE898BCE105F_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1556183077&channel=86&index=12&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
+        },
+        {
+          "nome": "Short Calção Uniforme Treino Muay Thai Feminino - Preto com Rosa - G",
+          "preco": 69.9,
+          "loja": "Amazon",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/7B2D04B5AFEB2429CACC6871F38F8B4E_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=168965470&channel=86&index=4&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
+        }
+      ],
+      "buscaUrl": "https://www.zoom.com.br/busca/short+muay+thai+rosa",
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T23:34:28.302Z"
     }
   }
 }
