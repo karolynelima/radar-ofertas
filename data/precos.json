@@ -1,136 +1,99 @@
 {
-  "atualizadoEm": "2026-12-01T21:50:03.721Z",
+  "atualizadoEm": "2026-12-01T22:04:17.373Z",
   "itens": {
     "caixa-organizadora-grande": {
+      "imagem": null,
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-12-01T21:50:03.721Z"
+      "verificadoEm": "2026-12-01T22:04:17.373Z"
     },
     "organizador-de-tempero": {
+      "imagem": null,
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-12-01T21:50:03.721Z"
+      "verificadoEm": "2026-12-01T22:04:17.373Z"
     },
     "chapa-bruxismo": {
+      "imagem": null,
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-12-01T21:50:03.721Z"
+      "verificadoEm": "2026-12-01T22:04:17.373Z"
     },
     "cortina": {
+      "imagem": null,
       "precos": [],
       "historico": [],
       "referencia": null,
-      "promocoes": [
-        {
-          "titulo": "Cortina Leds 3x3m Pisca Pisca 8 Funções Usb",
-          "preco": 29.97,
-          "loja": "Mercado Livre",
-          "url": "https://www.pelando.com.br/d/cortina-leds-3x3m-pisca-pisca-8-funcoes-usb-4338",
-          "data": "2026-11-21",
-          "freteGratis": false,
-          "fonte": "Pelando"
-        },
-        {
-          "titulo": "Pisca Cortina 300 Leds 3x3m Usb Ip44 8 Modos",
-          "preco": 37.99,
-          "loja": "Mercado Livre",
-          "url": "https://www.pelando.com.br/d/pisca-cortina-300-leds-3x3m-usb-ip44-8-modos-c718",
-          "data": "2026-11-21",
-          "freteGratis": false,
-          "fonte": "Pelando"
-        }
-      ],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-12-01T21:50:03.721Z"
+      "promocoes": [],
+      "verificadoEm": "2026-12-01T22:04:17.373Z"
     },
     "higienizador-de-sapatos": {
+      "imagem": null,
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-12-01T21:50:03.721Z"
+      "verificadoEm": "2026-12-01T22:04:17.373Z"
     },
     "capa-sapatos": {
+      "imagem": null,
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-12-01T21:50:03.721Z"
+      "verificadoEm": "2026-12-01T22:04:17.373Z"
     },
     "adaptador-da-cafeteira": {
+      "imagem": null,
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-12-01T21:50:03.721Z"
+      "verificadoEm": "2026-12-01T22:04:17.373Z"
     },
     "docker-de-relogio": {
+      "imagem": null,
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-12-01T21:50:03.721Z"
+      "verificadoEm": "2026-12-01T22:04:17.373Z"
     },
     "umidificador": {
+      "imagem": "https://media.pelando.com.br/Rc64rGz6rLy3-8KsSotkWHEtxEY=/0x200/filters:format(webp)/d/crawler-image-36326e77-5ec3-4c8f-b60a-2c0210ddebf1-1796075562110-1796075563564.jpg",
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [
         {
-          "titulo": "[Grupo de 3] Umidificador Aroma Ultrassônico Mini USB 220ml",
-          "preco": 6.79,
+          "titulo": "[Grupo de 3] Umidificador Aromatizador Madeira Bola",
+          "preco": 8.44,
           "loja": "AliExpress",
-          "url": "https://www.pelando.com.br/d/umidificador-aroma-ultrassonico-mini-usb-220ml-1167",
-          "data": "2026-11-21",
+          "url": "https://www.pelando.com.br/d/grupo-de-3-umidificador-aromatizador-madeira-bola-8649",
+          "data": "2026-11-30",
           "freteGratis": false,
+          "imagem": "https://media.pelando.com.br/Rc64rGz6rLy3-8KsSotkWHEtxEY=/0x200/filters:format(webp)/d/crawler-image-36326e77-5ec3-4c8f-b60a-2c0210ddebf1-1796075562110-1796075563564.jpg",
           "fonte": "Pelando"
         }
       ],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-12-01T21:50:03.721Z"
+      "verificadoEm": "2026-12-01T22:04:17.373Z"
     },
     "short-muay-thai": {
+      "imagem": null,
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-12-01T21:50:03.721Z"
+      "verificadoEm": "2026-12-01T22:04:17.373Z"
     },
     "alcool-isopropilico": {
+      "imagem": "https://media.pelando.com.br/1prxfO1taoAL3qFv8dShB7QSH-w=/0x200/filters:format(webp)/d/scp-j9z2o-1795602270881.jpg",
       "precos": [],
       "historico": [],
       "referencia": null,
@@ -142,6 +105,7 @@
           "url": "https://www.pelando.com.br/d/alcool-isopropilico-998porcento-placas-e-telas-eed8",
           "data": "2026-11-25",
           "freteGratis": false,
+          "imagem": "https://media.pelando.com.br/1prxfO1taoAL3qFv8dShB7QSH-w=/0x200/filters:format(webp)/d/scp-j9z2o-1795602270881.jpg",
           "fonte": "Pelando"
         },
         {
@@ -151,13 +115,11 @@
           "url": "https://www.pelando.com.br/d/alcool-isopropilico-998porcento-1l-eletronicos-3f79",
           "data": "2026-11-24",
           "freteGratis": false,
+          "imagem": "https://media.pelando.com.br/Lr4maw791Dsi7Xq0s4DDJoeygi0=/0x200/filters:format(webp)/d/scp-8wh2e-1795548305644.jpg",
           "fonte": "Pelando"
         }
       ],
-      "erros": [
-        "Pelando: HTTP 403"
-      ],
-      "verificadoEm": "2026-12-01T21:50:03.721Z"
+      "verificadoEm": "2026-12-01T22:04:17.373Z"
     }
   }
 }

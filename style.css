@@ -165,7 +165,7 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 .linha.no-alvo { box-shadow: inset 4px 0 0 var(--verde); }
 .linha summary {
   list-style: none; cursor: pointer; display: grid; align-items: center; gap: 10px;
-  grid-template-columns: minmax(0, 1fr) auto auto 16px; padding: 12px 14px;
+  grid-template-columns: 44px minmax(0, 1fr) auto auto 16px; padding: 10px 14px;
 }
 .linha summary::-webkit-details-marker { display: none; }
 .linha summary:hover { background: var(--fundo); }
@@ -191,8 +191,9 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
   main { padding: 12px; }
   .lista { grid-template-columns: 1fr; }
   .linha2 { grid-template-columns: 1fr; }
-  .linha summary { grid-template-columns: minmax(0, 1fr) auto 14px; }
-  .l-selos { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+  .linha summary { grid-template-columns: 44px minmax(0, 1fr) auto 14px; }
+  .l-selos { grid-column: 2 / -1; grid-row: 2; justify-content: flex-start; }
+  .l-foto { grid-row: 1 / span 2; }
   .l-nome b { white-space: normal; }
 }
 
@@ -201,3 +202,16 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
   position: sticky; bottom: -18px; margin: 0 -18px -18px; padding: 12px 18px;
   background: var(--card); border-top: 1px solid var(--borda);
 }
+
+/* fotos */
+.thumb { flex-shrink: 0; display: grid; place-items: center; overflow: hidden; border-radius: 10px; background: #fff; border: 1px solid var(--borda); }
+.thumb img { width: 100%; height: 100%; object-fit: contain; }
+.thumb:empty { background: var(--roxo-claro); }
+.thumb:empty::after { content: '🛍️'; font-size: 1.3em; opacity: .7; }
+.c-foto { width: 72px; height: 72px; font-size: 1.4rem; }
+.l-foto { width: 44px; height: 44px; font-size: .9rem; }
+.p-foto { width: 44px; height: 44px; font-size: .8rem; }
+.card-topo { align-items: center; }
+.card-topo h3 { flex: 1; }
+.promo { display: flex; gap: 10px; align-items: center; }
+.linha-corpo .c-foto { display: none; }

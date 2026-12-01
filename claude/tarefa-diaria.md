@@ -37,13 +37,13 @@ aqui no PC você roda o robô completo primeiro e depois faz o que o robô não 
   "itens": {
     "<id-do-item>": {
       "promocoes": [
-        { "loja": "Magalu", "titulo": "…", "preco": 199.9, "url": "https://…", "observacao": "no app" }
+        { "loja": "Magalu", "titulo": "…", "preco": 199.9, "url": "https://…", "observacao": "no app", "imagem": "https://…" }
       ],
       "cupons": [
         { "loja": "Magalu", "codigo": "CASA15", "descricao": "R$ 15 off em casa acima de R$ 150", "validade": "2026-11-30", "fonte": "https://…" }
       ],
       "sugestoes": [
-        { "nome": "…", "preco": 89.9, "url": "https://www.zoom.com.br/…" }
+        { "nome": "…", "preco": 89.9, "url": "https://www.zoom.com.br/…", "imagem": "https://… (foto do produto, se houver)" }
       ]
     }
   },

@@ -63,6 +63,12 @@ function jsonLd(html) {
   }
   return out;
 }
+const imagemDe = (v) => {
+  const x = [].concat(v || [])[0];
+  const u = typeof x === 'string' ? x : x?.url || x?.contentUrl || '';
+  return /^https?:\/\//.test(u) ? u : null;
+};
+const ogImage = (html) => decodeHtml((html.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i) || html.match(/<meta[^>]+content="([^"]+)"[^>]+property="og:image"/i) || [])[1] || '') || null;
 const tipo = (x, t) => [].concat(x?.['@type'] || []).includes(t);
 
 function numeroBR(v) {
@@ -118,6 +124,7 @@ async function lerComparador(url) {
   const historico = [...dias].sort(([a], [b]) => a.localeCompare(b)).map(([data, menor]) => ({ data, menor }));
   return {
     nome: prod.name,
+    imagem: imagemDe(prod.image) || imagemDe(lista[0]?.image) || ogImage(r.html),
     ofertas: [...porLoja.values()],
     menor: numeroBR(prod.offers.lowPrice),
     maior: numeroBR(prod.offers.highPrice),
@@ -137,16 +144,16 @@ async function lerLoja(url) {
     if (!tipo(x, 'Product')) continue;
     for (const o of [].concat(x.offers || [])) {
       const p = numeroBR(o.price ?? o.lowPrice ?? o.priceSpecification?.price);
-      if (p) return { preco: p };
+      if (p) return { preco: p, imagem: imagemDe(x.image) || ogImage(h) };
     }
   }
   // 2) metatags
   const meta = h.match(/<meta[^>]+(?:property|name|itemprop)="(?:product:price:amount|og:price:amount|price)"[^>]+content="([^"]+)"/i)
     || h.match(/itemprop="price"[^>]*content="([^"]+)"/i);
-  if (meta && numeroBR(meta[1])) return { preco: numeroBR(meta[1]) };
+  if (meta && numeroBR(meta[1])) return { preco: numeroBR(meta[1]), imagem: ogImage(h) };
   // 3) Amazon
   const amz = h.match(/class="a-offscreen">\s*R\$\s*([\d.,]+)/);
-  if (amz) return { preco: numeroBR(amz[1]) };
+  if (amz) return { preco: numeroBR(amz[1]), imagem: ogImage(h) || decodeHtml((h.match(/id="landingImage"[^>]+src="([^"]+)"/) || [])[1] || '') || null };
   return { erro: 'não achei o preço na página' };
 }
 
@@ -203,6 +210,7 @@ async function postsPelando(termo, excluir = []) {
       url: `https://www.pelando.com.br/d/${d.slug}`,
       data: d.createdAt?.slice(0, 10),
       freteGratis: !!d.freeShipping,
+      imagem: (d.imageSrcset || []).find((i) => i.width >= 200)?.url || d.imageUrl || null,
       fonte: 'Pelando',
     }));
   return { posts };
@@ -304,6 +312,7 @@ async function main() {
   for (const item of alvo) {
     log(`\n▶ ${item.nome}`);
     const ant = anterior.itens?.[item.id] || {};
+    let imagem = null; // primeira foto encontrada: Zoom > loja > promoção
     const precos = [];
     const erros = [];
     let historico = Array.isArray(ant.historico) ? [...ant.historico] : [];
@@ -317,6 +326,7 @@ async function main() {
           continue;
         }
         log(`  ✓ ${lojaDaUrl(link.url)}: ${z.ofertas.length} loja(s), menor ${z.menor}, histórico ${z.historico.length} dia(s)`);
+        imagem = imagem || z.imagem;
         for (const o of z.ofertas) precos.push({ loja: o.loja, url: o.url, preco: o.preco, status: 'ok', fonte: lojaDaUrl(link.url) });
         // histórico do comparador preenche os dias que ainda não temos
         const temos = new Set(historico.map((h) => h.data));
@@ -329,7 +339,7 @@ async function main() {
           precos.push(velho ? { ...velho, antigo: true, erro: l.erro } : { loja, url: link.url, status: 'erro', erro: l.erro, fonte: 'loja' });
           log(`  ✗ ${loja}: ${l.erro}${velho ? ' (mantendo preço anterior)' : ''}`);
         }
-        else { precos.push({ loja, url: link.url, preco: l.preco, status: 'ok', fonte: 'loja' }); log(`  ✓ ${loja}: ${l.preco}`); }
+        else { imagem = imagem || l.imagem; precos.push({ loja, url: link.url, preco: l.preco, status: 'ok', fonte: 'loja' }); log(`  ✓ ${loja}: ${l.preco}`); }
       }
     }
 
@@ -362,7 +372,9 @@ async function main() {
     for (const p of [...precos, ...promocoes]) if (p.loja) lojasVistas.set(normLoja(p.loja), p.loja);
     for (const l of item.links || []) if (!ehComparador(l.url)) { const n = l.loja || lojaDaUrl(l.url); lojasVistas.set(normLoja(n), n); }
 
+    imagem = imagem || promocoes.find((p) => p.imagem)?.imagem || ant.imagem || null;
     saida.itens[item.id] = {
+      imagem,
       precos,
       historico,
       referencia: situacao(historico.slice(0, -1), menorHoje),

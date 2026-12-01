@@ -265,6 +265,11 @@ function marcarVisao() {
   $$('.btn-visao').forEach((b) => { const on = b.dataset.visao === visaoAtual(); b.classList.toggle('ativo', on); b.setAttribute('aria-pressed', on); });
 }
 
+// foto: se não houver, ou se não carregar, fica um ícone neutro
+const foto = (url, cls, alt) => `<span class="thumb ${cls}">${url
+  ? `<img src="${esc(urlSegura(url))}" alt="${esc(alt || '')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`;
+const fotoDoItem = (a) => a.p.imagem || a.promocoes.find((x) => x.imagem)?.imagem || (a.c.sugestoes || []).find((x) => x.imagem)?.imagem || null;
+
 function htmlLinha(item, a) {
   const varTxt = a.variacao ? `<span class="var ${a.variacao < 0 ? 'desceu' : 'subiu'}">${a.variacao < 0 ? '▼' : '▲'} ${brl(Math.abs(a.variacao))}</span>` : '';
   const selos = [
@@ -274,6 +279,7 @@ function htmlLinha(item, a) {
   ].filter(Boolean).join('');
   return `<details class="linha ${a.noAlvo ? 'no-alvo' : ''}">
     <summary>
+      ${foto(fotoDoItem(a), 'l-foto', item.nome)}
       <span class="l-nome"><b>${esc(item.nome)}</b><small>${esc(item.categoria || 'Sem categoria')}${a.melhor ? ` · ${esc(a.melhor.loja)}` : ''}</small></span>
       <span class="l-selos">${selos}</span>
       <span class="l-preco"><b>${a.melhor ? brl(a.melhor.preco) : '—'}</b><small>${item.precoAlvo ? `alvo ${brl(item.precoAlvo)}` : ''} ${varTxt}</small></span>
@@ -314,8 +320,8 @@ function htmlCard(item, a) {
       <span class="desc">média 40 dias ${brl(a.ref.media40)} · mínimo ${brl(a.ref.minimo40)}</span></div>` : '';
 
     const promos = a.promocoes.slice(0, 3).map((pr) =>
-      `<div class="promo">🔥 <a href="${esc(urlSegura(pr.url))}" target="_blank" rel="noopener">${esc(pr.titulo || pr.loja)}</a> — <b>${brl(pr.preco)}</b>
-        <span class="desc">${esc(pr.loja || '')}${pr.data ? ' · postado ' + esc(dataCurta(pr.data)) : ''}${pr.freteGratis ? ' · frete grátis' : ''}${pr.observacao ? ' · ' + esc(pr.observacao) : ''}</span></div>`).join('');
+      `<div class="promo">${foto(pr.imagem, 'p-foto', pr.titulo)}<div>🔥 <a href="${esc(urlSegura(pr.url))}" target="_blank" rel="noopener">${esc(pr.titulo || pr.loja)}</a> — <b>${brl(pr.preco)}</b>
+        <span class="desc">${esc(pr.loja || '')}${pr.data ? ' · postado ' + esc(dataCurta(pr.data)) : ''}${pr.freteGratis ? ' · frete grátis' : ''}${pr.observacao ? ' · ' + esc(pr.observacao) : ''}</span></div></div>`).join('');
 
     const semNada = !a.melhor && !regs.length && !a.promocoes.length
       ? `<div class="sub">Nenhuma promoção ativa hoje. ${comparador ? '' : 'Adicione o link do produto no Zoom ou numa loja para acompanhar o preço todo dia.'}</div>` : '';
@@ -325,7 +331,7 @@ function htmlCard(item, a) {
     const maisCupons = a.cupons.length > 3 ? `<div class="sub">+ ${a.cupons.length - 3} cupom(ns) dessas lojas na aba <b>Cupons do dia</b></div>` : '';
 
     return `
-      <div class="card-topo"><h3>${esc(item.nome)}</h3><button class="btn-editar" data-editar="${esc(item.id)}" aria-label="Editar ${esc(item.nome)}">✏️</button></div>
+      <div class="card-topo">${foto(fotoDoItem(a), 'c-foto', item.nome)}<h3>${esc(item.nome)}</h3><button class="btn-editar" data-editar="${esc(item.id)}" aria-label="Editar ${esc(item.nome)}">✏️</button></div>
       ${tags ? `<div class="tags">${tags}</div>` : ''}
       <div class="preco-linha">
         <div class="preco">${a.melhor ? brl(a.melhor.preco) : '—'}
