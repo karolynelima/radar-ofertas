@@ -13,6 +13,9 @@ const normLoja = (s) => {
   return ({ magazineluiza: 'magalu', mercadolibre: 'mercadolivre', oboticario: 'boticario', amazoncombr: 'amazon', amazonbr: 'amazon' })[n] || n;
 };
 const ehComparador = (u) => { try { return /(^|\.)(zoom|buscape)\.com\.br$/.test(new URL(u).hostname); } catch { return false; } };
+const semAcento = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const urlBuscaZoom = (termo) => `https://www.zoom.com.br/busca/${semAcento(termo).replace(/[^a-z0-9]+/g, '+').replace(/^\+|\+$/g, '')}`;
+const urlBuscaPelando = (termo) => `https://www.pelando.com.br/busca/${encodeURIComponent(String(termo || '').trim())}`;
 const dataCurta = (d) => d ? new Date(d.length === 10 ? d + 'T12:00' : d).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '';
 
 // ?demo na URL mostra dados de exemplo (sem tocar na sua lista)
@@ -179,7 +182,10 @@ function analisar(item) {
     .sort((a, b) => a.preco - b.preco);
   promocoes.forEach((x) => ofertas.push({ loja: x.loja, preco: x.preco, url: x.url, promo: true }));
   ofertas.sort((a, b) => a.preco - b.preco);
-  const melhor = ofertas[0] || null;
+  // opções da busca no Zoom (itens sem produto definido): entram como "a partir de" quando não há preço exato
+  const ignorado = (titulo) => ignorar.length && palavras(titulo).some((w) => ignorar.some((g) => w === g || (w.startsWith(g) && w.length - g.length <= 2)));
+  const opcoes = (p.opcoes || []).filter((o) => o.preco && !ignorado(o.nome));
+  const melhor = ofertas[0] || (opcoes.length ? { ...opcoes.reduce((m, o) => (o.preco < m.preco ? o : m)), opcao: true } : null);
 
   const hist = (p.historico || []).filter((h) => h.menor);
   const variacao = hist.length >= 2 ? hist[hist.length - 1].menor - hist[hist.length - 2].menor : null;
@@ -189,13 +195,14 @@ function analisar(item) {
     ...(item.links || []).filter((l) => !ehComparador(l.url)).map((l) => l.loja || lojaDaUrl(l.url)),
     ...(p.precos || []).map((x) => x.loja),
     ...promocoes.map((x) => x.loja),
+    ...opcoes.map((x) => x.loja),
   ].filter(Boolean).map(normLoja));
   const cuponsGerais = (estado.cupons.cuponsGerais || []).filter((g) => lojasItem.has(normLoja(g.loja)));
   const cupons = [...(c.cupons || []), ...cuponsGerais];
 
   const noAlvo = !!(melhor && item.precoAlvo && melhor.preco <= item.precoAlvo);
   const distAlvo = melhor && item.precoAlvo ? (melhor.preco - item.precoAlvo) / item.precoAlvo : null;
-  return { p, c, melhor, hist, variacao, cupons, promocoes, noAlvo, distAlvo, ref: p.referencia || null };
+  return { p, c, melhor, hist, variacao, cupons, promocoes, opcoes, noAlvo, distAlvo, ref: p.referencia || null };
 }
 
 function sparkline(hist) {
@@ -282,7 +289,7 @@ function htmlLinha(item, a) {
       ${foto(fotoDoItem(a), 'l-foto', item.nome)}
       <span class="l-nome"><b>${esc(item.nome)}</b><small>${esc(item.categoria || 'Sem categoria')}${a.melhor ? ` · ${esc(a.melhor.loja)}` : ''}</small></span>
       <span class="l-selos">${selos}</span>
-      <span class="l-preco"><b>${a.melhor ? brl(a.melhor.preco) : '—'}</b><small>${item.precoAlvo ? `alvo ${brl(item.precoAlvo)}` : ''} ${varTxt}</small></span>
+      <span class="l-preco">${a.melhor?.opcao ? '<small>a partir de</small>' : ''}<b>${a.melhor ? brl(a.melhor.preco) : '—'}</b><small>${item.precoAlvo ? `alvo ${brl(item.precoAlvo)}` : ''} ${varTxt}</small></span>
       <span class="l-seta" aria-hidden="true">›</span>
     </summary>
     <div class="linha-corpo">${htmlCard(item, a)}</div>
@@ -323,8 +330,16 @@ function htmlCard(item, a) {
       `<div class="promo">${foto(pr.imagem, 'p-foto', pr.titulo)}<div>🔥 <a href="${esc(urlSegura(pr.url))}" target="_blank" rel="noopener">${esc(pr.titulo || pr.loja)}</a> — <b>${brl(pr.preco)}</b>
         <span class="desc">${esc(pr.loja || '')}${pr.data ? ' · postado ' + esc(dataCurta(pr.data)) : ''}${pr.freteGratis ? ' · frete grátis' : ''}${pr.observacao ? ' · ' + esc(pr.observacao) : ''}</span></div></div>`).join('');
 
+    // opções encontradas buscando o termo no Zoom
+    const busca = a.p.buscaUrl || urlBuscaZoom(item.termoBusca || item.nome);
+    const opcoesHtml = a.opcoes.length ? `<div class="opcoes"><b>🔎 Opções encontradas no Zoom</b>${a.opcoes.map((o) =>
+      `<div class="promo opcao">${foto(o.imagem, 'p-foto', o.nome)}<div><a href="${esc(urlSegura(o.url))}" target="_blank" rel="noopener">${esc(o.nome)}</a> — <b>${brl(o.preco)}</b>
+        <span class="desc">${esc(o.loja || '')}${o.lojas > 1 ? ` · ${o.lojas} lojas` : ''}</span></div></div>`).join('')}
+      <a class="sub" href="${esc(urlSegura(busca))}" target="_blank" rel="noopener">Ver todos no Zoom ↗</a> <span class="desc">· gostou de um? Cole o link dele no item para acompanhar só ele.</span></div>` : '';
+
     const semNada = !a.melhor && !regs.length && !a.promocoes.length
-      ? `<div class="sub">Nenhuma promoção ativa hoje. ${comparador ? '' : 'Adicione o link do produto no Zoom ou numa loja para acompanhar o preço todo dia.'}</div>` : '';
+      ? `<div class="dica-vazio">Nada encontrado para <b>“${esc(item.termoBusca || item.nome)}”</b> hoje.
+          ${comparador ? '' : `Tente descrever como as lojas chamam o produto (toque em ✏️) ou <a href="${esc(urlSegura(busca))}" target="_blank" rel="noopener">veja a busca no Zoom ↗</a>.`}</div>` : '';
     const sugestoes = (a.c.sugestoes || []).slice(0, 3);
     const sugHtml = sugestoes.length ? `<div class="sugestoes"><b>💡 Sugestões de modelo</b><ul class="lojas">${sugestoes.map((s) =>
       `<li><a href="${esc(urlSegura(s.url))}" target="_blank" rel="noopener">${esc(s.nome)} ↗</a><b>${brl(s.preco)}</b></li>`).join('')}</ul></div>` : '';
@@ -335,7 +350,7 @@ function htmlCard(item, a) {
       ${tags ? `<div class="tags">${tags}</div>` : ''}
       <div class="preco-linha">
         <div class="preco">${a.melhor ? brl(a.melhor.preco) : '—'}
-          <small>${a.melhor ? `${a.melhor.promo ? 'em promoção' : 'melhor preço'} · ${esc(a.melhor.loja)}` : 'sem preço ainda'}${item.precoAlvo ? ` · alvo ${brl(item.precoAlvo)}` : ''}</small>
+          <small>${a.melhor ? `${a.melhor.opcao ? 'a partir de, no Zoom' : a.melhor.promo ? 'em promoção' : 'melhor preço'} · ${esc(a.melhor.loja)}` : 'sem preço ainda'}${item.precoAlvo ? ` · alvo ${brl(item.precoAlvo)}` : ''}</small>
           ${varHtml}
         </div>
         ${sparkline(a.hist)}
@@ -344,6 +359,7 @@ function htmlCard(item, a) {
       ${linhasLojas ? `<ul class="lojas">${linhasLojas}</ul>` : ''}
       ${comparador ? `<a class="sub" href="${esc(urlSegura(comparador.url))}" target="_blank" rel="noopener">Comparar todas as lojas no ${esc(lojaDaUrl(comparador.url))} ↗</a>` : ''}
       ${promos}
+      ${opcoesHtml}
       ${sugestoes.length ? '' : semNada}
       ${sugHtml}
       ${a.cupons.slice(0, 3).map(htmlCupom).join('')}
@@ -391,11 +407,45 @@ function preencherCategorias() {
   if ([...fs.options].some((o) => o.value === escolhida)) fs.value = escolhida;
 }
 
+// ---------- dica de como descrever o item ----------
+// Avalia o termo que o robô vai usar (termo de busca, ou o nome se ele estiver vazio) enquanto a pessoa digita.
+const PALAVRAS_VAZIAS = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'com', 'para', 'pra', 'sem', 'em', 'a', 'o', 'as', 'os', 'um', 'uma']);
+const AMBIGUAS = { placa: 'eletrônica, de vídeo…', capa: 'de chuva, de celular…', suporte: 'de TV, de parede…', adaptador: 'de tomada, de cápsula…', higienizador: 'de ar, de tênis…', organizador: 'de gaveta, de mesa…', short: 'de praia, de compressão…', base: 'maquiagem ou suporte?' };
+
+function avaliarTermo(termo) {
+  const ws = semAcento(termo).split(/[^a-z0-9]+/).filter((w) => w && !PALAVRAS_VAZIAS.has(w));
+  const temMedida = /\d/.test(termo);
+  const ambigua = ws.map((w) => [w, AMBIGUAS[w]]).find(([, v]) => v);
+  if (!ws.length) return null;
+  const dicas = [];
+  if (ws.length === 1) dicas.push('Uma palavra só traz qualquer coisa. Junte <b>tipo + detalhe</b>: material, estilo, marca ou medida.');
+  if (ambigua) dicas.push(`“${esc(ambigua[0])}” tem vários sentidos (${esc(ambigua[1])}). Diga qual é, ou use <b>Ignorar ofertas</b> para descartar os errados.`);
+  if (!temMedida && ws.length < 4) dicas.push('Se souber, inclua <b>medida, capacidade ou modelo</b> (2,80 m · 4 L · 500 ml · AFN-40).');
+  dicas.push('Use o nome que as <b>lojas</b> usam, não o apelido (ex.: “porta tempero giratório”, não “organizador de tempero”).');
+  const nivel = ws.length === 1 ? 'fraco' : (ws.length >= 3 || temMedida) && !ambigua ? 'bom' : 'medio';
+  return { nivel, dicas };
+}
+
+function atualizarDicaTermo() {
+  const f = $('#form-item');
+  const termo = f.termoBusca.value.trim() || f.nome.value.trim();
+  const caixa = $('#dica-termo');
+  const r = avaliarTermo(termo);
+  if (!r) { caixa.innerHTML = '<span class="desc">Dica: descreva como aparece nas lojas — tipo + detalhe + medida/modelo.</span>'; return; }
+  const ROTULO = { fraco: ['vermelho', '● Muito genérico'], medio: ['amarelo', '● Dá para melhorar'], bom: ['verde', '● Boa descrição'] }[r.nivel];
+  caixa.innerHTML = `<div><span class="tag ${ROTULO[0]}">${ROTULO[1]}</span>
+      <span class="desc">o robô vai buscar: “${esc(termo)}”</span></div>
+    <ul>${r.dicas.slice(0, r.nivel === 'bom' ? 1 : 3).map((d) => `<li>${d}</li>`).join('')}</ul>
+    <div class="desc">Testar a busca: <a href="${esc(urlBuscaZoom(termo))}" target="_blank" rel="noopener">no Zoom ↗</a> ·
+      <a href="${esc(urlBuscaPelando(termo))}" target="_blank" rel="noopener">no Pelando ↗</a></div>`;
+}
+
 // ---------- edição ----------
 let editandoId = null;
 
 function abrirForm(id) {
   editandoId = id || null;
+  resetarExcluir();
   const f = $('#form-item');
   f.reset();
   f.categoria.hidden = true;
@@ -416,6 +466,7 @@ function abrirForm(id) {
     f.observacao.value = item.observacao || '';
     f.excluir.value = item.excluir || '';
   }
+  atualizarDicaTermo();
   $('#dlg-item').showModal();
 }
 
@@ -487,9 +538,25 @@ async function salvarItem(ev) {
   await persistir(`${editando ? 'Edita' : 'Adiciona'} item: ${nome}`, aplicar);
 }
 
+function resetarExcluir() {
+  const btn = $('#btn-excluir');
+  btn.dataset.confirmar = '';
+  btn.textContent = 'Excluir';
+}
+
 async function excluirItem() {
   const item = estado.itens.find((i) => i.id === editandoId);
-  if (!item || !confirm(`Excluir "${item.nome}" da lista?`)) return;
+  if (!item) return;
+  // confirmação dentro do site (a janela "OK/Cancelar" do navegador é bloqueada em alguns celulares e apps instalados)
+  const btn = $('#btn-excluir');
+  if (btn.dataset.confirmar !== '1') {
+    btn.dataset.confirmar = '1';
+    btn.textContent = 'Tocar de novo para excluir';
+    clearTimeout(excluirItem._t);
+    excluirItem._t = setTimeout(resetarExcluir, 4000);
+    return;
+  }
+  resetarExcluir();
   const id = item.id;
   const aplicar = (lista) => lista.filter((i) => i.id !== id);
   estado.itens = aplicar(estado.itens);
@@ -580,6 +647,7 @@ function iniciar() {
   $('#btn-cancelar').addEventListener('click', () => $('#dlg-item').close());
   $('#btn-excluir').addEventListener('click', excluirItem);
   $('#form-item').addEventListener('submit', salvarItem);
+  ['nome', 'termoBusca'].forEach((n) => $('#form-item')[n].addEventListener('input', atualizarDicaTermo));
   $('#form-item').categoriaSel.addEventListener('change', (ev) => {
     const nova = ev.target.value === '__nova';
     const campo = $('#form-item').categoria;
@@ -622,7 +690,9 @@ function iniciar() {
         const novos = locais.filter((i) => !porId.has(i.id));
         const alterados = locais.filter((i) => porId.has(i.id) && JSON.stringify(porId.get(i.id)) !== JSON.stringify(i));
         const qtd = novos.length + alterados.length;
-        if (qtd && confirm(`Enviar para o GitHub as alterações feitas neste aparelho? (${novos.length} novo(s), ${alterados.length} editado(s))`)) {
+        // envia sem perguntar (a janela de confirmação do navegador pode ser bloqueada) e avisa o que foi enviado
+        if (qtd) {
+          toast(`Enviando ${novos.length} item(ns) novo(s) e ${alterados.length} editado(s) deste aparelho`);
           for (const i of alterados) porId.set(i.id, i);
           estado.itens = [...porId.values(), ...novos];
           await gravarItensGithub(`Envia ${qtd} alteração(ões) feitas no aparelho`);

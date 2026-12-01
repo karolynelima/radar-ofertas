@@ -1,21 +1,75 @@
 {
-  "atualizadoEm": "2026-12-01T22:04:17.373Z",
+  "atualizadoEm": "2026-12-01T22:17:46.800Z",
   "itens": {
     "caixa-organizadora-grande": {
-      "imagem": null,
+      "imagem": "https://image.zst.com.br/576A12A258950A3DD368A1FAC047309F_235_235.jpg",
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "verificadoEm": "2026-12-01T22:04:17.373Z"
+      "opcoes": [
+        {
+          "nome": "Caixa Organizadora Rattan Grande Com Tampa 40 Litros - Arqplast",
+          "preco": 49.29,
+          "loja": "Amazon",
+          "lojas": 2,
+          "imagem": "https://image.zst.com.br/576A12A258950A3DD368A1FAC047309F_235_235.jpg",
+          "url": "https://www.zoom.com.br/organizadores-cestos-multiuso/caixa-organizadora-rattan-grande-com-tampa-40-litros-arqplast"
+        },
+        {
+          "nome": "Caixa Maleta Grande Organizadora de Remédios",
+          "preco": 51.9,
+          "loja": "Amazon",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/4A4707640F9815EAFE5BC128ACB8A528_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=382077473&channel=86&index=2&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
+        },
+        {
+          "nome": "CAIXA ORGANIZADORA BAÚ BRINQUEDOS GRANDE ESTADOS UNIDOS",
+          "preco": 58.67,
+          "loja": "Amazon",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/4D1148D62D21F6366194737737DA4F16_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1540465439&channel=86&index=2&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
+        }
+      ],
+      "buscaUrl": "https://www.zoom.com.br/busca/caixa+organizadora+grande",
+      "verificadoEm": "2026-12-01T22:17:46.800Z"
     },
     "organizador-de-tempero": {
-      "imagem": null,
+      "imagem": "https://image.zst.com.br/7331FAD70ABA6CC4321EED3A58516EFD_375_375.jpg",
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "verificadoEm": "2026-12-01T22:04:17.373Z"
+      "opcoes": [
+        {
+          "nome": "Porta Condimento Acrilico Organizador Tempero C/4 Potes - TEMPERO ACRI",
+          "preco": 50,
+          "loja": "Magazine Luiza",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/7331FAD70ABA6CC4321EED3A58516EFD_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1384945761&channel=86&index=2&experiencevariant=cro-12-2&searchterm=organizador%2Bde%2Btempero"
+        },
+        {
+          "nome": "Porta tempero cozinha organizador condimentos 3 em 1 suporte papel toalha aluminio filme madeira",
+          "preco": 75.9,
+          "loja": "Amazon",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/170CB47E59C66E1C6DB0F3FC0BA3A364_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1507617454&channel=86&index=4&experiencevariant=cro-12-2&searchterm=organizador%2Bde%2Btempero"
+        },
+        {
+          "nome": "Porta Tempero Giratório Vertical em Bambu Keep Organizador Porta Condi",
+          "preco": 169.9,
+          "loja": "Magazine Luiza",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/7568E841364C983E32C734ABFA096542_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1431353126&channel=86&index=3&experiencevariant=cro-12-2&searchterm=organizador%2Bde%2Btempero"
+        }
+      ],
+      "buscaUrl": "https://www.zoom.com.br/busca/organizador+de+tempero",
+      "verificadoEm": "2026-12-01T22:17:46.800Z"
     },
     "chapa-bruxismo": {
       "imagem": null,
@@ -23,15 +77,44 @@
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "verificadoEm": "2026-12-01T22:04:17.373Z"
+      "opcoes": [],
+      "buscaUrl": "https://www.zoom.com.br/busca/placa+bruxismo",
+      "verificadoEm": "2026-12-01T22:17:46.800Z"
     },
     "cortina": {
-      "imagem": null,
+      "imagem": "https://image.zst.com.br/D818F9B756643B0B065CA4BCB3003B6A_235_235.jpg",
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "verificadoEm": "2026-12-01T22:04:17.373Z"
+      "opcoes": [
+        {
+          "nome": "Cortina Blackout Com Ilhós - 280X220Cm",
+          "preco": 59.98,
+          "loja": "Amazon",
+          "lojas": 3,
+          "imagem": "https://image.zst.com.br/D818F9B756643B0B065CA4BCB3003B6A_235_235.jpg",
+          "url": "https://www.zoom.com.br/cortinas/cortina-blackout-com-ilhos-280x220cm"
+        },
+        {
+          "nome": "Cortina Blackout - 280X180Cm - Para Trilho",
+          "preco": 69.34,
+          "loja": "Magazine Luiza",
+          "lojas": 2,
+          "imagem": "https://image.zst.com.br/E9CB1138B00F4C501FB4543EC2C0C813_235_235.jpg",
+          "url": "https://www.zoom.com.br/cortinas/cortina-blackout-280x180cm-para-trilho"
+        },
+        {
+          "nome": "Cortina Blackout PVC 2,80x2,30 Admirare",
+          "preco": 72.14,
+          "loja": "Magazine Luiza",
+          "lojas": 2,
+          "imagem": "https://image.zst.com.br/950EFEA54EFE8CA2E1E283FF83A61D9E_235_235.jpg",
+          "url": "https://www.zoom.com.br/cortinas/cortina-blackout-pvc-2-80x2-30-admirare"
+        }
+      ],
+      "buscaUrl": "https://www.zoom.com.br/busca/cortina",
+      "verificadoEm": "2026-12-01T22:17:46.800Z"
     },
     "higienizador-de-sapatos": {
       "imagem": null,
@@ -39,7 +122,9 @@
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "verificadoEm": "2026-12-01T22:04:17.373Z"
+      "opcoes": [],
+      "buscaUrl": "https://www.zoom.com.br/busca/higienizador+tenis",
+      "verificadoEm": "2026-12-01T22:17:46.800Z"
     },
     "capa-sapatos": {
       "imagem": null,
@@ -47,7 +132,9 @@
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "verificadoEm": "2026-12-01T22:04:17.373Z"
+      "opcoes": [],
+      "buscaUrl": "https://www.zoom.com.br/busca/capa+sapato",
+      "verificadoEm": "2026-12-01T22:17:46.800Z"
     },
     "adaptador-da-cafeteira": {
       "imagem": null,
@@ -55,7 +142,9 @@
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "verificadoEm": "2026-12-01T22:04:17.373Z"
+      "opcoes": [],
+      "buscaUrl": "https://www.zoom.com.br/busca/adaptador+capsula+cafeteira",
+      "verificadoEm": "2026-12-01T22:17:46.800Z"
     },
     "docker-de-relogio": {
       "imagem": null,
@@ -63,7 +152,9 @@
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "verificadoEm": "2026-12-01T22:04:17.373Z"
+      "opcoes": [],
+      "buscaUrl": "https://www.zoom.com.br/busca/suporte+carregador+relogio",
+      "verificadoEm": "2026-12-01T22:17:46.800Z"
     },
     "umidificador": {
       "imagem": "https://media.pelando.com.br/Rc64rGz6rLy3-8KsSotkWHEtxEY=/0x200/filters:format(webp)/d/crawler-image-36326e77-5ec3-4c8f-b60a-2c0210ddebf1-1796075562110-1796075563564.jpg",
@@ -82,15 +173,69 @@
           "fonte": "Pelando"
         }
       ],
-      "verificadoEm": "2026-12-01T22:04:17.373Z"
+      "opcoes": [
+        {
+          "nome": "Umidificador E Aromatizador Essência No Ar Usb - Laurus",
+          "preco": 66.24,
+          "loja": "Magazine Luiza",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/586088CA3915935F6B0206A9CF0E88F1_235_235.jpg",
+          "url": "https://www.zoom.com.br/umidificador/umidificador-e-aromatizador-essencia-no-ar-usb-laurus"
+        },
+        {
+          "nome": "Umidificador Difusor Oleo Chama Usb - Bivena",
+          "preco": 140.74,
+          "loja": "Magazine Luiza",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/65259D94FE09CAF8A556F0802B0AABF1_235_235.jpg",
+          "url": "https://www.zoom.com.br/umidificador/umidificador-difusor-oleo-chama-usb-bivena"
+        },
+        {
+          "nome": "Umidificador Purificador De Ar Eletrico Simula Chamas - Bellator",
+          "preco": 201.63,
+          "loja": "Magazine Luiza",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/D2816E7E1D1CBD6B76DC064D3997ED33_235_235.jpg",
+          "url": "https://www.zoom.com.br/umidificador/umidificador-purificador-de-ar-eletrico-simula-chamas-bellator"
+        }
+      ],
+      "buscaUrl": "https://www.zoom.com.br/busca/umidificador",
+      "verificadoEm": "2026-12-01T22:17:46.800Z"
     },
     "short-muay-thai": {
-      "imagem": null,
+      "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "verificadoEm": "2026-12-01T22:04:17.373Z"
+      "opcoes": [
+        {
+          "nome": "Bermuda Short de Compressão - Feminino - 1802 - Muay Thai - PP",
+          "preco": 50.87,
+          "loja": "Amazon",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=215701333&channel=86&index=1&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai"
+        },
+        {
+          "nome": "Short Muay Thai Bermuda Calção Luta Masculino Progne, Azul, M",
+          "preco": 52.92,
+          "loja": "Magazine Luiza",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/5EEEF5D59DC84C4EDB34A601D9A56414_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1558761260&channel=86&index=2&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai"
+        },
+        {
+          "nome": "Short Muay Thai Bermuda Calção Luta Masculino Progne, Azul, GG",
+          "preco": 52.92,
+          "loja": "Magazine Luiza",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/F78E47291E7348EC6918B350ADC345B9_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1558761312&channel=86&index=4&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai"
+        }
+      ],
+      "buscaUrl": "https://www.zoom.com.br/busca/short+muay+thai",
+      "verificadoEm": "2026-12-01T22:17:46.800Z"
     },
     "alcool-isopropilico": {
       "imagem": "https://media.pelando.com.br/1prxfO1taoAL3qFv8dShB7QSH-w=/0x200/filters:format(webp)/d/scp-j9z2o-1795602270881.jpg",
@@ -119,7 +264,18 @@
           "fonte": "Pelando"
         }
       ],
-      "verificadoEm": "2026-12-01T22:04:17.373Z"
+      "opcoes": [
+        {
+          "nome": "Álcool Isopropílico 250Ml Com Bico Aplicador",
+          "preco": 52.19,
+          "loja": "Webcontinental",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/205451CD6DECBDB2D360539DE0280F47_235_235.jpg",
+          "url": "https://www.zoom.com.br/alcool/alcool-isopropilico-250ml-com-bico-aplicador"
+        }
+      ],
+      "buscaUrl": "https://www.zoom.com.br/busca/alcool+isopropilico",
+      "verificadoEm": "2026-12-01T22:17:46.800Z"
     }
   }
 }

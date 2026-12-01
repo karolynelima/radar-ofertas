@@ -215,3 +215,16 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 .card-topo h3 { flex: 1; }
 .promo { display: flex; gap: 10px; align-items: center; }
 .linha-corpo .c-foto { display: none; }
+
+/* dica de descrição no formulário */
+.dica-termo { margin-top: -6px; font-size: .82rem; background: var(--fundo); border: 1px solid var(--borda); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.dica-termo:empty { display: none; }
+.dica-termo ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; }
+.tag.amarelo { background: var(--amarelo-claro); color: #a16207; }
+@media (prefers-color-scheme: dark) { .tag.amarelo { color: #facc15; } }
+
+/* opções do Zoom e aviso de vazio */
+.opcoes { display: flex; flex-direction: column; gap: 6px; font-size: .88rem; }
+.promo.opcao { background: var(--fundo); border: 1px solid var(--borda); }
+.dica-vazio { font-size: .85rem; color: var(--suave); background: var(--fundo); border-radius: 10px; padding: 8px 10px; }
+.l-preco small:first-child { display: block; }

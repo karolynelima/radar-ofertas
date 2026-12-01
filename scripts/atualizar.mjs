@@ -191,6 +191,43 @@ function propsAstro(html, componente) {
   try { return un(JSON.parse(decodeHtml(m[1]))); } catch { return null; }
 }
 
+// ---------------- Zoom: busca pelo termo (formato /busca/termo, publicado no sitemap do Zoom) ----------------
+const MAX_OPCOES = 3;
+const urlBuscaZoom = (termo) => `https://www.zoom.com.br/busca/${sem(termo).replace(/[^a-z0-9]+/g, '+').replace(/^\+|\+$/g, '')}`;
+
+async function buscaZoom(termo, excluir = []) {
+  const url = urlBuscaZoom(termo);
+  const r = await baixar(url);
+  if (!r.ok) return { erro: r.erro || `HTTP ${r.status}`, url };
+  const cards = r.html.split('data-testid="product-card"').slice(1);
+  if (!cards.length) return { opcoes: [], url };
+  const lista = [];
+  for (const c of cards.slice(0, 24)) {
+    const nome = textoLimpo((c.match(/data-testid="product-card::name"[^>]*>([\s\S]*?)<\/h2>/) || [])[1]);
+    const preco = numeroBR(textoLimpo((c.match(/data-testid="product-card::price"[^>]*>([\s\S]*?)<\/div>/) || [])[1]));
+    const href = decodeHtml((c.match(/href="([^"]+)"/) || [])[1] || '');
+    // dois formatos: página de produto ("/categoria/produto?…") ou oferta direta de uma loja ("https://www.zoom.com.br/lead?oid=…")
+    const link = href.startsWith('/') ? 'https://www.zoom.com.br' + href.split('?')[0]
+      : /^https:\/\/www\.zoom\.com\.br\//.test(href) ? href : null;
+    if (!nome || !preco || !link) continue;
+    const t = tokens(nome);
+    if (!parecido(termo, nome) || excluir.some((x) => t.some((p) => p === x || (p.startsWith(x) && p.length - x.length <= 2)))) continue;
+    lista.push({
+      nome, preco,
+      loja: (textoLimpo((c.match(/aria-label="Menor preço"[^>]*>([\s\S]*?)<\/div>/) || [])[1])
+        || textoLimpo((c.match(/data-area="merchant"[^>]*>\s*<span[^>]*>([\s\S]*?)<\/span>/) || [])[1])).replace(/^Via\s+/i, ''),
+      lojas: +(textoLimpo((c.match(/data-area="store-count"[^>]*>([\s\S]*?)<\/div>/) || [])[1]).match(/\d+/) || [1])[0],
+      imagem: decodeHtml((c.match(/<img[^>]+src="(https:[^"]+)"/) || [])[1] || '') || null,
+      url: link,
+    });
+  }
+  // entre os mais relevantes (ordem do Zoom), os mais baratos
+  const vistos = new Set();
+  const unicos = lista.filter((o) => { const k = sem(o.nome); if (vistos.has(k)) return false; vistos.add(k); return true; });
+  const opcoes = unicos.slice(0, 10).sort((a, b) => a.preco - b.preco).slice(0, MAX_OPCOES);
+  return { opcoes, total: lista.length, url };
+}
+
 async function postsPelando(termo, excluir = []) {
   const r = await baixar(`https://www.pelando.com.br/busca/${encodeURIComponent(termo)}`);
   if (!r.ok) return { erro: r.erro || `HTTP ${r.status}`, posts: [] };
@@ -344,9 +381,20 @@ async function main() {
     }
 
     const termo = (item.termoBusca || item.nome || '').trim();
+    const excluir = String(item.excluir || '').split(/[,;]/).flatMap(tokens);
+
+    // item sem link de produto do Zoom: busca o termo no Zoom e guarda as opções mais baratas
+    let opcoes = [];
+    let buscaUrl = null;
+    if (termo && !(item.links || []).some((l) => ehComparador(l.url))) {
+      const zb = await buscaZoom(termo, excluir);
+      buscaUrl = zb.url;
+      if (zb.erro) { erros.push(`Zoom (busca): ${zb.erro}`); opcoes = ant.opcoes || []; log(`  ✗ Zoom busca: ${zb.erro} (mantendo opções anteriores)`); }
+      else { opcoes = zb.opcoes; log(`  ${opcoes.length ? '✓' : '·'} Zoom busca: ${zb.total ?? 0} resultado(s) parecidos, mostrando ${opcoes.length}`); }
+    }
+
     let promocoes = [];
     if (termo) {
-      const excluir = String(item.excluir || '').split(/[,;]/).flatMap(tokens);
       const pel = await postsPelando(termo, excluir);
       if (pel.erro) {
         erros.push(`Pelando: ${pel.erro}`); log(`  ✗ Pelando: ${pel.erro} (mantendo promoções anteriores)`);
@@ -372,13 +420,16 @@ async function main() {
     for (const p of [...precos, ...promocoes]) if (p.loja) lojasVistas.set(normLoja(p.loja), p.loja);
     for (const l of item.links || []) if (!ehComparador(l.url)) { const n = l.loja || lojaDaUrl(l.url); lojasVistas.set(normLoja(n), n); }
 
-    imagem = imagem || promocoes.find((p) => p.imagem)?.imagem || ant.imagem || null;
+    imagem = imagem || promocoes.find((p) => p.imagem)?.imagem || opcoes.find((o) => o.imagem)?.imagem || ant.imagem || null;
+    for (const o of opcoes) if (o.loja) lojasVistas.set(normLoja(o.loja), o.loja);
     saida.itens[item.id] = {
       imagem,
       precos,
       historico,
       referencia: situacao(historico.slice(0, -1), menorHoje),
       promocoes,
+      opcoes,
+      buscaUrl,
       ...(erros.length ? { erros } : {}),
       verificadoEm: saida.atualizadoEm,
     };
