@@ -15,7 +15,10 @@
   <header class="topo">
     <div class="topo-linha">
       <h1>🎯 Radar de Ofertas</h1>
-      <button id="btn-recarregar" class="btn-icone" title="Recarregar dados" aria-label="Recarregar dados">⟳</button>
+      <div class="topo-acoes">
+        <button id="btn-buscar" class="btn pequeno primario" title="Rodar o robô agora: preços do Zoom e cupons">🔄 Buscar agora</button>
+        <button id="btn-recarregar" class="btn-icone" title="Recarregar dados" aria-label="Recarregar dados">⟳</button>
+      </div>
     </div>
     <p id="status-atualizacao" class="sub">Carregando…</p>
     <nav class="abas" role="tablist">
@@ -61,7 +64,7 @@
         <h2>Salvar no GitHub</h2>
         <p class="sub">Para adicionar e editar itens pelo celular, o site grava a lista direto no seu repositório.
           Crie um <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">token fine-grained</a>
-          só para este repositório, com permissão <b>Contents: Read and write</b>. O token fica salvo apenas neste navegador.</p>
+          só para este repositório, com as permissões <b>Contents: Read and write</b> (salvar a lista) e <b>Actions: Read and write</b> (botão "Buscar ofertas agora"). O token fica salvo apenas neste navegador.</p>
         <form id="form-config" class="form">
           <label>Usuário/organização <input name="owner" required placeholder="seu-usuario"></label>
           <label>Repositório <input name="repo" required placeholder="radar-ofertas"></label>

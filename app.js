@@ -65,8 +65,12 @@ async function gh(path, opts = {}) {
     ...opts,
     headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${c.token}`, 'X-GitHub-Api-Version': '2022-11-28', ...(opts.headers || {}) },
   });
-  if (!r.ok) throw new Error(`GitHub respondeu ${r.status}: ${(await r.text()).slice(0, 160)}`);
-  return r.json();
+  if (!r.ok) {
+    const msg = r.status === 403 || r.status === 404 ? ' (o token tem as permissões Contents e Actions?)' : '';
+    throw new Error(`GitHub respondeu ${r.status}${msg}: ${(await r.text()).slice(0, 120)}`);
+  }
+  if (r.status === 204) return null;
+  return opts.raw ? r.text() : r.json();
 }
 async function lerItensGithub() {
   const c = cfg();
@@ -85,6 +89,19 @@ async function gravarItensGithub(msg) {
 }
 
 // ---------- carregamento ----------
+// Com o GitHub configurado, lê os dados direto do repositório: mostra o resultado na hora,
+// sem esperar o site ser publicado de novo (e funciona com repositório privado).
+async function jsonDados(nome, padrao) {
+  if (temGithub()) {
+    try {
+      const c = cfg();
+      const txt = await gh(`contents/data/${nome}?ref=${encodeURIComponent(c.branch || 'main')}&t=${Date.now()}`, { raw: true, headers: { Accept: 'application/vnd.github.raw+json' } });
+      return JSON.parse(txt);
+    } catch { /* cai para a versão publicada */ }
+  }
+  return jsonEstatico(PASTA + nome, padrao);
+}
+
 async function jsonEstatico(caminho, padrao) {
   try {
     const r = await fetch(`${caminho}?t=${Date.now()}`, { cache: 'no-store' });
@@ -102,9 +119,9 @@ function aviso(html) {
 async function carregar() {
   $('#status-atualizacao').textContent = 'Carregando…';
   const [precos, cupons, robo] = await Promise.all([
-    jsonEstatico(PASTA + 'precos.json', { itens: {} }),
-    jsonEstatico(PASTA + 'cupons.json', { itens: {}, cuponsGerais: [] }),
-    jsonEstatico(PASTA + 'cupons-robo.json', { lojas: {} }),
+    jsonDados('precos.json', { itens: {} }),
+    jsonDados('cupons.json', { itens: {}, cuponsGerais: [] }),
+    jsonDados('cupons-robo.json', { lojas: {} }),
   ]);
   estado.precos = precos;
   // cupons gerais = os do Claude + os que o robô pegou no Pelando/Promobit (sem repetir código)
@@ -429,6 +446,64 @@ async function excluirItem() {
   await persistir(`Remove item: ${item.nome}`);
 }
 
+// ---------- buscar ofertas agora (dispara o robô no GitHub Actions) ----------
+const WORKFLOW = 'atualizar-ofertas.yml';
+let buscando = false;
+
+function estadoBusca(texto, ativo) {
+  const b = $('#btn-buscar');
+  b.disabled = ativo;
+  b.textContent = ativo ? '⏳ Buscando…' : '🔄 Buscar agora';
+  if (texto) $('#status-atualizacao').textContent = texto;
+}
+
+async function buscarAgora() {
+  if (DEMO) return toast('Modo demonstração: nada é buscado');
+  if (!temGithub()) {
+    toast('Configure o GitHub primeiro');
+    return trocarAba('config');
+  }
+  if (buscando) return;
+  buscando = true;
+  const inicio = Date.now();
+  const relogio = () => { const s = Math.round((Date.now() - inicio) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  try {
+    estadoBusca('Pedindo ao robô para buscar ofertas…', true);
+    const c = cfg();
+    // se já houver uma busca rodando, acompanha ela em vez de abrir outra
+    const lista = await gh(`actions/workflows/${WORKFLOW}/runs?per_page=5`);
+    let run = lista.workflow_runs.find((r) => r.status !== 'completed');
+    if (!run) {
+      const marco = new Date(Date.now() - 10000).toISOString();
+      await gh(`actions/workflows/${WORKFLOW}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: c.branch || 'main' }) });
+      for (let i = 0; i < 15 && !run; i++) {
+        await new Promise((r) => setTimeout(r, 2000));
+        const l = await gh(`actions/workflows/${WORKFLOW}/runs?event=workflow_dispatch&per_page=5`);
+        run = l.workflow_runs.find((r) => r.created_at >= marco.slice(0, 19));
+      }
+      if (!run) throw new Error('o GitHub não iniciou a busca');
+    }
+    while (run.status !== 'completed') {
+      estadoBusca(`Buscando preços e cupons… ${relogio()} (leva 1 a 2 minutos)`, true);
+      await new Promise((r) => setTimeout(r, 5000));
+      run = await gh(`actions/runs/${run.id}`);
+    }
+    if (run.conclusion !== 'success') {
+      aviso(`A busca terminou com erro. <a href="${esc(urlSegura(run.html_url))}" target="_blank" rel="noopener">Ver detalhes no GitHub</a>.`);
+      toast('A busca falhou');
+    } else {
+      await carregar();
+      toast(`Ofertas atualizadas em ${relogio()} ✓`);
+    }
+  } catch (e) {
+    aviso(`Não consegui buscar agora: ${esc(e.message)}`);
+    toast('Não consegui buscar agora');
+  } finally {
+    buscando = false;
+    estadoBusca('', false);
+  }
+}
+
 // ---------- eventos ----------
 function trocarAba(nome) {
   $$('.aba').forEach((b) => b.classList.toggle('ativa', b.dataset.aba === nome));
@@ -444,6 +519,7 @@ function iniciar() {
   $('#btn-excluir').addEventListener('click', excluirItem);
   $('#form-item').addEventListener('submit', salvarItem);
   $('#btn-recarregar').addEventListener('click', carregar);
+  $('#btn-buscar').addEventListener('click', buscarAgora);
   $$('.btn-visao').forEach((b) => b.addEventListener('click', () => { localStorage.setItem(VISAO_KEY, b.dataset.visao); marcarVisao(); render(); }));
   marcarVisao();
 
