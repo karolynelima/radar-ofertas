@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-01T22:18:21.288Z",
+  "atualizadoEm": "2026-12-01T22:32:25.134Z",
   "lojas": {
     "Amazon": [
       {
@@ -48,6 +48,17 @@
       },
       {
         "loja": "Amazon",
+        "codigo": "CASA20BLACK",
+        "descricao": "Amazon: cupom de 20% OFF em Casa",
+        "detalhe": "20% OFF · em produtos Amazon",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Amazon",
         "codigo": "INFLUPRIME",
         "descricao": "Garanta R$150 OFF em todo o site com cupom #Amazon",
         "detalhe": "R$ 150 OFF · em produtos Amazon",
@@ -82,35 +93,23 @@
       {
         "loja": "Amazon",
         "codigo": "BLACKSABADO",
-        "descricao": "Cupom Amazon R$ 230 acima de R$ 1499",
-        "detalhe": "Cupom válido para os itens do link",
+        "descricao": "Cupom Amazon: R$ 230 OFF em produtos acima de R$ 1499",
+        "detalhe": "R$ 230 OFF · em produtos Amazon",
         "validade": null,
-        "fonte": "https://www.pelando.com.br/cupons-de-descontos/amazon",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
         "origens": [
-          "Pelando",
           "Promobit"
         ]
       },
       {
         "loja": "Amazon",
-        "codigo": "SONHOSABADO",
-        "descricao": "Cupom Amazon R$ 40 OFF acima de R$ 199",
-        "detalhe": "Itens do link com o desconto no APP",
-        "validade": null,
-        "fonte": "https://www.pelando.com.br/cupons-de-descontos/amazon",
+        "codigo": "MOVEISBLACK",
+        "descricao": "Compre móveis com 20% de desconto usando o cupom Amazon",
+        "detalhe": "20% OFF · em produtos Amazon",
+        "validade": "2026-12-04",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
         "origens": [
-          "Pelando"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "DOMINGO30OFF",
-        "descricao": "Cupom Amazon 30% OFF Limitado a R$ 55 OFF",
-        "detalhe": "Itens do link ...",
-        "validade": null,
-        "fonte": "https://www.pelando.com.br/cupons-de-descontos/amazon",
-        "origens": [
-          "Pelando"
+          "Promobit"
         ]
       }
     ],

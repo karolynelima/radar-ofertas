@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-01T22:17:46.800Z",
+  "atualizadoEm": "2026-12-01T22:31:41.510Z",
   "itens": {
     "caixa-organizadora-grande": {
       "imagem": "https://image.zst.com.br/576A12A258950A3DD368A1FAC047309F_235_235.jpg",
@@ -14,7 +14,8 @@
           "loja": "Amazon",
           "lojas": 2,
           "imagem": "https://image.zst.com.br/576A12A258950A3DD368A1FAC047309F_235_235.jpg",
-          "url": "https://www.zoom.com.br/organizadores-cestos-multiuso/caixa-organizadora-rattan-grande-com-tampa-40-litros-arqplast"
+          "url": "https://www.zoom.com.br/organizadores-cestos-multiuso/caixa-organizadora-rattan-grande-com-tampa-40-litros-arqplast",
+          "urlLoja": "https://www.amazon.com.br/dp/B0B2C3BSFL"
         },
         {
           "nome": "Caixa Maleta Grande Organizadora de Remédios",
@@ -34,7 +35,10 @@
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/caixa+organizadora+grande",
-      "verificadoEm": "2026-12-01T22:17:46.800Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T22:31:41.510Z"
     },
     "organizador-de-tempero": {
       "imagem": "https://image.zst.com.br/7331FAD70ABA6CC4321EED3A58516EFD_375_375.jpg",
@@ -69,7 +73,10 @@
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/organizador+de+tempero",
-      "verificadoEm": "2026-12-01T22:17:46.800Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T22:31:41.510Z"
     },
     "chapa-bruxismo": {
       "imagem": null,
@@ -79,7 +86,10 @@
       "promocoes": [],
       "opcoes": [],
       "buscaUrl": "https://www.zoom.com.br/busca/placa+bruxismo",
-      "verificadoEm": "2026-12-01T22:17:46.800Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T22:31:41.510Z"
     },
     "cortina": {
       "imagem": "https://image.zst.com.br/D818F9B756643B0B065CA4BCB3003B6A_235_235.jpg",
@@ -114,7 +124,10 @@
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/cortina",
-      "verificadoEm": "2026-12-01T22:17:46.800Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T22:31:41.510Z"
     },
     "higienizador-de-sapatos": {
       "imagem": null,
@@ -124,7 +137,10 @@
       "promocoes": [],
       "opcoes": [],
       "buscaUrl": "https://www.zoom.com.br/busca/higienizador+tenis",
-      "verificadoEm": "2026-12-01T22:17:46.800Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T22:31:41.510Z"
     },
     "capa-sapatos": {
       "imagem": null,
@@ -134,7 +150,10 @@
       "promocoes": [],
       "opcoes": [],
       "buscaUrl": "https://www.zoom.com.br/busca/capa+sapato",
-      "verificadoEm": "2026-12-01T22:17:46.800Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T22:31:41.510Z"
     },
     "adaptador-da-cafeteira": {
       "imagem": null,
@@ -144,7 +163,10 @@
       "promocoes": [],
       "opcoes": [],
       "buscaUrl": "https://www.zoom.com.br/busca/adaptador+capsula+cafeteira",
-      "verificadoEm": "2026-12-01T22:17:46.800Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T22:31:41.510Z"
     },
     "docker-de-relogio": {
       "imagem": null,
@@ -154,7 +176,10 @@
       "promocoes": [],
       "opcoes": [],
       "buscaUrl": "https://www.zoom.com.br/busca/suporte+carregador+relogio",
-      "verificadoEm": "2026-12-01T22:17:46.800Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T22:31:41.510Z"
     },
     "umidificador": {
       "imagem": "https://media.pelando.com.br/Rc64rGz6rLy3-8KsSotkWHEtxEY=/0x200/filters:format(webp)/d/crawler-image-36326e77-5ec3-4c8f-b60a-2c0210ddebf1-1796075562110-1796075563564.jpg",
@@ -200,7 +225,10 @@
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/umidificador",
-      "verificadoEm": "2026-12-01T22:17:46.800Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T22:31:41.510Z"
     },
     "short-muay-thai": {
       "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
@@ -235,7 +263,10 @@
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/short+muay+thai",
-      "verificadoEm": "2026-12-01T22:17:46.800Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T22:31:41.510Z"
     },
     "alcool-isopropilico": {
       "imagem": "https://media.pelando.com.br/1prxfO1taoAL3qFv8dShB7QSH-w=/0x200/filters:format(webp)/d/scp-j9z2o-1795602270881.jpg",
@@ -275,7 +306,10 @@
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/alcool+isopropilico",
-      "verificadoEm": "2026-12-01T22:17:46.800Z"
+      "erros": [
+        "Pelando: HTTP 403"
+      ],
+      "verificadoEm": "2026-12-01T22:31:41.510Z"
     }
   }
 }
