@@ -230,3 +230,23 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 .l-preco small:first-child { display: block; }
 
 .via { font-size: .68rem; font-weight: 600; color: var(--suave); border: 1px solid var(--borda); border-radius: 999px; padding: 0 6px; white-space: nowrap; }
+
+/* aba Alertas */
+.intro-alertas h2 { margin-bottom: 4px; }
+.progresso { height: 8px; border-radius: 999px; background: var(--roxo-claro); overflow: hidden; margin-top: 6px; }
+.progresso span { display: block; height: 100%; background: var(--verde); border-radius: 999px; transition: width .3s; }
+.lista-alertas .card-topo { align-items: center; gap: 10px; }
+.alerta-titulo { flex: 1; min-width: 0; }
+.servicos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.servico { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  border: 1px solid var(--borda); border-radius: 10px; padding: 8px 10px; }
+.servico.feito { background: var(--verde-claro); border-color: transparent; }
+.chk-servico { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; flex: 1 1 200px; font-size: .88rem; }
+.chk-servico input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--verde); }
+.chk-servico small { display: block; color: var(--suave); font-size: .78rem; margin-top: 2px; }
+.servico .botoes { display: flex; gap: 6px; flex-wrap: wrap; }
+.servico .botoes .btn { text-decoration: none; }
+button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--roxo); text-decoration: underline; cursor: pointer; }
+.alerta-item.destaque { box-shadow: 0 0 0 3px var(--roxo); transition: box-shadow .3s; }
+.convite { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--roxo-claro); }
+.convite .acoes { margin-left: auto; }

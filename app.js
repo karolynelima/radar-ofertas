@@ -52,7 +52,7 @@ function toast(msg) {
 }
 
 // ---------- estado ----------
-const estado = { itens: [], sha: null, precos: { itens: {} }, cupons: { itens: {}, cuponsGerais: [] } };
+const estado = { itens: [], alertas: {}, sha: null, precos: { itens: {} }, cupons: { itens: {}, cuponsGerais: [] } };
 const CFG_KEY = 'radar.config';
 const LOCAL_KEY = 'radar.itensLocais';
 const cfg = () => { try { return JSON.parse(localStorage.getItem(CFG_KEY)) || {}; } catch { return {}; } };
@@ -121,11 +121,15 @@ function aviso(html) {
 
 async function carregar() {
   $('#status-atualizacao').textContent = 'Carregando…';
-  const [precos, cupons, robo] = await Promise.all([
+  const [precos, cupons, robo, alertas] = await Promise.all([
     jsonDados('precos.json', { itens: {} }),
     jsonDados('cupons.json', { itens: {}, cuponsGerais: [] }),
     jsonDados('cupons-robo.json', { lojas: {} }),
+    jsonDados('alertas.json', {}),
   ]);
+  let alertasLocais = null;
+  try { alertasLocais = !temGithub() && !DEMO ? JSON.parse(localStorage.getItem(ALERTAS_LOCAL_KEY) || 'null') : null; } catch { /* ignora */ }
+  estado.alertas = alertasLocais || alertas || {};
   estado.precos = precos;
   // cupons gerais = os do Claude + os que o robô pegou no Pelando/Promobit (sem repetir código)
   const vistos = new Set();
@@ -230,6 +234,7 @@ function htmlCupom(cp) {
 const PRIO = { alta: 0, media: 1, baixa: 2 };
 
 function render() {
+  renderAlertas();
   const busca = $('#f-busca').value.trim().toLowerCase();
   const cat = $('#f-categoria').value;
   const ordem = $('#f-ordem').value;
@@ -539,6 +544,10 @@ async function salvarItem(ev) {
   preencherCategorias();
   render();
   await persistir(`${editando ? 'Edita' : 'Adiciona'} item: ${nome}`, aplicar);
+  if (!editando) {
+    const novo = estado.itens.find((x) => x.id === novoId);
+    if (novo) convidarAlertas(novo);
+  }
 }
 
 function resetarExcluir() {
@@ -567,6 +576,162 @@ async function excluirItem() {
   preencherCategorias();
   render();
   await persistir(`Remove item: ${item.nome}`, aplicar);
+}
+
+// ---------- aba Alertas: alertas nativos de cada site (sem robô, sem PC) ----------
+const ALERTAS_LOCAL_KEY = 'radar.alertasLocais';
+const hifens = (t) => semAcento(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const linkDoItem = (item, re) => (item.links || []).map((l) => l.url).find((u) => re.test(u));
+function asinDoItem(item) {
+  const p = estado.precos.itens?.[item.id] || {};
+  const urls = [...(item.links || []).map((l) => l.url), ...(p.precos || []).map((x) => x.urlLoja || ''), ...(p.opcoes || []).map((x) => x.urlLoja || '')];
+  for (const u of urls) { const m = String(u).match(/amazon\.com\.br\/(?:.*\/)?(?:dp|gp\/product)\/([A-Z0-9]{10})/); if (m) return m[1]; }
+  return null;
+}
+
+// cada serviço: como ligar o alerta e para onde o botão leva (já com o termo do item)
+const SERVICOS = [
+  {
+    id: 'pelando', nome: 'Pelando', acao: 'Alerta de desejo',
+    dica: () => 'Na busca, toque em “Criar alerta”. Avisa na hora em que alguém posta promoção.',
+    recomendado: () => true,
+    links: (item, t) => [['Abrir Pelando', urlBuscaPelando(t)]],
+  },
+  {
+    id: 'zoom', nome: 'Zoom', acao: 'Alerta de preço',
+    dica: (item) => linkDoItem(item, /zoom\.com\.br/) ? 'Na página do produto, ligue “Quer pagar mais barato?”.'
+      : 'Escolha o produto e ligue “Quer pagar mais barato?” (precisa de conta no Zoom).',
+    recomendado: (item) => !!linkDoItem(item, /zoom\.com\.br/) || !!(estado.precos.itens?.[item.id]?.opcoes || []).length,
+    links: (item, t) => [['Abrir Zoom', linkDoItem(item, /zoom\.com\.br/) || urlBuscaZoom(t)]],
+  },
+  {
+    id: 'mercadolivre', nome: 'Mercado Livre', acao: 'Favoritar ♡',
+    dica: () => 'Favorite o produto: o app avisa quando um favorito baixa de preço.',
+    recomendado: (item) => !!linkDoItem(item, /mercadoli(vre|bre)\./),
+    links: (item, t) => [['Abrir Mercado Livre', linkDoItem(item, /mercadoli(vre|bre)\./) || `https://lista.mercadolivre.com.br/${hifens(t)}`]],
+  },
+  {
+    id: 'amazon', nome: 'Amazon + Keepa', acao: 'Alerta de preço no Keepa',
+    dica: () => 'Escolha o produto na Amazon e cadastre no Keepa o preço que quer pagar (aviso por e-mail ou Telegram).',
+    recomendado: (item) => !!asinDoItem(item),
+    links: (item, t) => {
+      const asin = asinDoItem(item);
+      return [
+        ['Amazon', asin ? `https://www.amazon.com.br/dp/${asin}` : `https://www.amazon.com.br/s?k=${encodeURIComponent(t)}`],
+        ['Keepa', asin ? `https://keepa.com/#!product/12-${asin}` : 'https://keepa.com/'],
+      ];
+    },
+  },
+  {
+    id: 'shopee', nome: 'Shopee', acao: 'Curtir ♡',
+    dica: () => 'Curta o produto: o app avisa quando um item curtido entra em promoção.',
+    recomendado: (item) => !!linkDoItem(item, /shopee\./),
+    links: (item, t) => [['Abrir Shopee', linkDoItem(item, /shopee\./) || `https://shopee.com.br/search?keyword=${encodeURIComponent(t)}`]],
+  },
+];
+
+const alertasDo = (id) => estado.alertas?.[id] || {};
+const qtdAlertas = (id) => SERVICOS.filter((s) => alertasDo(id)[s.id]).length;
+
+function renderAlertas() {
+  const itens = [...estado.itens].sort((a, b) => qtdAlertas(a.id) - qtdAlertas(b.id) || (PRIO[a.prioridade] ?? 1) - (PRIO[b.prioridade] ?? 1));
+  const comAlgum = estado.itens.filter((i) => qtdAlertas(i.id) > 0).length;
+  const total = estado.itens.length;
+  $('#progresso-alertas').innerHTML = total ? `<div class="progresso"><span style="width:${Math.round((comAlgum / total) * 100)}%"></span></div>
+    <div class="desc">${comAlgum} de ${total} itens com pelo menos um alerta ligado</div>` : '';
+  $('#lista-alertas').innerHTML = itens.length ? itens.map((item) => {
+    const t = item.termoBusca || item.nome;
+    const a = analisar(item);
+    const feitos = qtdAlertas(item.id);
+    return `<article class="card alerta-item" id="alerta-${esc(item.id)}">
+      <div class="card-topo">${foto(fotoDoItem(a), 'l-foto', item.nome)}
+        <div class="alerta-titulo"><h3>${esc(item.nome)}</h3>
+          <div class="desc">busca: “${esc(t)}” · <button type="button" class="link" data-editar="${esc(item.id)}">melhorar descrição</button></div></div>
+        <span class="tag ${feitos ? 'verde' : ''}">${feitos}/${SERVICOS.length}</span></div>
+      <ul class="servicos">${SERVICOS.map((s) => {
+        const feito = alertasDo(item.id)[s.id];
+        return `<li class="servico ${feito ? 'feito' : ''}">
+          <label class="chk-servico"><input type="checkbox" data-alerta="${esc(item.id)}|${s.id}" ${feito ? 'checked' : ''}>
+            <span><b>${esc(s.nome)}</b> · ${esc(s.acao)}${!feito && s.recomendado(item) ? ' <span class="tag">recomendado</span>' : ''}
+            <small>${feito ? `ligado em ${esc(dataCurta(feito))}` : esc(s.dica(item))}</small></span></label>
+          <span class="botoes">${s.links(item, t).map(([rot, url]) => `<a class="btn pequeno" href="${esc(urlSegura(url))}" target="_blank" rel="noopener">${esc(rot)} ↗</a>`).join('')}</span>
+        </li>`;
+      }).join('')}</ul>
+    </article>`;
+  }).join('') : '<div class="vazio">Adicione itens na aba <b>Meus itens</b> para ligar os alertas.</div>';
+}
+
+// marcações: salva no GitHub (data/alertas.json, que não dispara o robô) ou só no aparelho
+let alertasPendentes = [];
+let alertasTimer = null;
+
+async function lerAlertasGithub() {
+  const c = cfg();
+  try {
+    const j = await gh(`contents/data/alertas.json?ref=${encodeURIComponent(c.branch || 'main')}`);
+    return { dados: JSON.parse(b64dec(j.content) || '{}'), sha: j.sha };
+  } catch (e) {
+    if (/\b404\b/.test(e.message)) return { dados: {}, sha: null };
+    throw e;
+  }
+}
+
+function aplicarAlerta(dados, [id, servico, ligado]) {
+  const d = { ...dados, [id]: { ...(dados[id] || {}) } };
+  if (ligado) d[id][servico] = d[id][servico] || hojeISO(); else delete d[id][servico];
+  if (!Object.keys(d[id]).length) delete d[id];
+  return d;
+}
+
+async function salvarAlertas() {
+  if (DEMO) { alertasPendentes = []; return toast('Modo demonstração: nada foi salvo'); }
+  const ops = alertasPendentes;
+  alertasPendentes = [];
+  if (!temGithub()) {
+    localStorage.setItem(ALERTAS_LOCAL_KEY, JSON.stringify(estado.alertas));
+    return toast('Marcação salva neste aparelho');
+  }
+  const c = cfg();
+  for (let tentativa = 1; tentativa <= 3; tentativa++) {
+    try {
+      const { dados, sha } = await lerAlertasGithub();
+      const novo = ops.reduce(aplicarAlerta, dados);
+      await gh('contents/data/alertas.json', {
+        method: 'PUT',
+        body: JSON.stringify({ message: 'Atualiza alertas ligados', content: b64enc(JSON.stringify(novo, null, 2) + '\n'), ...(sha ? { sha } : {}), branch: c.branch || 'main' }),
+      });
+      estado.alertas = novo;
+      return toast('Alertas salvos ✓');
+    } catch (e) {
+      if (tentativa < 3 && /(409|422)/.test(e.message)) continue;
+      alertasPendentes = [...ops, ...alertasPendentes];
+      return aviso(`Não consegui salvar as marcações de alerta: ${esc(e.message)}`);
+    }
+  }
+}
+
+function marcarAlerta(id, servico, ligado) {
+  estado.alertas = aplicarAlerta(estado.alertas || {}, [id, servico, ligado]);
+  alertasPendentes.push([id, servico, ligado]);
+  renderAlertas();
+  clearTimeout(alertasTimer);
+  alertasTimer = setTimeout(salvarAlertas, 1200); // junta vários toques numa gravação só
+}
+
+// convite para ligar os alertas logo depois de adicionar um item
+function convidarAlertas(item) {
+  const c = $('#convite');
+  c.innerHTML = `🔔 <b>${esc(item.nome)}</b> foi adicionado. Ligue os alertas para ser avisada mesmo com o PC desligado.
+    <span class="acoes"><button class="btn pequeno primario" data-ir-alertas="${esc(item.id)}">Ligar alertas agora</button>
+    <button class="btn pequeno" data-fechar-convite>Depois</button></span>`;
+  c.hidden = false;
+}
+
+function irParaAlertas(id) {
+  $('#convite').hidden = true;
+  trocarAba('alertas');
+  const el = document.getElementById(`alerta-${id}`);
+  if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.classList.add('destaque'); setTimeout(() => el.classList.remove('destaque'), 2500); }
 }
 
 // ---------- buscar ofertas agora (dispara o robô no GitHub Actions) ----------
@@ -659,6 +824,12 @@ function iniciar() {
     if (nova) { campo.value = ''; campo.focus(); }
   });
   $('#btn-recarregar').addEventListener('click', carregar);
+  document.addEventListener('change', (ev) => {
+    const chk = ev.target.closest('[data-alerta]');
+    if (!chk) return;
+    const [id, servico] = chk.dataset.alerta.split('|');
+    marcarAlerta(id, servico, chk.checked);
+  });
   $('#btn-buscar').addEventListener('click', buscarAgora);
   $$('.btn-visao').forEach((b) => b.addEventListener('click', () => { localStorage.setItem(VISAO_KEY, b.dataset.visao); marcarVisao(); render(); }));
   marcarVisao();
@@ -666,6 +837,9 @@ function iniciar() {
   document.addEventListener('click', async (ev) => {
     const ed = ev.target.closest('[data-editar]');
     if (ed) return abrirForm(ed.dataset.editar);
+    const ir = ev.target.closest('[data-ir-alertas]');
+    if (ir) return irParaAlertas(ir.dataset.irAlertas);
+    if (ev.target.closest('[data-fechar-convite]')) { $('#convite').hidden = true; return; }
     const cp = ev.target.closest('[data-copiar]');
     if (cp) {
       try { await navigator.clipboard.writeText(cp.dataset.copiar); toast(`Cupom ${cp.dataset.copiar} copiado`); }

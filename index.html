@@ -23,13 +23,15 @@
     <p id="status-atualizacao" class="sub">Carregando…</p>
     <nav class="abas" role="tablist">
       <button class="aba ativa" data-aba="itens" role="tab">Meus itens</button>
-      <button class="aba" data-aba="cupons" role="tab">Cupons do dia</button>
+      <button class="aba" data-aba="cupons" role="tab">Cupons</button>
+      <button class="aba" data-aba="alertas" role="tab">Alertas</button>
       <button class="aba" data-aba="config" role="tab">Configurar</button>
     </nav>
   </header>
 
   <main>
     <div id="aviso" class="aviso" hidden></div>
+    <div id="convite" class="aviso convite" hidden></div>
 
     <!-- ITENS -->
     <section id="painel-itens" class="painel">
@@ -56,6 +58,17 @@
     <section id="painel-cupons" class="painel" hidden>
       <p class="sub">Cupons gerais encontrados para as lojas da sua lista. Cupons de cada item aparecem no próprio card.</p>
       <div id="lista-cupons" class="lista"></div>
+    </section>
+
+    <!-- ALERTAS -->
+    <section id="painel-alertas" class="painel" hidden>
+      <div class="card intro-alertas">
+        <h2>🔔 Deixe as lojas te avisarem</h2>
+        <p class="sub">Estes alertas rodam nos servidores de cada site e chegam no seu celular, mesmo com o PC desligado.
+          Toque no botão do site, ligue o alerta lá e depois marque aqui ✓ para lembrar que já fez.</p>
+        <div id="progresso-alertas"></div>
+      </div>
+      <div id="lista-alertas" class="lista lista-alertas"></div>
     </section>
 
     <!-- CONFIG -->
