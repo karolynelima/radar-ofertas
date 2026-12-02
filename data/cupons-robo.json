@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-02T00:12:19.172Z",
+  "atualizadoEm": "2026-12-02T06:24:28.195Z",
   "lojas": {
     "Amazon": [
       {
@@ -551,9 +551,9 @@
       },
       {
         "loja": "Mercado Livre",
-        "codigo": "MAISOFERTAS25",
-        "descricao": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Selecionados",
-        "detalhe": "25% OFF · em produtos Mercado Livre",
+        "codigo": "ECONOMIZEI30",
+        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
+        "detalhe": "30% OFF · em produtos Mercado Livre",
         "validade": "2026-12-18",
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
         "origens": [
