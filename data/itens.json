@@ -23,17 +23,6 @@
       "criadoEm": "2026-11-27"
     },
     {
-      "id": "chapa-bruxismo",
-      "nome": "Chapa bruxismo",
-      "termoBusca": "placa bruxismo",
-      "categoria": "Saúde",
-      "precoAlvo": null,
-      "prioridade": "media",
-      "observacao": "",
-      "links": [],
-      "criadoEm": "2026-11-27"
-    },
-    {
       "id": "cortina",
       "nome": "Cortina",
       "termoBusca": "cortina",
