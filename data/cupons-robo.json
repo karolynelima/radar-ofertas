@@ -1,6 +1,118 @@
 {
-  "atualizadoEm": "2026-12-04T17:35:22.472Z",
+  "atualizadoEm": "2026-12-05T17:38:36.679Z",
   "lojas": {
+    "Amazon": [
+      {
+        "loja": "Amazon",
+        "codigo": "BLACK75OFF",
+        "descricao": "Garanta R$ 75 OFF em compras > R$ 499 com cupom #Amazon",
+        "detalhe": "R$ 75 OFF · em produtos Amazon",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Amazon",
+        "codigo": "BLACKNUPAY20",
+        "descricao": "Cupom NuPay: 20% OFF em todo o site acima de R$50",
+        "detalhe": "20% OFF · em produtos Amazon",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Amazon",
+        "codigo": "BLACK300",
+        "descricao": "R$300 OFF em compras > R$ 2299 com cupom Amazon",
+        "detalhe": "R$ 300 OFF · em produtos Amazon",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Amazon",
+        "codigo": "BLACK150",
+        "descricao": "R$ 150 OFF em compras acima de R$ 1499 com cupom Amazon",
+        "detalhe": "R$ 150 OFF · em produtos Amazon",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Amazon",
+        "codigo": "CASA20BLACK",
+        "descricao": "Amazon: cupom de 20% OFF em Casa",
+        "detalhe": "20% OFF · em produtos Amazon",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Amazon",
+        "codigo": "INFLUPRIME",
+        "descricao": "Garanta R$150 OFF em todo o site com cupom #Amazon",
+        "detalhe": "R$ 150 OFF · em produtos Amazon",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Amazon",
+        "codigo": "BLACK120",
+        "descricao": "Cupom de desconto Amazon: R$ 120 OFF",
+        "detalhe": "R$ 120 OFF · em produtos Amazon",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Amazon",
+        "codigo": "SONHOBLACK15",
+        "descricao": "Use o cupom Amazon e ganhe R$ 15 OFF em todo o site",
+        "detalhe": "R$ 15 OFF · em produtos Amazon",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Amazon",
+        "codigo": "BLACKSABADO",
+        "descricao": "Cupom Amazon: R$ 230 OFF em produtos acima de R$ 1499",
+        "detalhe": "R$ 230 OFF · em produtos Amazon",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "Cupom Amazon: até 30% OFF em produtos selecionados",
+        "detalhe": "30% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2026-12-30",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      }
+    ],
     "Magazine Luiza": [
       {
         "loja": "Magazine Luiza",
@@ -108,118 +220,6 @@
         "detalhe": "R$ 100 OFF · em produtos Magazine Luiza",
         "validade": null,
         "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
-        "origens": [
-          "Promobit"
-        ]
-      }
-    ],
-    "Amazon": [
-      {
-        "loja": "Amazon",
-        "codigo": "BLACK75OFF",
-        "descricao": "Garanta R$ 75 OFF em compras > R$ 499 com cupom #Amazon",
-        "detalhe": "R$ 75 OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "BLACKNUPAY20",
-        "descricao": "Cupom NuPay: 20% OFF em todo o site acima de R$50",
-        "detalhe": "20% OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "BLACK300",
-        "descricao": "R$300 OFF em compras > R$ 2299 com cupom Amazon",
-        "detalhe": "R$ 300 OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "BLACK150",
-        "descricao": "R$ 150 OFF em compras acima de R$ 1499 com cupom Amazon",
-        "detalhe": "R$ 150 OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "CASA20BLACK",
-        "descricao": "Amazon: cupom de 20% OFF em Casa",
-        "detalhe": "20% OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "INFLUPRIME",
-        "descricao": "Garanta R$150 OFF em todo o site com cupom #Amazon",
-        "detalhe": "R$ 150 OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "BLACK120",
-        "descricao": "Cupom de desconto Amazon: R$ 120 OFF",
-        "detalhe": "R$ 120 OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "SONHOBLACK15",
-        "descricao": "Use o cupom Amazon e ganhe R$ 15 OFF em todo o site",
-        "detalhe": "R$ 15 OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "BLACKSABADO",
-        "descricao": "Cupom Amazon: R$ 230 OFF em produtos acima de R$ 1499",
-        "detalhe": "R$ 230 OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "MOVEISBLACK",
-        "descricao": "Compre móveis com 20% de desconto usando o cupom Amazon",
-        "detalhe": "20% OFF · em produtos Amazon",
-        "validade": "2026-12-04",
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
         "origens": [
           "Promobit"
         ]
@@ -474,6 +474,17 @@
       },
       {
         "loja": "Mercado Livre",
+        "codigo": "TUDODEBOM30",
+        "descricao": "30% OFF em produtos selecionados com cupom Mercado Livre",
+        "detalhe": "30% OFF · em produtos Mercado Livre",
+        "validade": "2026-12-31",
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
         "codigo": "ECONOMIAML30",
         "descricao": "30% OFF em produtos selecionados com cupom Mercado Livre",
         "detalhe": "30% OFF · em produtos Mercado Livre",
@@ -518,17 +529,6 @@
       },
       {
         "loja": "Mercado Livre",
-        "codigo": "TUDODEBOM25",
-        "descricao": "Cupom Mercado Livre: 25% OFF em produtos selecionados",
-        "detalhe": "25% OFF · em produtos Mercado Livre",
-        "validade": "2026-12-31",
-        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Mercado Livre",
         "codigo": "APROVEITANOML30",
         "descricao": "30% OFF em produtos selecionados com cupom Mercado Livre",
         "detalhe": "30% OFF · em produtos Mercado Livre",
@@ -540,9 +540,9 @@
       },
       {
         "loja": "Mercado Livre",
-        "codigo": "CORREPROAPP30",
-        "descricao": "30% OFF em produtos selecionados com cupom Mercado Livre",
-        "detalhe": "30% OFF · em produtos Mercado Livre",
+        "codigo": "TUDODEBOM25",
+        "descricao": "Cupom Mercado Livre: 25% OFF em produtos selecionados",
+        "detalhe": "25% OFF · em produtos Mercado Livre",
         "validade": "2026-12-31",
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
         "origens": [

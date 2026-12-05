@@ -1,21 +1,13 @@
 {
-  "atualizadoEm": "2026-12-04T17:34:37.399Z",
+  "atualizadoEm": "2026-12-05T17:37:51.612Z",
   "itens": {
     "caixa-organizadora-grande": {
-      "imagem": "https://image.zst.com.br/176156643A8F7E788CB120949FBD41F4_375_375.jpg",
+      "imagem": "https://image.zst.com.br/576A12A258950A3DD368A1FAC047309F_235_235.jpg",
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
       "opcoes": [
-        {
-          "nome": "Caixa organizadora grande porta documentos fotos roupas organizador br",
-          "preco": 39.51,
-          "loja": "Magazine Luiza",
-          "lojas": 1,
-          "imagem": "https://image.zst.com.br/176156643A8F7E788CB120949FBD41F4_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1532525369&channel=86&index=2&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
-        },
         {
           "nome": "Caixa Organizadora Rattan Grande Com Tampa 40 Litros - Arqplast",
           "preco": 49.29,
@@ -32,13 +24,21 @@
           "lojas": 1,
           "imagem": "https://image.zst.com.br/4A4707640F9815EAFE5BC128ACB8A528_375_375.jpg",
           "url": "https://www.zoom.com.br/lead?oid=382077473&channel=86&index=2&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
+        },
+        {
+          "nome": "CAIXA ORGANIZADORA BAÚ BRINQUEDOS GRANDE ESTADOS UNIDOS",
+          "preco": 58.67,
+          "loja": "Amazon",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/4D1148D62D21F6366194737737DA4F16_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1540465439&channel=86&index=1&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/caixa+organizadora+grande",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-04T17:34:37.399Z"
+      "verificadoEm": "2026-12-05T17:37:51.612Z"
     },
     "organizador-de-tempero": {
       "imagem": "https://image.zst.com.br/7331FAD70ABA6CC4321EED3A58516EFD_375_375.jpg",
@@ -76,15 +76,23 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-04T17:34:37.399Z"
+      "verificadoEm": "2026-12-05T17:37:51.612Z"
     },
     "cortina": {
-      "imagem": "https://image.zst.com.br/E9CB1138B00F4C501FB4543EC2C0C813_235_235.jpg",
+      "imagem": "https://image.zst.com.br/D818F9B756643B0B065CA4BCB3003B6A_235_235.jpg",
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
       "opcoes": [
+        {
+          "nome": "Cortina Blackout Com Ilhós - 280X220Cm",
+          "preco": 59.98,
+          "loja": "Amazon",
+          "lojas": 3,
+          "imagem": "https://image.zst.com.br/D818F9B756643B0B065CA4BCB3003B6A_235_235.jpg",
+          "url": "https://www.zoom.com.br/cortinas/cortina-blackout-com-ilhos-280x220cm"
+        },
         {
           "nome": "Cortina Blackout - 280X180Cm - Para Trilho",
           "preco": 69.34,
@@ -100,21 +108,13 @@
           "lojas": 2,
           "imagem": "https://image.zst.com.br/950EFEA54EFE8CA2E1E283FF83A61D9E_235_235.jpg",
           "url": "https://www.zoom.com.br/cortinas/cortina-blackout-pvc-2-80x2-30-admirare"
-        },
-        {
-          "nome": "Cortina Marcelle Mellindre Médio",
-          "preco": 98.4,
-          "loja": "Amazon",
-          "lojas": 1,
-          "imagem": "https://i.zst.com.br/thumbs/45/0/16/1969963808.jpg",
-          "url": "https://www.zoom.com.br/cortinas/cortina-marcelle-mellindre-medio"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/cortina",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-04T17:34:37.399Z"
+      "verificadoEm": "2026-12-05T17:37:51.612Z"
     },
     "higienizador-de-sapatos": {
       "imagem": null,
@@ -127,7 +127,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-04T17:34:37.399Z"
+      "verificadoEm": "2026-12-05T17:37:51.612Z"
     },
     "capa-sapatos": {
       "imagem": null,
@@ -140,7 +140,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-04T17:34:37.399Z"
+      "verificadoEm": "2026-12-05T17:37:51.612Z"
     },
     "adaptador-da-cafeteira": {
       "imagem": null,
@@ -153,7 +153,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-04T17:34:37.399Z"
+      "verificadoEm": "2026-12-05T17:37:51.612Z"
     },
     "docker-de-relogio": {
       "imagem": null,
@@ -166,7 +166,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-04T17:34:37.399Z"
+      "verificadoEm": "2026-12-05T17:37:51.612Z"
     },
     "umidificador": {
       "imagem": "https://media.pelando.com.br/Rc64rGz6rLy3-8KsSotkWHEtxEY=/0x200/filters:format(webp)/d/crawler-image-36326e77-5ec3-4c8f-b60a-2c0210ddebf1-1796075562110-1796075563564.jpg",
@@ -216,7 +216,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-04T17:34:37.399Z"
+      "verificadoEm": "2026-12-05T17:37:51.612Z"
     },
     "short-muay-thai": {
       "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
@@ -234,27 +234,27 @@
           "url": "https://www.zoom.com.br/lead?oid=215701333&channel=86&index=1&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai"
         },
         {
-          "nome": "Short Muay Thai Bermuda Calção Luta Masculino Progne, Azul, M",
-          "preco": 52.92,
-          "loja": "Magazine Luiza",
-          "lojas": 1,
-          "imagem": "https://image.zst.com.br/5EEEF5D59DC84C4EDB34A601D9A56414_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1558761260&channel=86&index=2&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai"
-        },
-        {
           "nome": "Short Muay Thai Bermuda Calção Luta Masculino Progne, Azul, GG",
           "preco": 52.92,
           "loja": "Magazine Luiza",
           "lojas": 1,
           "imagem": "https://image.zst.com.br/F78E47291E7348EC6918B350ADC345B9_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1558761312&channel=86&index=4&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai"
+          "url": "https://www.zoom.com.br/lead?oid=1558761312&channel=86&index=2&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai"
+        },
+        {
+          "nome": "Short Muay Thai Bermuda Calção Luta Masculino Progne, Azul, M",
+          "preco": 52.92,
+          "loja": "Magazine Luiza",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/5EEEF5D59DC84C4EDB34A601D9A56414_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1558761260&channel=86&index=4&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/short+muay+thai",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-04T17:34:37.399Z"
+      "verificadoEm": "2026-12-05T17:37:51.612Z"
     },
     "alcool-isopropilico": {
       "imagem": "https://media.pelando.com.br/1prxfO1taoAL3qFv8dShB7QSH-w=/0x200/filters:format(webp)/d/scp-j9z2o-1795602270881.jpg",
@@ -272,17 +272,6 @@
           "freteGratis": false,
           "imagem": "https://media.pelando.com.br/1prxfO1taoAL3qFv8dShB7QSH-w=/0x200/filters:format(webp)/d/scp-j9z2o-1795602270881.jpg",
           "fonte": "Pelando"
-        },
-        {
-          "titulo": "Alcool Isopropílico 99,8% 1L Eletrônicos",
-          "preco": 35.99,
-          "loja": "Shopee",
-          "url": "https://shopee.com.br/product/374548018/48822095337/",
-          "post": "https://www.pelando.com.br/d/alcool-isopropilico-998porcento-1l-eletronicos-3f79",
-          "data": "2026-11-24",
-          "freteGratis": false,
-          "imagem": "https://media.pelando.com.br/Lr4maw791Dsi7Xq0s4DDJoeygi0=/0x200/filters:format(webp)/d/scp-8wh2e-1795548305644.jpg",
-          "fonte": "Pelando"
         }
       ],
       "opcoes": [
@@ -299,10 +288,10 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-04T17:34:37.399Z"
+      "verificadoEm": "2026-12-05T17:37:51.612Z"
     },
     "short-muay-thai-rosa": {
-      "imagem": "https://image.zst.com.br/AF47CEF5478D4E55CAE8D54C75924E38_375_375.jpg",
+      "imagem": "https://image.zst.com.br/F08D1822E5CCC11E04A1754C82EEB233_375_375.jpg",
       "precos": [
         {
           "loja": "Mercado Livre",
@@ -317,35 +306,35 @@
       "promocoes": [],
       "opcoes": [
         {
-          "nome": "Short Masculino Tactel Muay Thai Academia Treino Conforto - Ragor, P,",
-          "preco": 47.41,
-          "loja": "Magazine Luiza",
-          "lojas": 1,
-          "imagem": "https://image.zst.com.br/AF47CEF5478D4E55CAE8D54C75924E38_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1423082310&channel=86&index=1&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
-        },
-        {
-          "nome": "Short Masculino Tactel Muay Thai Conforto Academia Treino - Ragor, GG,",
-          "preco": 47.41,
-          "loja": "Magazine Luiza",
-          "lojas": 1,
-          "imagem": "https://image.zst.com.br/57C17A58169A10698DADB67FE4F3C681_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1421582916&channel=86&index=3&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
-        },
-        {
           "nome": "Short Masculino Tactel Muay Thai Treino Conforto Academia - Ragor, G,",
           "preco": 47.41,
           "loja": "Magazine Luiza",
           "lojas": 1,
           "imagem": "https://image.zst.com.br/F08D1822E5CCC11E04A1754C82EEB233_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1421017483&channel=86&index=4&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
+          "url": "https://www.zoom.com.br/lead?oid=1421017483&channel=86&index=22&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
+        },
+        {
+          "nome": "Short Masculino Tactel Muay Thai Treino Conforto Academia - Ragor, GG,",
+          "preco": 47.41,
+          "loja": "Magazine Luiza",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/80BE33329EA2558223D2CB3A3F072914_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1422696923&channel=86&index=1&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
+        },
+        {
+          "nome": "Short Masculino Tactel Muay Thai Academia Treino Conforto - Ragor, P,",
+          "preco": 47.41,
+          "loja": "Magazine Luiza",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/AF47CEF5478D4E55CAE8D54C75924E38_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1423082310&channel=86&index=3&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/short+muay+thai+rosa",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-04T17:34:37.399Z"
+      "verificadoEm": "2026-12-05T17:37:51.612Z"
     }
   }
 }
