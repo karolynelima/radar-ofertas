@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-05T17:38:36.679Z",
+  "atualizadoEm": "2026-12-06T17:36:05.458Z",
   "lojas": {
     "Amazon": [
       {
@@ -337,118 +337,6 @@
         ]
       }
     ],
-    "Shopee": [
-      {
-        "loja": "Shopee",
-        "codigo": "AG05DD",
-        "descricao": "Cupom Shopee concede desconto de R$5",
-        "detalhe": "R$ 5 OFF · em produtos Shopee",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Shopee",
-        "codigo": "SHOPEE100AF",
-        "descricao": "Cupom Shopee concede desconto de R$100",
-        "detalhe": "R$ 100 OFF · em produtos Shopee",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Shopee",
-        "codigo": "DESCONTO30AF",
-        "descricao": "Aplique cupom Shopee e ganhe R$ 30 OFF",
-        "detalhe": "R$ 30 OFF · em produtos Shopee",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Shopee",
-        "codigo": "C0M3C0U200",
-        "descricao": "O momento chegou: Aplique cupom Shopee e ganhe R$ 200 OFF",
-        "detalhe": "R$ 200 OFF · em produtos Shopee",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Shopee",
-        "codigo": "Direto no link",
-        "descricao": "Use cupom Shopee e tenha desconto de 25%",
-        "detalhe": "25% OFF · em produtos Shopee",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Shopee",
-        "codigo": "Resgate no carrinho",
-        "descricao": "Aproveite para economizar 5% com cupom Shopee",
-        "detalhe": "5% OFF · em produtos Shopee",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Shopee",
-        "codigo": "V0UCH3R002AF",
-        "descricao": "Economize R$ 40 em seus pedidos aplicando cupom Shopee",
-        "detalhe": "R$ 40 OFF · em produtos Shopee",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Shopee",
-        "codigo": "5B4CK25UP",
-        "descricao": "Cupom de desconto Shopee: R$ 5 OFF em todo o site",
-        "detalhe": "R$ 5 OFF · em produtos Shopee",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Shopee",
-        "codigo": "15B4CK75UP",
-        "descricao": "Cupom Shopee: R$ 15 OFF em todo o site acima de R$ 75",
-        "detalhe": "R$ 15 OFF · em produtos Shopee",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Shopee",
-        "codigo": "20B4CK99UP",
-        "descricao": "R$ 20 OFF em todo o site com cupom Shopee",
-        "detalhe": "R$ 20 OFF · em produtos Shopee",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/shopee/",
-        "origens": [
-          "Promobit"
-        ]
-      }
-    ],
     "Mercado Livre": [
       {
         "loja": "Mercado Livre",
@@ -475,7 +363,7 @@
       {
         "loja": "Mercado Livre",
         "codigo": "TUDODEBOM30",
-        "descricao": "30% OFF em produtos selecionados com cupom Mercado Livre",
+        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
         "detalhe": "30% OFF · em produtos Mercado Livre",
         "validade": "2026-12-31",
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
@@ -486,7 +374,7 @@
       {
         "loja": "Mercado Livre",
         "codigo": "ECONOMIAML30",
-        "descricao": "30% OFF em produtos selecionados com cupom Mercado Livre",
+        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
         "detalhe": "30% OFF · em produtos Mercado Livre",
         "validade": "2026-12-31",
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
@@ -497,7 +385,7 @@
       {
         "loja": "Mercado Livre",
         "codigo": "MELHORNOML25",
-        "descricao": "Mercado Livre: cupom de 25% OFF em produtos selecionados",
+        "descricao": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Selecionados",
         "detalhe": "25% OFF · em produtos Mercado Livre",
         "validade": "2026-12-31",
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
@@ -508,7 +396,7 @@
       {
         "loja": "Mercado Livre",
         "codigo": "QUEROJA30",
-        "descricao": "30% OFF em produtos selecionados com cupom Mercado Livre",
+        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
         "detalhe": "30% OFF · em produtos Mercado Livre",
         "validade": "2026-12-31",
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
@@ -519,7 +407,7 @@
       {
         "loja": "Mercado Livre",
         "codigo": "VALEAPENANOMELI30",
-        "descricao": "30% OFF em produtos selecionados com cupom Mercado Livre",
+        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
         "detalhe": "30% OFF · em produtos Mercado Livre",
         "validade": "2026-12-31",
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
@@ -530,7 +418,7 @@
       {
         "loja": "Mercado Livre",
         "codigo": "APROVEITANOML30",
-        "descricao": "30% OFF em produtos selecionados com cupom Mercado Livre",
+        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
         "detalhe": "30% OFF · em produtos Mercado Livre",
         "validade": "2026-12-31",
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
@@ -541,7 +429,7 @@
       {
         "loja": "Mercado Livre",
         "codigo": "TUDODEBOM25",
-        "descricao": "Cupom Mercado Livre: 25% OFF em produtos selecionados",
+        "descricao": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Selecionados",
         "detalhe": "25% OFF · em produtos Mercado Livre",
         "validade": "2026-12-31",
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
@@ -552,7 +440,7 @@
       {
         "loja": "Mercado Livre",
         "codigo": "CORREPROMELI30",
-        "descricao": "30% OFF em produtos selecionados com cupom Mercado Livre",
+        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
         "detalhe": "30% OFF · em produtos Mercado Livre",
         "validade": "2026-12-31",
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
