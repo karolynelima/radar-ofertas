@@ -1,112 +1,13 @@
 {
-  "atualizadoEm": "2026-12-06T17:36:05.458Z",
+  "atualizadoEm": "2026-12-07T22:20:48.946Z",
   "lojas": {
     "Amazon": [
       {
         "loja": "Amazon",
-        "codigo": "BLACK75OFF",
-        "descricao": "Garanta R$ 75 OFF em compras > R$ 499 com cupom #Amazon",
-        "detalhe": "R$ 75 OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "BLACKNUPAY20",
-        "descricao": "Cupom NuPay: 20% OFF em todo o site acima de R$50",
-        "detalhe": "20% OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "BLACK300",
-        "descricao": "R$300 OFF em compras > R$ 2299 com cupom Amazon",
-        "detalhe": "R$ 300 OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "BLACK150",
-        "descricao": "R$ 150 OFF em compras acima de R$ 1499 com cupom Amazon",
-        "detalhe": "R$ 150 OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "CASA20BLACK",
-        "descricao": "Amazon: cupom de 20% OFF em Casa",
-        "detalhe": "20% OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "INFLUPRIME",
-        "descricao": "Garanta R$150 OFF em todo o site com cupom #Amazon",
-        "detalhe": "R$ 150 OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "BLACK120",
-        "descricao": "Cupom de desconto Amazon: R$ 120 OFF",
-        "detalhe": "R$ 120 OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "SONHOBLACK15",
-        "descricao": "Use o cupom Amazon e ganhe R$ 15 OFF em todo o site",
-        "detalhe": "R$ 15 OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "BLACKSABADO",
-        "descricao": "Cupom Amazon: R$ 230 OFF em produtos acima de R$ 1499",
-        "detalhe": "R$ 230 OFF · em produtos Amazon",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
         "codigo": "",
-        "descricao": "Cupom Amazon: até 30% OFF em produtos selecionados",
-        "detalhe": "30% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
-        "validade": "2026-12-30",
+        "descricao": "em ofertas selecionadas na Amazon",
+        "detalhe": "Frete grátis · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-06",
         "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
         "origens": [
           "Promobit"
@@ -228,83 +129,6 @@
     "AliExpress": [
       {
         "loja": "AliExpress",
-        "codigo": "IFPKONST",
-        "descricao": "COMPRE MAIS: R$35 OFF em pedidos acima de R$350 na AliExpress com cupom",
-        "detalhe": "R$ 35 OFF · em produtos Aliexpress",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "AliExpress",
-        "codigo": "IFPEZQUK",
-        "descricao": "DESCONTO IMPERDÍVEL: R$95 OFF na AliExpress com cupom (acima de R$890)",
-        "detalhe": "R$ 95 OFF · em produtos Aliexpress",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "AliExpress",
-        "codigo": "IFPPJTYW",
-        "descricao": "DESCONTO MÁXIMO: R$140 OFF em pedidos acima de R$1.200 na AliExpress",
-        "detalhe": "R$ 140 OFF · em produtos Aliexpress",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "AliExpress",
-        "codigo": "IFPTY8FU",
-        "descricao": "APROVEITE! : R$240 OFF na AliExpress (acima de R$2.220)",
-        "detalhe": "R$ 240 OFF · em produtos Aliexpress",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "AliExpress",
-        "codigo": "IFPQIAOG",
-        "descricao": "DESCONTOS GRANDES: R$300 OFF em pedidos acima de R$2.820 na Aliexpress (com cupom)",
-        "detalhe": "R$ 300 OFF · em produtos Aliexpress",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "AliExpress",
-        "codigo": "IFPWRNJK",
-        "descricao": "GRANDE DESCONTO: R$360 OFF na AliExpress (acima de R$3.600) com cupom",
-        "detalhe": "R$ 360 OFF · em produtos Aliexpress",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "AliExpress",
-        "codigo": "IFPAP6DG",
-        "descricao": "DESCONTO IMPERDÍVEL: R$420 OFF na AliExpress (acima de R$4.200) com cupom",
-        "detalhe": "R$ 420 OFF · em produtos Aliexpress",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "AliExpress",
         "codigo": "CWBR02",
         "descricao": "DESCONTOS IMPERDÍVEIS: R$ 12 OFF na Aliexpress (a partir de R$ 105)",
         "detalhe": "R$ 12 OFF · em produtos Aliexpress",
@@ -335,6 +159,83 @@
         "origens": [
           "Promobit"
         ]
+      },
+      {
+        "loja": "AliExpress",
+        "codigo": "CWBR24",
+        "descricao": "COMPRE MAIS: R$ 130 OFF na AliExpress com cupom (acima de R$ 1.100)",
+        "detalhe": "R$ 130 OFF · em produtos Aliexpress",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "AliExpress",
+        "codigo": "CWBR38",
+        "descricao": "GRANDES ECONOMIAS: R$ 210 OFF na AliExpress (acima de R$ 1.800)",
+        "detalhe": "R$ 210 OFF · em produtos Aliexpress",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "AliExpress",
+        "codigo": "CURTA17",
+        "descricao": "APROVEITE MAIS: R$ 17 de desconto na AliExpress com cupom (a partir de R$ 110)",
+        "detalhe": "Frete grátis · em produtos Aliexpress",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "AliExpress",
+        "codigo": "CURTA250",
+        "descricao": "SUPER DESCONTO: R$ 46 OFF na Aliexpress (acima de R$ 360) com cupom",
+        "detalhe": "R$ 46 OFF · em produtos Aliexpress",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "AliExpress",
+        "codigo": "MEGABR09",
+        "descricao": "GRANDE ECONOMIA: R$495 OFF na AliExpress a partir de R$ 3.000",
+        "detalhe": "R$ 495 OFF · em produtos Aliexpress",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "AliExpress",
+        "codigo": "MEGABR01",
+        "descricao": "R$ 15 OFF na Aliexpress (a partir de R$ 90) com cupom",
+        "detalhe": "R$ 15 OFF · em produtos Aliexpress",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "AliExpress",
+        "codigo": "BRGM1",
+        "descricao": "DESCONTO IMPERDÍVEL: R$ 15 OFF na AliExpress (acima de R$ 90)",
+        "detalhe": "R$ 15 OFF · em produtos Aliexpress",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "origens": [
+          "Promobit"
+        ]
       }
     ],
     "Mercado Livre": [
@@ -352,7 +253,7 @@
       {
         "loja": "Mercado Livre",
         "codigo": "DESCONTO",
-        "descricao": "25% OFF em produtos selecionados com cupom Mercado Livre",
+        "descricao": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Selecionados",
         "detalhe": "25% OFF · em produtos Mercado Livre",
         "validade": "2027-05-31",
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
@@ -362,62 +263,7 @@
       },
       {
         "loja": "Mercado Livre",
-        "codigo": "TUDODEBOM30",
-        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
-        "detalhe": "30% OFF · em produtos Mercado Livre",
-        "validade": "2026-12-31",
-        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Mercado Livre",
-        "codigo": "ECONOMIAML30",
-        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
-        "detalhe": "30% OFF · em produtos Mercado Livre",
-        "validade": "2026-12-31",
-        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Mercado Livre",
-        "codigo": "MELHORNOML25",
-        "descricao": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Selecionados",
-        "detalhe": "25% OFF · em produtos Mercado Livre",
-        "validade": "2026-12-31",
-        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Mercado Livre",
-        "codigo": "QUEROJA30",
-        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
-        "detalhe": "30% OFF · em produtos Mercado Livre",
-        "validade": "2026-12-31",
-        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Mercado Livre",
         "codigo": "VALEAPENANOMELI30",
-        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
-        "detalhe": "30% OFF · em produtos Mercado Livre",
-        "validade": "2026-12-31",
-        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Mercado Livre",
-        "codigo": "APROVEITANOML30",
         "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
         "detalhe": "30% OFF · em produtos Mercado Livre",
         "validade": "2026-12-31",
@@ -439,9 +285,64 @@
       },
       {
         "loja": "Mercado Livre",
+        "codigo": "APROVEITANOML30",
+        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
+        "detalhe": "30% OFF · em produtos Mercado Livre",
+        "validade": "2026-12-31",
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "CORREPROAPP30",
+        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
+        "detalhe": "30% OFF · em produtos Mercado Livre",
+        "validade": "2026-12-31",
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
         "codigo": "CORREPROMELI30",
         "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
         "detalhe": "30% OFF · em produtos Mercado Livre",
+        "validade": "2026-12-31",
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "CORREAQUIML30",
+        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
+        "detalhe": "30% OFF · em produtos Mercado Livre",
+        "validade": "2026-12-31",
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "CHEGUEIML30",
+        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
+        "detalhe": "30% OFF · em produtos Mercado Livre",
+        "validade": "2026-12-31",
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "VEMPROMELI25",
+        "descricao": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Selecionados",
+        "detalhe": "25% OFF · em produtos Mercado Livre",
         "validade": "2026-12-31",
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
         "origens": [
