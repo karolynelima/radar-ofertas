@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-07T22:20:48.946Z",
+  "atualizadoEm": "2026-12-08T21:02:44.162Z",
   "lojas": {
     "Amazon": [
       {
@@ -7,7 +7,40 @@
         "codigo": "",
         "descricao": "em ofertas selecionadas na Amazon",
         "detalhe": "Frete grátis · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
-        "validade": "2027-01-06",
+        "validade": "2027-01-07",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "40% OFF em Brinquedos com cupom Amazon",
+        "detalhe": "40% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-07",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "Use o cupom Amazon e ganhe 40% OFF em Itens Selecionados",
+        "detalhe": "40% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-07",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "Amazon: cupom de 40% OFF em Casa e Entretenimento",
+        "detalhe": "40% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-07",
         "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
         "origens": [
           "Promobit"
@@ -252,72 +285,6 @@
       },
       {
         "loja": "Mercado Livre",
-        "codigo": "DESCONTO",
-        "descricao": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Selecionados",
-        "detalhe": "25% OFF · em produtos Mercado Livre",
-        "validade": "2027-05-31",
-        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Mercado Livre",
-        "codigo": "VALEAPENANOMELI30",
-        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
-        "detalhe": "30% OFF · em produtos Mercado Livre",
-        "validade": "2026-12-31",
-        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Mercado Livre",
-        "codigo": "TUDODEBOM25",
-        "descricao": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Selecionados",
-        "detalhe": "25% OFF · em produtos Mercado Livre",
-        "validade": "2026-12-31",
-        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Mercado Livre",
-        "codigo": "APROVEITANOML30",
-        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
-        "detalhe": "30% OFF · em produtos Mercado Livre",
-        "validade": "2026-12-31",
-        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Mercado Livre",
-        "codigo": "CORREPROAPP30",
-        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
-        "detalhe": "30% OFF · em produtos Mercado Livre",
-        "validade": "2026-12-31",
-        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Mercado Livre",
-        "codigo": "CORREPROMELI30",
-        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
-        "detalhe": "30% OFF · em produtos Mercado Livre",
-        "validade": "2026-12-31",
-        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Mercado Livre",
         "codigo": "CORREAQUIML30",
         "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
         "detalhe": "30% OFF · em produtos Mercado Livre",
@@ -344,6 +311,72 @@
         "descricao": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Selecionados",
         "detalhe": "25% OFF · em produtos Mercado Livre",
         "validade": "2026-12-31",
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "QUEROJA25",
+        "descricao": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Selecionados",
+        "detalhe": "25% OFF · em produtos Mercado Livre",
+        "validade": "2026-12-31",
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "SOECONOMIA",
+        "descricao": "Use o cupom Mercado Livre e ganhe 25% OFF em selecionados",
+        "detalhe": "25% OFF · em produtos Mercado Livre",
+        "validade": "2026-12-31",
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "MAISPORMENOS25",
+        "descricao": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Selecionados",
+        "detalhe": "25% OFF · em produtos Mercado Livre",
+        "validade": "2026-12-26",
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "COMMELI25",
+        "descricao": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Selecionados",
+        "detalhe": "25% OFF · em produtos Mercado Livre",
+        "validade": "2026-12-25",
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "BOMDEMAIS25",
+        "descricao": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Selecionados",
+        "detalhe": "25% OFF · em produtos Mercado Livre",
+        "validade": "2026-12-24",
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "AMOMELI30",
+        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
+        "detalhe": "30% OFF · em produtos Mercado Livre",
+        "validade": "2026-12-24",
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
         "origens": [
           "Promobit"
