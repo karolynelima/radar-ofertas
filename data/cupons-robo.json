@@ -1,7 +1,62 @@
 {
-  "atualizadoEm": "2026-12-08T21:02:44.162Z",
+  "atualizadoEm": "2026-12-09T23:48:25.294Z",
   "lojas": {
     "Amazon": [
+      {
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "Garanta 15% OFF em produtos Marvel com cupom Amazon",
+        "detalhe": "15% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-08",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "Cupom de desconto Amazon: 10% OFF em Bebidas Alcoólicas",
+        "detalhe": "10% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-08",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "Cupom Amazon: 15% OFF em Frutas e Verduras",
+        "detalhe": "15% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-08",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "20% OFF em Produtos Selecionados com cupom Amazon",
+        "detalhe": "20% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-08",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "Use o cupom Amazon e ganhe 15% OFF em Ofertas Especiais",
+        "detalhe": "15% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-08",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
       {
         "loja": "Amazon",
         "codigo": "",
@@ -285,6 +340,17 @@
       },
       {
         "loja": "Mercado Livre",
+        "codigo": "DESCONTO",
+        "descricao": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Selecionados",
+        "detalhe": "25% OFF · em produtos Mercado Livre",
+        "validade": "2027-05-31",
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
         "codigo": "CORREAQUIML30",
         "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
         "detalhe": "30% OFF · em produtos Mercado Livre",
@@ -365,17 +431,6 @@
         "codigo": "BOMDEMAIS25",
         "descricao": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Selecionados",
         "detalhe": "25% OFF · em produtos Mercado Livre",
-        "validade": "2026-12-24",
-        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Mercado Livre",
-        "codigo": "AMOMELI30",
-        "descricao": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Selecionados",
-        "detalhe": "30% OFF · em produtos Mercado Livre",
         "validade": "2026-12-24",
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
         "origens": [
