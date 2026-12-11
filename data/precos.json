@@ -1,13 +1,21 @@
 {
-  "atualizadoEm": "2026-12-09T23:47:40.100Z",
+  "atualizadoEm": "2026-12-11T02:12:16.861Z",
   "itens": {
     "caixa-organizadora-grande": {
-      "imagem": "https://image.zst.com.br/576A12A258950A3DD368A1FAC047309F_235_235.jpg",
+      "imagem": "https://image.zst.com.br/176156643A8F7E788CB120949FBD41F4_375_375.jpg",
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
       "opcoes": [
+        {
+          "nome": "Caixa organizadora grande porta documentos fotos roupas organizador br",
+          "preco": 43.9,
+          "loja": "Magazine Luiza",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/176156643A8F7E788CB120949FBD41F4_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1532525369&channel=86&index=1&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
+        },
         {
           "nome": "Caixa Organizadora Rattan Grande Com Tampa 40 Litros - Arqplast",
           "preco": 49.29,
@@ -24,21 +32,13 @@
           "lojas": 1,
           "imagem": "https://image.zst.com.br/4A4707640F9815EAFE5BC128ACB8A528_375_375.jpg",
           "url": "https://www.zoom.com.br/lead?oid=382077473&channel=86&index=2&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
-        },
-        {
-          "nome": "CAIXA ORGANIZADORA BAÚ BRINQUEDOS GRANDE ESTADOS UNIDOS",
-          "preco": 58.67,
-          "loja": "Amazon",
-          "lojas": 1,
-          "imagem": "https://image.zst.com.br/4D1148D62D21F6366194737737DA4F16_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1540465439&channel=86&index=4&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/caixa+organizadora+grande",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-09T23:47:40.100Z"
+      "verificadoEm": "2026-12-11T02:12:16.861Z"
     },
     "organizador-de-tempero": {
       "imagem": "https://image.zst.com.br/7331FAD70ABA6CC4321EED3A58516EFD_375_375.jpg",
@@ -76,7 +76,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-09T23:47:40.100Z"
+      "verificadoEm": "2026-12-11T02:12:16.861Z"
     },
     "cortina": {
       "imagem": "https://image.zst.com.br/D818F9B756643B0B065CA4BCB3003B6A_235_235.jpg",
@@ -114,7 +114,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-09T23:47:40.100Z"
+      "verificadoEm": "2026-12-11T02:12:16.861Z"
     },
     "higienizador-de-sapatos": {
       "imagem": null,
@@ -127,7 +127,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-09T23:47:40.100Z"
+      "verificadoEm": "2026-12-11T02:12:16.861Z"
     },
     "capa-sapatos": {
       "imagem": null,
@@ -140,7 +140,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-09T23:47:40.100Z"
+      "verificadoEm": "2026-12-11T02:12:16.861Z"
     },
     "adaptador-da-cafeteira": {
       "imagem": null,
@@ -153,7 +153,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-09T23:47:40.100Z"
+      "verificadoEm": "2026-12-11T02:12:16.861Z"
     },
     "docker-de-relogio": {
       "imagem": null,
@@ -166,26 +166,14 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-09T23:47:40.100Z"
+      "verificadoEm": "2026-12-11T02:12:16.861Z"
     },
     "umidificador": {
-      "imagem": "https://media.pelando.com.br/Rc64rGz6rLy3-8KsSotkWHEtxEY=/0x200/filters:format(webp)/d/crawler-image-36326e77-5ec3-4c8f-b60a-2c0210ddebf1-1796075562110-1796075563564.jpg",
+      "imagem": "https://image.zst.com.br/1AF9D7C81ACCC6F1F79BB4E766371432_235_235.jpg",
       "precos": [],
       "historico": [],
       "referencia": null,
-      "promocoes": [
-        {
-          "titulo": "[Grupo de 3] Umidificador Aromatizador Madeira Bola",
-          "preco": 8.44,
-          "loja": "AliExpress",
-          "url": "https://www.aliexpress.com/item/1005005119866660.html?invitationCode=dU5peG53YWJIM2t5Tzhvem0yR3IvTHpicUJVaE1kTUxwMmp6RnFVOXR5aWVQemFTZUJrNWVWT0s1MU1hdTAyWg&channel=groupDeal&srcSns=sns_Copy&pdp_ext_f=%7B%22ship_from%22%3A%22BR%22%2C%22sku_id%22%3A%2212000031736854589%22%2C%22shareGroup%22%3A%227%22%7D&sourceType=685&spreadType=socialShare&social_params=22252190150&bizType=ProductDetail&spreadCode=dU5peG53YWJIM2t5Tzhvem0yR3IvTHpicUJVaE1kTUxwMmp6RnFVOXR5aWVQemFTZUJrNWVWT0s1MU1hdTAyWg&aff_fcid=dcc0d00a15034119a6f45ee17c48e237-1796075597827-05212-_mMcfCC3&tt=MG&aff_fsk=_mMcfCC3&aff_platform=default&sk=_mMcfCC3&aff_trace_key=dcc0d00a15034119a6f45ee17c48e237-1796075597827-05212-_mMcfCC3&shareId=22252190150&businessType=ProductDetail&platform=AE&terminal_id=7f096add9f8b479e8772b76dc82e277b&afSmartRedirect=y",
-          "post": "https://www.pelando.com.br/d/grupo-de-3-umidificador-aromatizador-madeira-bola-8649",
-          "data": "2026-11-30",
-          "freteGratis": false,
-          "imagem": "https://media.pelando.com.br/Rc64rGz6rLy3-8KsSotkWHEtxEY=/0x200/filters:format(webp)/d/crawler-image-36326e77-5ec3-4c8f-b60a-2c0210ddebf1-1796075562110-1796075563564.jpg",
-          "fonte": "Pelando"
-        }
-      ],
+      "promocoes": [],
       "opcoes": [
         {
           "nome": "Umidificador Fresh , ON Eletrônicos,",
@@ -217,7 +205,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-09T23:47:40.100Z"
+      "verificadoEm": "2026-12-11T02:12:16.861Z"
     },
     "short-muay-thai": {
       "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
@@ -235,27 +223,27 @@
           "url": "https://www.zoom.com.br/lead?oid=215701333&channel=86&index=1&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai"
         },
         {
-          "nome": "Short Muay Thai Bermuda Calção Luta Masculino Progne, Azul, M",
-          "preco": 52.92,
-          "loja": "Magazine Luiza",
-          "lojas": 1,
-          "imagem": "https://image.zst.com.br/5EEEF5D59DC84C4EDB34A601D9A56414_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1558761260&channel=86&index=2&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai"
-        },
-        {
           "nome": "Short Muay Thai Bermuda Calção Luta Masculino Progne, Azul, GG",
           "preco": 52.92,
           "loja": "Magazine Luiza",
           "lojas": 1,
           "imagem": "https://image.zst.com.br/F78E47291E7348EC6918B350ADC345B9_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1558761312&channel=86&index=3&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai"
+          "url": "https://www.zoom.com.br/lead?oid=1558761312&channel=86&index=2&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai"
+        },
+        {
+          "nome": "Short Muay Thai Bermuda Calção Luta Masculino Progne, Azul, M",
+          "preco": 52.92,
+          "loja": "Magazine Luiza",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/5EEEF5D59DC84C4EDB34A601D9A56414_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1558761260&channel=86&index=3&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/short+muay+thai",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-09T23:47:40.100Z"
+      "verificadoEm": "2026-12-11T02:12:16.861Z"
     },
     "alcool-isopropilico": {
       "imagem": "https://image.zst.com.br/205451CD6DECBDB2D360539DE0280F47_235_235.jpg",
@@ -277,7 +265,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-09T23:47:40.100Z"
+      "verificadoEm": "2026-12-11T02:12:16.861Z"
     },
     "short-muay-thai-rosa": {
       "imagem": "https://image.zst.com.br/AF47CEF5478D4E55CAE8D54C75924E38_375_375.jpg",
@@ -303,27 +291,27 @@
           "url": "https://www.zoom.com.br/lead?oid=1423082310&channel=86&index=1&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
         },
         {
+          "nome": "Short Masculino Tactel Muay Thai Conforto Academia Treino - Ragor, GG,",
+          "preco": 49.9,
+          "loja": "Magazine Luiza",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/57C17A58169A10698DADB67FE4F3C681_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1421582916&channel=86&index=3&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
+        },
+        {
           "nome": "Short Masculino Tactel Muay Thai Treino Conforto Academia - Ragor, G,",
           "preco": 49.9,
           "loja": "Magazine Luiza",
           "lojas": 1,
           "imagem": "https://image.zst.com.br/F08D1822E5CCC11E04A1754C82EEB233_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1421017483&channel=86&index=3&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
-        },
-        {
-          "nome": "Short Masculino Tactel Muay Thai Treino Conforto Academia - Ragor, GG,",
-          "preco": 49.9,
-          "loja": "Magazine Luiza",
-          "lojas": 1,
-          "imagem": "https://image.zst.com.br/80BE33329EA2558223D2CB3A3F072914_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1422696923&channel=86&index=4&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
+          "url": "https://www.zoom.com.br/lead?oid=1421017483&channel=86&index=4&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/short+muay+thai+rosa",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-09T23:47:40.100Z"
+      "verificadoEm": "2026-12-11T02:12:16.861Z"
     }
   }
 }

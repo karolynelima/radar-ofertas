@@ -1,107 +1,6 @@
 {
-  "atualizadoEm": "2026-12-09T23:48:25.294Z",
+  "atualizadoEm": "2026-12-11T02:13:02.136Z",
   "lojas": {
-    "Amazon": [
-      {
-        "loja": "Amazon",
-        "codigo": "",
-        "descricao": "Garanta 15% OFF em produtos Marvel com cupom Amazon",
-        "detalhe": "15% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
-        "validade": "2027-01-08",
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "",
-        "descricao": "Cupom de desconto Amazon: 10% OFF em Bebidas Alcoólicas",
-        "detalhe": "10% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
-        "validade": "2027-01-08",
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "",
-        "descricao": "Cupom Amazon: 15% OFF em Frutas e Verduras",
-        "detalhe": "15% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
-        "validade": "2027-01-08",
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "",
-        "descricao": "20% OFF em Produtos Selecionados com cupom Amazon",
-        "detalhe": "20% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
-        "validade": "2027-01-08",
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "",
-        "descricao": "Use o cupom Amazon e ganhe 15% OFF em Ofertas Especiais",
-        "detalhe": "15% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
-        "validade": "2027-01-08",
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "",
-        "descricao": "em ofertas selecionadas na Amazon",
-        "detalhe": "Frete grátis · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
-        "validade": "2027-01-07",
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "",
-        "descricao": "40% OFF em Brinquedos com cupom Amazon",
-        "detalhe": "40% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
-        "validade": "2027-01-07",
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "",
-        "descricao": "Use o cupom Amazon e ganhe 40% OFF em Itens Selecionados",
-        "detalhe": "40% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
-        "validade": "2027-01-07",
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "",
-        "descricao": "Amazon: cupom de 40% OFF em Casa e Entretenimento",
-        "detalhe": "40% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
-        "validade": "2027-01-07",
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      }
-    ],
     "Magazine Luiza": [
       {
         "loja": "Magazine Luiza",
@@ -214,113 +113,113 @@
         ]
       }
     ],
-    "AliExpress": [
+    "Amazon": [
       {
-        "loja": "AliExpress",
-        "codigo": "CWBR02",
-        "descricao": "DESCONTOS IMPERDÍVEIS: R$ 12 OFF na Aliexpress (a partir de R$ 105)",
-        "detalhe": "R$ 12 OFF · em produtos Aliexpress",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "Amazon: cupom de 15% OFF em Eletrônicos",
+        "detalhe": "15% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-09",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
         "origens": [
           "Promobit"
         ]
       },
       {
-        "loja": "AliExpress",
-        "codigo": "CWBR07",
-        "descricao": "COMPRE MAIS: R$ 40 OFF na AliExpress com cupom (acima de R$ 325)",
-        "detalhe": "R$ 40 OFF · em produtos Aliexpress",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "Garanta 15% OFF em Casa e Cozinha com cupom Amazon",
+        "detalhe": "15% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-09",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
         "origens": [
           "Promobit"
         ]
       },
       {
-        "loja": "AliExpress",
-        "codigo": "CWBR13",
-        "descricao": "DESCONTO IMPERDÍVEL: R$ 70 OFF na AliExpress (a partir de R$ 600)",
-        "detalhe": "R$ 70 OFF · em produtos Aliexpress",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "Cupom de desconto Amazon: 20% OFF em Colecionáveis só no app",
+        "detalhe": "20% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-09",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
         "origens": [
           "Promobit"
         ]
       },
       {
-        "loja": "AliExpress",
-        "codigo": "CWBR24",
-        "descricao": "COMPRE MAIS: R$ 130 OFF na AliExpress com cupom (acima de R$ 1.100)",
-        "detalhe": "R$ 130 OFF · em produtos Aliexpress",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "Garanta 15% OFF em produtos Marvel com cupom Amazon",
+        "detalhe": "15% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-08",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
         "origens": [
           "Promobit"
         ]
       },
       {
-        "loja": "AliExpress",
-        "codigo": "CWBR38",
-        "descricao": "GRANDES ECONOMIAS: R$ 210 OFF na AliExpress (acima de R$ 1.800)",
-        "detalhe": "R$ 210 OFF · em produtos Aliexpress",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "Cupom de desconto Amazon: 10% OFF em Bebidas Alcoólicas",
+        "detalhe": "10% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-08",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
         "origens": [
           "Promobit"
         ]
       },
       {
-        "loja": "AliExpress",
-        "codigo": "CURTA17",
-        "descricao": "APROVEITE MAIS: R$ 17 de desconto na AliExpress com cupom (a partir de R$ 110)",
-        "detalhe": "Frete grátis · em produtos Aliexpress",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "Cupom Amazon: 15% OFF em Frutas e Verduras",
+        "detalhe": "15% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-08",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
         "origens": [
           "Promobit"
         ]
       },
       {
-        "loja": "AliExpress",
-        "codigo": "CURTA250",
-        "descricao": "SUPER DESCONTO: R$ 46 OFF na Aliexpress (acima de R$ 360) com cupom",
-        "detalhe": "R$ 46 OFF · em produtos Aliexpress",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "20% OFF em Produtos Selecionados com cupom Amazon",
+        "detalhe": "20% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-08",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
         "origens": [
           "Promobit"
         ]
       },
       {
-        "loja": "AliExpress",
-        "codigo": "MEGABR09",
-        "descricao": "GRANDE ECONOMIA: R$495 OFF na AliExpress a partir de R$ 3.000",
-        "detalhe": "R$ 495 OFF · em produtos Aliexpress",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "Use o cupom Amazon e ganhe 15% OFF em Ofertas Especiais",
+        "detalhe": "15% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-08",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
         "origens": [
           "Promobit"
         ]
       },
       {
-        "loja": "AliExpress",
-        "codigo": "MEGABR01",
-        "descricao": "R$ 15 OFF na Aliexpress (a partir de R$ 90) com cupom",
-        "detalhe": "R$ 15 OFF · em produtos Aliexpress",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "em ofertas selecionadas na Amazon",
+        "detalhe": "Frete grátis · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-07",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
         "origens": [
           "Promobit"
         ]
       },
       {
-        "loja": "AliExpress",
-        "codigo": "BRGM1",
-        "descricao": "DESCONTO IMPERDÍVEL: R$ 15 OFF na AliExpress (acima de R$ 90)",
-        "detalhe": "R$ 15 OFF · em produtos Aliexpress",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/aliexpress/",
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "40% OFF em Brinquedos com cupom Amazon",
+        "detalhe": "40% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-07",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
         "origens": [
           "Promobit"
         ]
