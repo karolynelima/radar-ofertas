@@ -1,7 +1,18 @@
 {
-  "atualizadoEm": "2026-12-12T02:01:19.163Z",
+  "atualizadoEm": "2026-12-13T00:47:11.830Z",
   "lojas": {
     "Amazon": [
+      {
+        "loja": "Amazon",
+        "codigo": "",
+        "descricao": "Amazon: cupom de 15% OFF em produtos automotivos",
+        "detalhe": "15% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
+        "validade": "2027-01-11",
+        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      },
       {
         "loja": "Amazon",
         "codigo": "",
@@ -95,17 +106,6 @@
         "codigo": "",
         "descricao": "Cupom Amazon: 15% OFF em Frutas e Verduras",
         "detalhe": "15% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
-        "validade": "2027-01-08",
-        "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Amazon",
-        "codigo": "",
-        "descricao": "20% OFF em Produtos Selecionados com cupom Amazon",
-        "detalhe": "20% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
         "validade": "2027-01-08",
         "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
         "origens": [
@@ -228,6 +228,28 @@
     "Mercado Livre": [
       {
         "loja": "Mercado Livre",
+        "codigo": "MODA1212",
+        "descricao": "Mercado Livre: cupom de 15% OFF em compras acima de R$ 59",
+        "detalhe": "15% OFF · em produtos Mercado Livre",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
+        "codigo": "TQMELI1",
+        "descricao": "Cupom de desconto Mercado Livre: 20% OFF em Moda e Beleza",
+        "detalhe": "20% OFF · em produtos Mercado Livre",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
         "codigo": "MELIPROMOBIT",
         "descricao": "Use cupom Mercado Livre e tenha desconto de 12% OFF",
         "detalhe": "12% OFF · em produtos Mercado Livre",
@@ -261,6 +283,17 @@
       },
       {
         "loja": "Mercado Livre",
+        "codigo": "10OFFPERFUMES",
+        "descricao": "Garanta 10% OFF em Beleza com cupom Mercado Livre",
+        "detalhe": "10% OFF · em produtos Mercado Livre",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Mercado Livre",
         "codigo": "SELECAODEOFERTAS",
         "descricao": "Mercado Livre: cupom de 30% OFF em produtos selecionados",
         "detalhe": "30% OFF · em produtos Mercado Livre",
@@ -272,8 +305,8 @@
       },
       {
         "loja": "Mercado Livre",
-        "codigo": "10OFFPERFUMES",
-        "descricao": "Garanta 10% OFF em Beleza com cupom Mercado Livre",
+        "codigo": "PERFUMES10OFF",
+        "descricao": "Cupom Mercado Livre: 10% OFF em Beleza acima de R$ 120",
         "detalhe": "10% OFF · em produtos Mercado Livre",
         "validade": null,
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
@@ -294,43 +327,10 @@
       },
       {
         "loja": "Mercado Livre",
-        "codigo": "PERFUMES10OFF",
-        "descricao": "Cupom Mercado Livre: 10% OFF em Beleza acima de R$ 120",
-        "detalhe": "10% OFF · em produtos Mercado Livre",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Mercado Livre",
         "codigo": "MELIMAIS",
         "descricao": "Mercado Livre: cupom de R$ 100 OFF no site todo acima de R$ 799",
         "detalhe": "R$ 100 OFF · em produtos Mercado Livre",
         "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Mercado Livre",
-        "codigo": "MELHORESPRECOS",
-        "descricao": "Garanta R$ 300 OFF em Tech e Eletrônicos com cupom Mercado Livre",
-        "detalhe": "R$ 300 OFF · em produtos Mercado Livre",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Mercado Livre",
-        "codigo": "VEMPROMELI25",
-        "descricao": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Selecionados",
-        "detalhe": "25% OFF · em produtos Mercado Livre",
-        "validade": "2026-12-31",
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
         "origens": [
           "Promobit"
