@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-13T00:47:11.830Z",
+  "atualizadoEm": "2026-12-14T00:21:56.009Z",
   "lojas": {
     "Amazon": [
       {
@@ -261,8 +261,8 @@
       },
       {
         "loja": "Mercado Livre",
-        "codigo": "MAISOFERTAS35",
-        "descricao": "35% OFF em produtos selecionados com cupom Mercado Livre",
+        "codigo": "MELIGARANTE35",
+        "descricao": "Use o cupom Mercado Livre e ganhe 35% OFF em produtos selecionados",
         "detalhe": "35% OFF · em produtos Mercado Livre",
         "validade": null,
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
@@ -272,8 +272,8 @@
       },
       {
         "loja": "Mercado Livre",
-        "codigo": "MELIGARANTE35",
-        "descricao": "Use o cupom Mercado Livre e ganhe 35% OFF em produtos selecionados",
+        "codigo": "MAISOFERTAS35",
+        "descricao": "35% OFF em produtos selecionados com cupom Mercado Livre",
         "detalhe": "35% OFF · em produtos Mercado Livre",
         "validade": null,
         "fonte": "https://www.promobit.com.br/cupons/loja/mercado-livre/",
