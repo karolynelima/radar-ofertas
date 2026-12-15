@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-14T00:20:52.330Z",
+  "atualizadoEm": "2026-12-15T05:56:32.761Z",
   "itens": {
     "caixa-organizadora-grande": {
       "imagem": "https://image.zst.com.br/576A12A258950A3DD368A1FAC047309F_235_235.jpg",
@@ -10,7 +10,7 @@
       "opcoes": [
         {
           "nome": "Caixa Organizadora Rattan Grande Com Tampa 40 Litros - Arqplast",
-          "preco": 49.29,
+          "preco": 49,
           "loja": "Amazon",
           "lojas": 2,
           "imagem": "https://image.zst.com.br/576A12A258950A3DD368A1FAC047309F_235_235.jpg",
@@ -23,7 +23,7 @@
           "loja": "Amazon",
           "lojas": 1,
           "imagem": "https://image.zst.com.br/4A4707640F9815EAFE5BC128ACB8A528_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=382077473&channel=86&index=2&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
+          "url": "https://www.zoom.com.br/lead?oid=382077473&channel=86&index=3&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
         },
         {
           "nome": "CAIXA ORGANIZADORA BAÚ BRINQUEDOS GRANDE ESTADOS UNIDOS",
@@ -31,14 +31,14 @@
           "loja": "Amazon",
           "lojas": 1,
           "imagem": "https://image.zst.com.br/4D1148D62D21F6366194737737DA4F16_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1540465439&channel=86&index=4&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
+          "url": "https://www.zoom.com.br/lead?oid=1540465439&channel=86&index=1&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/caixa+organizadora+grande",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-14T00:20:52.330Z"
+      "verificadoEm": "2026-12-15T05:56:32.761Z"
     },
     "organizador-de-tempero": {
       "imagem": "https://image.zst.com.br/7331FAD70ABA6CC4321EED3A58516EFD_375_375.jpg",
@@ -76,7 +76,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-14T00:20:52.330Z"
+      "verificadoEm": "2026-12-15T05:56:32.761Z"
     },
     "cortina": {
       "imagem": "https://image.zst.com.br/D818F9B756643B0B065CA4BCB3003B6A_235_235.jpg",
@@ -103,19 +103,19 @@
           "urlLoja": "https://www.amazon.com.br/dp/B07CW2DHBG"
         },
         {
-          "nome": "Cortina Marcelle Mellindre Médio",
-          "preco": 98.4,
-          "loja": "Amazon",
-          "lojas": 1,
-          "imagem": "https://i.zst.com.br/thumbs/45/0/16/1969963808.jpg",
-          "url": "https://www.zoom.com.br/cortinas/cortina-marcelle-mellindre-medio"
+          "nome": "Cortina Blackout PVC 2,80x2,30 Admirare",
+          "preco": 71.72,
+          "loja": "Magazine Luiza",
+          "lojas": 2,
+          "imagem": "https://image.zst.com.br/950EFEA54EFE8CA2E1E283FF83A61D9E_235_235.jpg",
+          "url": "https://www.zoom.com.br/cortinas/cortina-blackout-pvc-2-80x2-30-admirare"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/cortina",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-14T00:20:52.330Z"
+      "verificadoEm": "2026-12-15T05:56:32.761Z"
     },
     "higienizador-de-sapatos": {
       "imagem": null,
@@ -128,7 +128,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-14T00:20:52.330Z"
+      "verificadoEm": "2026-12-15T05:56:32.761Z"
     },
     "capa-sapatos": {
       "imagem": null,
@@ -141,7 +141,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-14T00:20:52.330Z"
+      "verificadoEm": "2026-12-15T05:56:32.761Z"
     },
     "adaptador-da-cafeteira": {
       "imagem": null,
@@ -154,7 +154,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-14T00:20:52.330Z"
+      "verificadoEm": "2026-12-15T05:56:32.761Z"
     },
     "docker-de-relogio": {
       "imagem": null,
@@ -167,7 +167,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-14T00:20:52.330Z"
+      "verificadoEm": "2026-12-15T05:56:32.761Z"
     },
     "umidificador": {
       "imagem": "https://image.zst.com.br/1AF9D7C81ACCC6F1F79BB4E766371432_235_235.jpg",
@@ -206,7 +206,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-14T00:20:52.330Z"
+      "verificadoEm": "2026-12-15T05:56:32.761Z"
     },
     "short-muay-thai": {
       "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
@@ -244,7 +244,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-14T00:20:52.330Z"
+      "verificadoEm": "2026-12-15T05:56:32.761Z"
     },
     "alcool-isopropilico": {
       "imagem": "https://image.zst.com.br/205451CD6DECBDB2D360539DE0280F47_235_235.jpg",
@@ -266,10 +266,10 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-14T00:20:52.330Z"
+      "verificadoEm": "2026-12-15T05:56:32.761Z"
     },
     "short-muay-thai-rosa": {
-      "imagem": "https://image.zst.com.br/F08D1822E5CCC11E04A1754C82EEB233_375_375.jpg",
+      "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
       "precos": [
         {
           "loja": "Mercado Livre",
@@ -284,35 +284,35 @@
       "promocoes": [],
       "opcoes": [
         {
-          "nome": "Short Masculino Tactel Muay Thai Treino Conforto Academia - Ragor, G,",
-          "preco": 49.9,
-          "loja": "Magazine Luiza",
+          "nome": "Bermuda Short de Compressão - Feminino - 1802 - Muay Thai - PP",
+          "preco": 50.87,
+          "loja": "Amazon",
           "lojas": 1,
-          "imagem": "https://image.zst.com.br/F08D1822E5CCC11E04A1754C82EEB233_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1421017483&channel=86&index=1&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
+          "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=215701333&channel=86&index=1&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
         },
         {
-          "nome": "Short Masculino Tactel Muay Thai Treino Conforto Academia - Ragor, GG,",
-          "preco": 49.9,
+          "nome": "Short Muay Thai Bermuda Calção Luta Masculino Progne, Azul, GG",
+          "preco": 52.92,
           "loja": "Magazine Luiza",
           "lojas": 1,
-          "imagem": "https://image.zst.com.br/80BE33329EA2558223D2CB3A3F072914_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1422696923&channel=86&index=2&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
+          "imagem": "https://image.zst.com.br/F78E47291E7348EC6918B350ADC345B9_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1558761312&channel=86&index=1&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
         },
         {
-          "nome": "Short Masculino Tactel Muay Thai Academia Treino Conforto - Ragor, P,",
-          "preco": 49.9,
+          "nome": "Short Muay Thai Bermuda Calção Luta Masculino Progne, Azul, M",
+          "preco": 52.92,
           "loja": "Magazine Luiza",
           "lojas": 1,
-          "imagem": "https://image.zst.com.br/AF47CEF5478D4E55CAE8D54C75924E38_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1423082310&channel=86&index=3&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
+          "imagem": "https://image.zst.com.br/5EEEF5D59DC84C4EDB34A601D9A56414_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1558761260&channel=86&index=2&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/short+muay+thai+rosa",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-14T00:20:52.330Z"
+      "verificadoEm": "2026-12-15T05:56:32.761Z"
     }
   }
 }
