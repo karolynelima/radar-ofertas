@@ -1,118 +1,6 @@
 {
-  "atualizadoEm": "2026-12-16T19:14:34.106Z",
+  "atualizadoEm": "2026-12-17T15:31:10.777Z",
   "lojas": {
-    "Magazine Luiza": [
-      {
-        "loja": "Magazine Luiza",
-        "codigo": "300BFELETRO",
-        "descricao": "Garanta R$300 OFF em Eletro com cupom Magazineluiza",
-        "detalhe": "R$ 300 OFF · em produtos Magazine Luiza",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Magazine Luiza",
-        "codigo": "150BFELETRO",
-        "descricao": "Cupom de desconto Magazine Luiza: R$150 OFF em eletro",
-        "detalhe": "R$ 150 OFF · em produtos Magazine Luiza",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Magazine Luiza",
-        "codigo": "EP10",
-        "descricao": "Garanta R$ 10 OFF em Portáteis com cupom Magazine Luiza",
-        "detalhe": "R$ 10 OFF · em produtos Magazine Luiza",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Magazine Luiza",
-        "codigo": "EP25",
-        "descricao": "Cupom de desconto Magazine Luiza: R$ 25 OFF em Portáteis",
-        "detalhe": "R$ 25 OFF · em produtos Magazine Luiza",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Magazine Luiza",
-        "codigo": "EP100",
-        "descricao": "R$ 100 OFF em Portáteis com cupom Magazine Luiza",
-        "detalhe": "R$ 100 OFF · em produtos Magazine Luiza",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Magazine Luiza",
-        "codigo": "INFLU100BLACK",
-        "descricao": "Use o cupom Magazine Luiza e ganhe R$ 100 OFF",
-        "detalhe": "R$ 100 OFF · em produtos Magazine Luiza",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Magazine Luiza",
-        "codigo": "INFLU200BLACK",
-        "descricao": "Magazine Luiza: cupom de R$ 200 OFF acima de R$ 2200",
-        "detalhe": "R$ 200 OFF · em produtos Magazine Luiza",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Magazine Luiza",
-        "codigo": "INFLU300BLACK",
-        "descricao": "Garanta R$ 300 OFF acima de R$ 3300 com cupom Magazine Luiza",
-        "detalhe": "R$ 300 OFF · em produtos Magazine Luiza",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Magazine Luiza",
-        "codigo": "50OFFUD",
-        "descricao": "Cupom de desconto Magazine Luiza: R$ 50 OFF em utilidades",
-        "detalhe": "R$ 50 OFF · em produtos Magazine Luiza",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
-        "origens": [
-          "Promobit"
-        ]
-      },
-      {
-        "loja": "Magazine Luiza",
-        "codigo": "100OFFUD",
-        "descricao": "Cupom Magazine Luiza: R$ 100 OFF em utilidades domésticas",
-        "detalhe": "R$ 100 OFF · em produtos Magazine Luiza",
-        "validade": null,
-        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
-        "origens": [
-          "Promobit"
-        ]
-      }
-    ],
     "Amazon": [
       {
         "loja": "Amazon",
@@ -220,6 +108,118 @@
         "detalhe": "15% OFF · em produtos Amazon · Não é necessário aplicar o cupom de desconto",
         "validade": "2027-01-09",
         "fonte": "https://www.promobit.com.br/cupons/loja/amazon/",
+        "origens": [
+          "Promobit"
+        ]
+      }
+    ],
+    "Magazine Luiza": [
+      {
+        "loja": "Magazine Luiza",
+        "codigo": "300BFELETRO",
+        "descricao": "Garanta R$300 OFF em Eletro com cupom Magazineluiza",
+        "detalhe": "R$ 300 OFF · em produtos Magazine Luiza",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Magazine Luiza",
+        "codigo": "150BFELETRO",
+        "descricao": "Cupom de desconto Magazine Luiza: R$150 OFF em eletro",
+        "detalhe": "R$ 150 OFF · em produtos Magazine Luiza",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Magazine Luiza",
+        "codigo": "EP10",
+        "descricao": "Garanta R$ 10 OFF em Portáteis com cupom Magazine Luiza",
+        "detalhe": "R$ 10 OFF · em produtos Magazine Luiza",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Magazine Luiza",
+        "codigo": "EP25",
+        "descricao": "Cupom de desconto Magazine Luiza: R$ 25 OFF em Portáteis",
+        "detalhe": "R$ 25 OFF · em produtos Magazine Luiza",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Magazine Luiza",
+        "codigo": "EP100",
+        "descricao": "R$ 100 OFF em Portáteis com cupom Magazine Luiza",
+        "detalhe": "R$ 100 OFF · em produtos Magazine Luiza",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Magazine Luiza",
+        "codigo": "INFLU100BLACK",
+        "descricao": "Use o cupom Magazine Luiza e ganhe R$ 100 OFF",
+        "detalhe": "R$ 100 OFF · em produtos Magazine Luiza",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Magazine Luiza",
+        "codigo": "INFLU200BLACK",
+        "descricao": "Magazine Luiza: cupom de R$ 200 OFF acima de R$ 2200",
+        "detalhe": "R$ 200 OFF · em produtos Magazine Luiza",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Magazine Luiza",
+        "codigo": "INFLU300BLACK",
+        "descricao": "Garanta R$ 300 OFF acima de R$ 3300 com cupom Magazine Luiza",
+        "detalhe": "R$ 300 OFF · em produtos Magazine Luiza",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Magazine Luiza",
+        "codigo": "50OFFUD",
+        "descricao": "Cupom de desconto Magazine Luiza: R$ 50 OFF em utilidades",
+        "detalhe": "R$ 50 OFF · em produtos Magazine Luiza",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
+        "origens": [
+          "Promobit"
+        ]
+      },
+      {
+        "loja": "Magazine Luiza",
+        "codigo": "100OFFUD",
+        "descricao": "Cupom Magazine Luiza: R$ 100 OFF em utilidades domésticas",
+        "detalhe": "R$ 100 OFF · em produtos Magazine Luiza",
+        "validade": null,
+        "fonte": "https://www.promobit.com.br/cupons/loja/magazine-luiza/",
         "origens": [
           "Promobit"
         ]
