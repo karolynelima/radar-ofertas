@@ -1,44 +1,43 @@
 {
-  "atualizadoEm": "2026-12-17T15:30:27.202Z",
+  "atualizadoEm": "2026-12-18T15:30:13.835Z",
   "itens": {
     "caixa-organizadora-grande": {
-      "imagem": "https://image.zst.com.br/4A4707640F9815EAFE5BC128ACB8A528_375_375.jpg",
+      "imagem": "https://image.zst.com.br/EC9D10EC0FD0A8FBC970212E3957A5FE_375_375.jpg",
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
       "opcoes": [
         {
+          "nome": "Caixa Organizadora Grande Dobrável Guarda Roupas Edredom Cobertor Clos",
+          "preco": 27.06,
+          "loja": "Magazine Luiza",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/EC9D10EC0FD0A8FBC970212E3957A5FE_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1563438733&channel=86&index=2&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
+        },
+        {
+          "nome": "Caixa organizadora grande porta documentos fotos roupas organizador br",
+          "preco": 43.9,
+          "loja": "Magazine Luiza",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/176156643A8F7E788CB120949FBD41F4_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1532525369&channel=86&index=1&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
+        },
+        {
           "nome": "Caixa Maleta Grande Organizadora de Remédios",
           "preco": 51.9,
           "loja": "Amazon",
           "lojas": 1,
           "imagem": "https://image.zst.com.br/4A4707640F9815EAFE5BC128ACB8A528_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=382077473&channel=86&index=3&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
-        },
-        {
-          "nome": "Caixa Organizadora Rattan Grande Com Tampa 40 Litros - Arqplast",
-          "preco": 52.9,
-          "loja": "Amazon",
-          "lojas": 2,
-          "imagem": "https://image.zst.com.br/576A12A258950A3DD368A1FAC047309F_235_235.jpg",
-          "url": "https://www.zoom.com.br/organizadores-cestos-multiuso/caixa-organizadora-rattan-grande-com-tampa-40-litros-arqplast",
-          "urlLoja": "https://www.amazon.com.br/dp/B0B2C3BSFL"
-        },
-        {
-          "nome": "CAIXA ORGANIZADORA BAÚ BRINQUEDOS GRANDE ESTADOS UNIDOS",
-          "preco": 58.67,
-          "loja": "Amazon",
-          "lojas": 1,
-          "imagem": "https://image.zst.com.br/4D1148D62D21F6366194737737DA4F16_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1540465439&channel=86&index=1&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
+          "url": "https://www.zoom.com.br/lead?oid=382077473&channel=86&index=9&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/caixa+organizadora+grande",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-17T15:30:27.202Z"
+      "verificadoEm": "2026-12-18T15:30:13.835Z"
     },
     "organizador-de-tempero": {
       "imagem": "https://image.zst.com.br/7331FAD70ABA6CC4321EED3A58516EFD_375_375.jpg",
@@ -76,7 +75,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-17T15:30:27.202Z"
+      "verificadoEm": "2026-12-18T15:30:13.835Z"
     },
     "cortina": {
       "imagem": "https://image.zst.com.br/D818F9B756643B0B065CA4BCB3003B6A_235_235.jpg",
@@ -115,7 +114,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-17T15:30:27.202Z"
+      "verificadoEm": "2026-12-18T15:30:13.835Z"
     },
     "higienizador-de-sapatos": {
       "imagem": null,
@@ -128,7 +127,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-17T15:30:27.202Z"
+      "verificadoEm": "2026-12-18T15:30:13.835Z"
     },
     "capa-sapatos": {
       "imagem": null,
@@ -141,7 +140,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-17T15:30:27.202Z"
+      "verificadoEm": "2026-12-18T15:30:13.835Z"
     },
     "adaptador-da-cafeteira": {
       "imagem": null,
@@ -154,7 +153,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-17T15:30:27.202Z"
+      "verificadoEm": "2026-12-18T15:30:13.835Z"
     },
     "docker-de-relogio": {
       "imagem": null,
@@ -167,7 +166,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-17T15:30:27.202Z"
+      "verificadoEm": "2026-12-18T15:30:13.835Z"
     },
     "umidificador": {
       "imagem": "https://image.zst.com.br/1AF9D7C81ACCC6F1F79BB4E766371432_235_235.jpg",
@@ -206,7 +205,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-17T15:30:27.202Z"
+      "verificadoEm": "2026-12-18T15:30:13.835Z"
     },
     "short-muay-thai": {
       "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
@@ -244,7 +243,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-17T15:30:27.202Z"
+      "verificadoEm": "2026-12-18T15:30:13.835Z"
     },
     "alcool-isopropilico": {
       "imagem": "https://image.zst.com.br/205451CD6DECBDB2D360539DE0280F47_235_235.jpg",
@@ -257,7 +256,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-17T15:30:27.202Z"
+      "verificadoEm": "2026-12-18T15:30:13.835Z"
     },
     "short-muay-thai-rosa": {
       "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
@@ -303,7 +302,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-17T15:30:27.202Z"
+      "verificadoEm": "2026-12-18T15:30:13.835Z"
     }
   }
 }
