@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-20T14:58:58.048Z",
+  "atualizadoEm": "2026-12-21T18:27:03.605Z",
   "itens": {
     "caixa-organizadora-grande": {
       "imagem": "https://image.zst.com.br/EC9D10EC0FD0A8FBC970212E3957A5FE_375_375.jpg",
@@ -38,7 +38,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-20T14:58:58.048Z"
+      "verificadoEm": "2026-12-21T18:27:03.605Z"
     },
     "organizador-de-tempero": {
       "imagem": "https://image.zst.com.br/7331FAD70ABA6CC4321EED3A58516EFD_375_375.jpg",
@@ -76,7 +76,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-20T14:58:58.048Z"
+      "verificadoEm": "2026-12-21T18:27:03.605Z"
     },
     "cortina": {
       "imagem": "https://image.zst.com.br/D818F9B756643B0B065CA4BCB3003B6A_235_235.jpg",
@@ -94,12 +94,13 @@
           "url": "https://www.zoom.com.br/cortinas/cortina-blackout-com-ilhos-280x220cm"
         },
         {
-          "nome": "Cortina Blackout Com Ilhós - 280X280Cm",
-          "preco": 92.99,
-          "loja": "Magazine Luiza",
+          "nome": "Cortina De Cozinha Coruja Palha Guga Tapetes",
+          "preco": 69.09,
+          "loja": "Amazon",
           "lojas": 1,
-          "imagem": "https://image.zst.com.br/2BD7A6425C4A657AC5953A8093CE4966_235_235.jpg",
-          "url": "https://www.zoom.com.br/cortinas/cortina-blackout-com-ilhos-280x280cm"
+          "imagem": "https://image.zst.com.br/1701DA3D9FC4B821058B39D1893437BA_235_235.jpg",
+          "url": "https://www.zoom.com.br/cortinas/cortina-de-cozinha-coruja-palha-guga-tapetes",
+          "urlLoja": "https://www.amazon.com.br/dp/B07CW2DHBG"
         },
         {
           "nome": "Cortina Marcelle Mellindre Médio",
@@ -114,7 +115,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-20T14:58:58.048Z"
+      "verificadoEm": "2026-12-21T18:27:03.605Z"
     },
     "higienizador-de-sapatos": {
       "imagem": null,
@@ -127,7 +128,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-20T14:58:58.048Z"
+      "verificadoEm": "2026-12-21T18:27:03.605Z"
     },
     "capa-sapatos": {
       "imagem": null,
@@ -140,7 +141,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-20T14:58:58.048Z"
+      "verificadoEm": "2026-12-21T18:27:03.605Z"
     },
     "adaptador-da-cafeteira": {
       "imagem": null,
@@ -153,7 +154,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-20T14:58:58.048Z"
+      "verificadoEm": "2026-12-21T18:27:03.605Z"
     },
     "docker-de-relogio": {
       "imagem": null,
@@ -166,7 +167,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-20T14:58:58.048Z"
+      "verificadoEm": "2026-12-21T18:27:03.605Z"
     },
     "umidificador": {
       "imagem": "https://image.zst.com.br/1AF9D7C81ACCC6F1F79BB4E766371432_235_235.jpg",
@@ -205,7 +206,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-20T14:58:58.048Z"
+      "verificadoEm": "2026-12-21T18:27:03.605Z"
     },
     "short-muay-thai": {
       "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
@@ -243,7 +244,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-20T14:58:58.048Z"
+      "verificadoEm": "2026-12-21T18:27:03.605Z"
     },
     "alcool-isopropilico": {
       "imagem": "https://image.zst.com.br/205451CD6DECBDB2D360539DE0280F47_235_235.jpg",
@@ -251,12 +252,21 @@
       "historico": [],
       "referencia": null,
       "promocoes": [],
-      "opcoes": [],
+      "opcoes": [
+        {
+          "nome": "Álcool Isopropílico 250Ml Com Bico Aplicador",
+          "preco": 52.19,
+          "loja": "Webcontinental",
+          "lojas": 1,
+          "imagem": "https://image.zst.com.br/205451CD6DECBDB2D360539DE0280F47_235_235.jpg",
+          "url": "https://www.zoom.com.br/alcool/alcool-isopropilico-250ml-com-bico-aplicador"
+        }
+      ],
       "buscaUrl": "https://www.zoom.com.br/busca/alcool+isopropilico",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-20T14:58:58.048Z"
+      "verificadoEm": "2026-12-21T18:27:03.605Z"
     },
     "short-muay-thai-rosa": {
       "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
@@ -282,12 +292,12 @@
           "url": "https://www.zoom.com.br/lead?oid=215701333&channel=86&index=1&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
         },
         {
-          "nome": "Short Muay Thai Bermuda Calção Luta Masculino Progne, Azul, M",
+          "nome": "Short Muay Thai Bermuda Calção Luta Masculino Progne, Azul, GG",
           "preco": 52.92,
           "loja": "Magazine Luiza",
           "lojas": 1,
-          "imagem": "https://image.zst.com.br/5EEEF5D59DC84C4EDB34A601D9A56414_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1558761260&channel=86&index=1&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
+          "imagem": "https://image.zst.com.br/F78E47291E7348EC6918B350ADC345B9_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1558761312&channel=86&index=2&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
         },
         {
           "nome": "Calção Short Muay Thai Kickboxing, Ghost Snow Stark - GG",
@@ -302,7 +312,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-20T14:58:58.048Z"
+      "verificadoEm": "2026-12-21T18:27:03.605Z"
     }
   }
 }
