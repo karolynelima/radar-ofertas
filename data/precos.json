@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-29T16:53:12.455Z",
+  "atualizadoEm": "2026-12-30T18:58:06.518Z",
   "itens": {
     "caixa-organizadora-grande": {
       "imagem": "https://image.zst.com.br/EC9D10EC0FD0A8FBC970212E3957A5FE_375_375.jpg",
@@ -22,7 +22,7 @@
           "loja": "Amazon",
           "lojas": 1,
           "imagem": "https://image.zst.com.br/4A4707640F9815EAFE5BC128ACB8A528_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=382077473&channel=86&index=3&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
+          "url": "https://www.zoom.com.br/lead?oid=382077473&channel=86&index=4&experiencevariant=cro-12-2&searchterm=caixa%2Borganizadora%2Bgrande"
         },
         {
           "nome": "Caixa Organizadora Rattan Grande Com Tampa 40 Litros - Arqplast",
@@ -38,7 +38,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-29T16:53:12.455Z"
+      "verificadoEm": "2026-12-30T18:58:06.518Z"
     },
     "organizador-de-tempero": {
       "imagem": "https://image.zst.com.br/7331FAD70ABA6CC4321EED3A58516EFD_375_375.jpg",
@@ -53,7 +53,7 @@
           "loja": "Magazine Luiza",
           "lojas": 1,
           "imagem": "https://image.zst.com.br/7331FAD70ABA6CC4321EED3A58516EFD_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1384945761&channel=86&index=2&experiencevariant=cro-12-2&searchterm=organizador%2Bde%2Btempero"
+          "url": "https://www.zoom.com.br/lead?oid=1384945761&channel=86&index=1&experiencevariant=cro-12-2&searchterm=organizador%2Bde%2Btempero"
         },
         {
           "nome": "Porta tempero duplo cozinha organizador condimentos parede prateleira",
@@ -61,7 +61,7 @@
           "loja": "Magazine Luiza",
           "lojas": 1,
           "imagem": "https://image.zst.com.br/72744F399268FB5BD3984632D3B42BDD_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1387145218&channel=86&index=3&experiencevariant=cro-12-2&searchterm=organizador%2Bde%2Btempero"
+          "url": "https://www.zoom.com.br/lead?oid=1387145218&channel=86&index=2&experiencevariant=cro-12-2&searchterm=organizador%2Bde%2Btempero"
         },
         {
           "nome": "Porta tempero cozinha organizador condimentos 3 em 1 suporte papel toalha aluminio filme madeira",
@@ -76,15 +76,23 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-29T16:53:12.455Z"
+      "verificadoEm": "2026-12-30T18:58:06.518Z"
     },
     "cortina": {
-      "imagem": "https://image.zst.com.br/1701DA3D9FC4B821058B39D1893437BA_235_235.jpg",
+      "imagem": "https://image.zst.com.br/D818F9B756643B0B065CA4BCB3003B6A_235_235.jpg",
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
       "opcoes": [
+        {
+          "nome": "Cortina Blackout Com Ilhós - 280X220Cm",
+          "preco": 47.9,
+          "loja": "Amazon",
+          "lojas": 3,
+          "imagem": "https://image.zst.com.br/D818F9B756643B0B065CA4BCB3003B6A_235_235.jpg",
+          "url": "https://www.zoom.com.br/cortinas/cortina-blackout-com-ilhos-280x220cm"
+        },
         {
           "nome": "Cortina De Cozinha Coruja Palha Guga Tapetes",
           "preco": 69.09,
@@ -101,21 +109,13 @@
           "lojas": 2,
           "imagem": "https://image.zst.com.br/950EFEA54EFE8CA2E1E283FF83A61D9E_235_235.jpg",
           "url": "https://www.zoom.com.br/cortinas/cortina-blackout-pvc-2-80x2-30-admirare"
-        },
-        {
-          "nome": "Cortina Marcelle Mellindre Médio",
-          "preco": 98.4,
-          "loja": "Amazon",
-          "lojas": 1,
-          "imagem": "https://i.zst.com.br/thumbs/45/0/16/1969963808.jpg",
-          "url": "https://www.zoom.com.br/cortinas/cortina-marcelle-mellindre-medio"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/cortina",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-29T16:53:12.455Z"
+      "verificadoEm": "2026-12-30T18:58:06.518Z"
     },
     "higienizador-de-sapatos": {
       "imagem": null,
@@ -128,7 +128,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-29T16:53:12.455Z"
+      "verificadoEm": "2026-12-30T18:58:06.518Z"
     },
     "capa-sapatos": {
       "imagem": null,
@@ -141,7 +141,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-29T16:53:12.455Z"
+      "verificadoEm": "2026-12-30T18:58:06.518Z"
     },
     "adaptador-da-cafeteira": {
       "imagem": null,
@@ -154,7 +154,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-29T16:53:12.455Z"
+      "verificadoEm": "2026-12-30T18:58:06.518Z"
     },
     "docker-de-relogio": {
       "imagem": null,
@@ -167,7 +167,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-29T16:53:12.455Z"
+      "verificadoEm": "2026-12-30T18:58:06.518Z"
     },
     "umidificador": {
       "imagem": "https://image.zst.com.br/1AF9D7C81ACCC6F1F79BB4E766371432_235_235.jpg",
@@ -206,7 +206,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-29T16:53:12.455Z"
+      "verificadoEm": "2026-12-30T18:58:06.518Z"
     },
     "short-muay-thai": {
       "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
@@ -229,7 +229,7 @@
           "loja": "Magazine Luiza",
           "lojas": 1,
           "imagem": "https://image.zst.com.br/F78E47291E7348EC6918B350ADC345B9_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1558761312&channel=86&index=3&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai"
+          "url": "https://www.zoom.com.br/lead?oid=1558761312&channel=86&index=11&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai"
         },
         {
           "nome": "Short Muay Thai Bermuda Calção Luta Masculino Progne, Azul, M",
@@ -237,14 +237,14 @@
           "loja": "Magazine Luiza",
           "lojas": 1,
           "imagem": "https://image.zst.com.br/5EEEF5D59DC84C4EDB34A601D9A56414_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1558761260&channel=86&index=4&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai"
+          "url": "https://www.zoom.com.br/lead?oid=1558761260&channel=86&index=1&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/short+muay+thai",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-29T16:53:12.455Z"
+      "verificadoEm": "2026-12-30T18:58:06.518Z"
     },
     "alcool-isopropilico": {
       "imagem": "https://image.zst.com.br/205451CD6DECBDB2D360539DE0280F47_235_235.jpg",
@@ -266,7 +266,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-29T16:53:12.455Z"
+      "verificadoEm": "2026-12-30T18:58:06.518Z"
     },
     "short-muay-thai-rosa": {
       "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
@@ -292,27 +292,27 @@
           "url": "https://www.zoom.com.br/lead?oid=215701333&channel=86&index=1&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
         },
         {
-          "nome": "Short Muay Thai Bermuda Calção Luta Masculino Progne, Azul, GG",
-          "preco": 52.92,
-          "loja": "Magazine Luiza",
+          "nome": "PROGNE SPORTS , Calção Short Para Muay Thai Masculino E Feminino, Preta/Vermelha, P",
+          "preco": 57.9,
+          "loja": "Amazon",
           "lojas": 1,
-          "imagem": "https://image.zst.com.br/F78E47291E7348EC6918B350ADC345B9_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1558761312&channel=86&index=27&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
+          "imagem": "https://image.zst.com.br/31DE9067FB8F47BB738ECECCB2FC15E3_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=115552430&channel=86&index=4&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
         },
         {
-          "nome": "Short Muay Thai Bermuda Calção Luta Masculino Progne, Azul, M",
-          "preco": 52.92,
-          "loja": "Magazine Luiza",
+          "nome": "Calção Short Muay Thai Kickboxing, Ghost Snow Stark - GG",
+          "preco": 65,
+          "loja": "Amazon",
           "lojas": 1,
-          "imagem": "https://image.zst.com.br/5EEEF5D59DC84C4EDB34A601D9A56414_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1558761260&channel=86&index=1&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
+          "imagem": "https://image.zst.com.br/56F75A1CFAAE784765A3E64056238701_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1509711416&channel=86&index=3&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/short+muay+thai+rosa",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-29T16:53:12.455Z"
+      "verificadoEm": "2026-12-30T18:58:06.518Z"
     }
   }
 }
