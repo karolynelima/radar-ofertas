@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-31T16:54:58.530Z",
+  "atualizadoEm": "2027-01-01T17:00:15.275Z",
   "itens": {
     "caixa-organizadora-grande": {
       "imagem": "https://image.zst.com.br/EC9D10EC0FD0A8FBC970212E3957A5FE_375_375.jpg",
@@ -26,19 +26,18 @@
         },
         {
           "nome": "Caixa Organizadora Rattan Grande Com Tampa 40 Litros - Arqplast",
-          "preco": 54.9,
-          "loja": "Amazon",
+          "preco": 52.69,
+          "loja": "Magazine Luiza",
           "lojas": 2,
           "imagem": "https://image.zst.com.br/576A12A258950A3DD368A1FAC047309F_235_235.jpg",
-          "url": "https://www.zoom.com.br/organizadores-cestos-multiuso/caixa-organizadora-rattan-grande-com-tampa-40-litros-arqplast",
-          "urlLoja": "https://www.amazon.com.br/dp/B0B2C3BSFL"
+          "url": "https://www.zoom.com.br/organizadores-cestos-multiuso/caixa-organizadora-rattan-grande-com-tampa-40-litros-arqplast"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/caixa+organizadora+grande",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-31T16:54:58.530Z"
+      "verificadoEm": "2027-01-01T17:00:15.275Z"
     },
     "organizador-de-tempero": {
       "imagem": "https://image.zst.com.br/7331FAD70ABA6CC4321EED3A58516EFD_375_375.jpg",
@@ -53,46 +52,38 @@
           "loja": "Magazine Luiza",
           "lojas": 1,
           "imagem": "https://image.zst.com.br/7331FAD70ABA6CC4321EED3A58516EFD_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1384945761&channel=86&index=1&experiencevariant=cro-12-2&searchterm=organizador%2Bde%2Btempero"
+          "url": "https://www.zoom.com.br/lead?oid=1384945761&channel=86&index=2&experiencevariant=cro-12-2&searchterm=organizador%2Bde%2Btempero"
         },
         {
           "nome": "Porta tempero duplo cozinha organizador condimentos parede prateleira",
-          "preco": 45,
+          "preco": 42.75,
           "loja": "Magazine Luiza",
           "lojas": 1,
           "imagem": "https://image.zst.com.br/72744F399268FB5BD3984632D3B42BDD_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1387145218&channel=86&index=2&experiencevariant=cro-12-2&searchterm=organizador%2Bde%2Btempero"
+          "url": "https://www.zoom.com.br/lead?oid=1387145218&channel=86&index=3&experiencevariant=cro-12-2&searchterm=organizador%2Bde%2Btempero"
         },
         {
-          "nome": "Porta tempero cozinha organizador condimentos 3 em 1 suporte papel toalha aluminio filme madeira",
-          "preco": 75.9,
-          "loja": "Amazon",
+          "nome": "Porta Condimento Organizador Tempero Acrílico Cozinha - MKB",
+          "preco": 70.39,
+          "loja": "Magazine Luiza",
           "lojas": 1,
-          "imagem": "https://image.zst.com.br/170CB47E59C66E1C6DB0F3FC0BA3A364_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1507617454&channel=86&index=1&experiencevariant=cro-12-2&searchterm=organizador%2Bde%2Btempero"
+          "imagem": "https://image.zst.com.br/8BBBEBDA34F643CEE744DB34625CA7D3_375_375.jpg",
+          "url": "https://www.zoom.com.br/lead?oid=1407280765&channel=86&index=1&experiencevariant=cro-12-2&searchterm=organizador%2Bde%2Btempero"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/organizador+de+tempero",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-31T16:54:58.530Z"
+      "verificadoEm": "2027-01-01T17:00:15.275Z"
     },
     "cortina": {
-      "imagem": "https://image.zst.com.br/D818F9B756643B0B065CA4BCB3003B6A_235_235.jpg",
+      "imagem": "https://image.zst.com.br/1701DA3D9FC4B821058B39D1893437BA_235_235.jpg",
       "precos": [],
       "historico": [],
       "referencia": null,
       "promocoes": [],
       "opcoes": [
-        {
-          "nome": "Cortina Blackout Com Ilhós - 280X220Cm",
-          "preco": 47.9,
-          "loja": "Amazon",
-          "lojas": 3,
-          "imagem": "https://image.zst.com.br/D818F9B756643B0B065CA4BCB3003B6A_235_235.jpg",
-          "url": "https://www.zoom.com.br/cortinas/cortina-blackout-com-ilhos-280x220cm"
-        },
         {
           "nome": "Cortina De Cozinha Coruja Palha Guga Tapetes",
           "preco": 69.09,
@@ -103,19 +94,27 @@
           "urlLoja": "https://www.amazon.com.br/dp/B07CW2DHBG"
         },
         {
-          "nome": "Cortina Blackout Com Ilhós - 280X280Cm",
-          "preco": 92.99,
+          "nome": "Cortina Blackout PVC 2,80x2,30 Admirare",
+          "preco": 71.72,
           "loja": "Magazine Luiza",
+          "lojas": 2,
+          "imagem": "https://image.zst.com.br/950EFEA54EFE8CA2E1E283FF83A61D9E_235_235.jpg",
+          "url": "https://www.zoom.com.br/cortinas/cortina-blackout-pvc-2-80x2-30-admirare"
+        },
+        {
+          "nome": "Cortina Marcelle Mellindre Médio",
+          "preco": 98.4,
+          "loja": "Amazon",
           "lojas": 1,
-          "imagem": "https://image.zst.com.br/2BD7A6425C4A657AC5953A8093CE4966_235_235.jpg",
-          "url": "https://www.zoom.com.br/cortinas/cortina-blackout-com-ilhos-280x280cm"
+          "imagem": "https://i.zst.com.br/thumbs/45/0/16/1969963808.jpg",
+          "url": "https://www.zoom.com.br/cortinas/cortina-marcelle-mellindre-medio"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/cortina",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-31T16:54:58.530Z"
+      "verificadoEm": "2027-01-01T17:00:15.275Z"
     },
     "higienizador-de-sapatos": {
       "imagem": null,
@@ -128,7 +127,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-31T16:54:58.530Z"
+      "verificadoEm": "2027-01-01T17:00:15.275Z"
     },
     "capa-sapatos": {
       "imagem": null,
@@ -141,7 +140,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-31T16:54:58.530Z"
+      "verificadoEm": "2027-01-01T17:00:15.275Z"
     },
     "adaptador-da-cafeteira": {
       "imagem": null,
@@ -154,7 +153,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-31T16:54:58.530Z"
+      "verificadoEm": "2027-01-01T17:00:15.275Z"
     },
     "docker-de-relogio": {
       "imagem": null,
@@ -167,7 +166,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-31T16:54:58.530Z"
+      "verificadoEm": "2027-01-01T17:00:15.275Z"
     },
     "umidificador": {
       "imagem": "https://image.zst.com.br/1AF9D7C81ACCC6F1F79BB4E766371432_235_235.jpg",
@@ -206,7 +205,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-31T16:54:58.530Z"
+      "verificadoEm": "2027-01-01T17:00:15.275Z"
     },
     "short-muay-thai": {
       "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
@@ -244,7 +243,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-31T16:54:58.530Z"
+      "verificadoEm": "2027-01-01T17:00:15.275Z"
     },
     "alcool-isopropilico": {
       "imagem": "https://image.zst.com.br/205451CD6DECBDB2D360539DE0280F47_235_235.jpg",
@@ -266,7 +265,7 @@
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-31T16:54:58.530Z"
+      "verificadoEm": "2027-01-01T17:00:15.275Z"
     },
     "short-muay-thai-rosa": {
       "imagem": "https://image.zst.com.br/49D3D599700969634C339C9B84CAF7F9_375_375.jpg",
@@ -305,14 +304,14 @@
           "loja": "Amazon",
           "lojas": 1,
           "imagem": "https://image.zst.com.br/56F75A1CFAAE784765A3E64056238701_375_375.jpg",
-          "url": "https://www.zoom.com.br/lead?oid=1509711416&channel=86&index=2&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
+          "url": "https://www.zoom.com.br/lead?oid=1509711416&channel=86&index=4&experiencevariant=cro-12-2&searchterm=short%2Bmuay%2Bthai%2Brosa"
         }
       ],
       "buscaUrl": "https://www.zoom.com.br/busca/short+muay+thai+rosa",
       "erros": [
         "Pelando: HTTP 403"
       ],
-      "verificadoEm": "2026-12-31T16:54:58.530Z"
+      "verificadoEm": "2027-01-01T17:00:15.275Z"
     }
   }
 }
